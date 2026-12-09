@@ -1,0 +1,239 @@
+<title>CS 341 Final Prep</title>
+<meta name="claude:search" content="CS 341 algorithms final exam study tool: collapsible dynamic programming notes (question, concept, algorithm, correctness, runtime) and a question bank with multiple choice, true/false and long answer problems tracked by result and topic.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* graph-paper study desk: sticky tabs, list on the left, one card open on the right */
+:root{--bg:#f4f6f8;--grid:#e6eaef;--panel:#fff;--fg:#17202b;--mute:#5b6878;--line:#d5dce4;--accent:#2347b8;--soft:#e9eefb;
+--good:#1c7a4a;--goodbg:#e3f3ea;--bad:#b3372f;--badbg:#fbe9e7;--idk:#8a5d00;--idkbg:#fbf0d4;
+--disp:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--grid:#1a2029;--panel:#181e27;--fg:#e4e9f0;--mute:#98a4b4;--line:#2c3543;--accent:#8fa8ff;--soft:#222c47;--good:#6fd19c;--goodbg:#17301f;--bad:#ff9a91;--badbg:#3a1d1b;--idk:#f0c25c;--idkbg:#352a10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151b;--grid:#1a2029;--panel:#181e27;--fg:#e4e9f0;--mute:#98a4b4;--line:#2c3543;--accent:#8fa8ff;--soft:#222c47;--good:#6fd19c;--goodbg:#17301f;--bad:#ff9a91;--badbg:#3a1d1b;--idk:#f0c25c;--idkbg:#352a10;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 24px;color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 26px/1.2 var(--disp);margin:0}h2{font:700 20px/1.3 var(--disp);margin:0;text-wrap:balance}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+button,select{font:500 13px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;max-height:75vh;overflow:auto}
+.side.tall{max-height:none}
+.side h3{font:600 12px var(--body);color:var(--mute);margin:12px 8px 4px}
+.item{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;font-weight:400}
+.item:hover{background:var(--soft)}.item.on{background:var(--soft);color:var(--accent);font-weight:600}
+.item .num{font:500 12px/1.7 var(--mono);color:var(--mute);min-width:26px}.item .t{flex:1;min-width:0}
+.main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;overflow-wrap:break-word}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:11px 16px;font:700 15px var(--disp)}
+details[open]>summary{border-bottom:1px solid var(--line);color:var(--accent)}
+.bd{padding:4px 16px 8px}.bd p,.card p{margin:9px 0;max-width:72ch}.bd ul{padding-left:20px;margin:8px 0}
+pre{font:13px/1.65 var(--mono);background:var(--bg);border-radius:6px;padding:12px;overflow-x:auto}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+code{font-family:var(--mono)}
+.tag{display:inline-block;font:500 12px var(--body);padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+.tag.c{background:var(--goodbg);color:var(--good)}.tag.w{background:var(--badbg);color:var(--bad)}.tag.i{background:var(--idkbg);color:var(--idk)}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);margin-top:7px;flex:none}
+.dot.c{background:var(--good);border-color:var(--good)}.dot.w{background:var(--bad);border-color:var(--bad)}.dot.i{background:var(--idk);border-color:var(--idk)}
+.note{font-size:13px;color:var(--mute)}.draft{background:var(--idkbg);color:var(--idk);border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.filters .lab{font-size:12px;color:var(--mute);width:52px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;font-weight:400;font-size:15px}
+.opt.right{background:var(--goodbg);border-color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+textarea{width:100%;min-height:90px;font:13px/1.6 var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:4px;font-size:13px;color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--idkbg);border-color:var(--idk);color:var(--idk)}
+.fl{color:var(--idk);flex:none}.warn summary{color:var(--idk)}.warn .bd{background:var(--idkbg)}
+.qb{font:700 11px/18px var(--body);width:18px;height:18px;border-radius:4px;text-align:center;flex:none;margin-top:2px}
+.qb.on{background:var(--accent);color:var(--panel)}
+.extra{border-style:dashed}.extra>summary{color:var(--mute)}.extra h4{font:700 14px var(--disp);margin:16px 0 4px}
+.extra details{margin:12px 0}.extra img{display:block;width:100%;margin:10px 0;border:1px solid var(--line);border-radius:6px}
+.link{background:none;border:0;padding:0 8px 0 0;color:var(--accent);text-decoration:underline;font-size:14px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.side,.side.tall{max-height:38vh}}
+</style>
+<div class="wrap">
+<header><h1>CS 341 Final Prep</h1>
+<nav class="row"><button id="tabN">Notes</button><button id="tabQ">Question bank</button></nav></header>
+<div id="app">Loading…</div>
+<p class="note" id="sync"></p>
+</div>
+<script type="text/plain" id="d-prob">
+__PROBLEMS__
+</script>
+<script type="text/plain" id="d-sk">
+__SKETCHES__
+</script>
+<script type="text/plain" id="d-full">
+__FULL__
+</script>
+<script type="text/plain" id="d-notes">
+__NOTES__
+</script>
+<script type="text/plain" id="d-quiz">
+__QUIZ__
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), raw=id=>$(id).textContent.trim().split('\n');
+const TOPICS=[['ana','Analysis and recurrences'],['dc','Divide and conquer'],['gs','Graph search'],['gr','Greedy'],['dp','Dynamic programming'],['flow','Max flow and min cut'],['npc','NP-completeness (confirm it is on the final)']];
+const tname=k=>(TOPICS.find(t=>t[0]===k)||[k,k])[1];
+const TYPES={mc:'Multiple choice',tf:'True / false',la:'Long answer'};
+const STAT={n:'Not tried',c:'Correct',w:'Wrong',i:"Don't know"};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+function md(lines){let out='',ul=false,pre=false;
+ for(const l of lines){
+  if(l.startsWith('```')){if(ul){out+='</ul>';ul=false}out+=pre?'</pre>':'<pre>';pre=!pre;continue}
+  if(pre){out+=esc(l)+'\n';continue}
+  if(l.startsWith('## ')){if(ul){out+='</ul>';ul=false}out+='<h4>'+inl(l.slice(3))+'</h4>';continue}
+  if(l.startsWith('- ')){if(!ul){out+='<ul>';ul=true}out+='<li>'+inl(l.slice(2))+'</li>';continue}
+  if(ul){out+='</ul>';ul=false}
+  if(l.trim())out+=l.startsWith('\\[')?'<div>'+esc(l)+'</div>':'<p>'+inl(l)+'</p>';
+ }
+ return out+(ul?'</ul>':'')}
+
+/* data */
+const Q=[];let T='',S='';
+for(const l of raw('d-prob')){
+ if(l.startsWith('#T '))T=l.slice(3);else if(l.startsWith('#S '))S=l.slice(3);
+ else{const [num,title,inp,out,target]=l.split('@@');Q.push({id:'p'+num,num:+num,type:'la',topic:T,sec:S,title,inp,out,target})}}
+const SK={};let sn=0;
+for(const l of raw('d-sk')){if(l[0]==='#'){sn=l.slice(1);SK[sn]={}}else SK[sn][l[0]]=l.slice(2)}
+const SKS=[['S','Subproblem'],['E','Recurrence and base cases'],['P','Correctness'],['R','Runtime']];
+let cur=null,k=0,seen={};
+for(const l of raw('d-quiz')){
+ if(l[0]==='?'){const [t,ty,a]=l.slice(1).split(' ');k=(seen[t]=(seen[t]||0)+1);cur={id:t+'-'+k,topic:t,type:ty,text:'',opts:[],ex:''};
+  if(ty==='tf')cur.opts=[['True',a==='T'],['False',a==='F']];if(ty!=='skip')Q.push(cur)}
+ else if(l.startsWith('* '))cur.opts.push([l.slice(2),true]);
+ else if(l.startsWith('- '))cur.opts.push([l.slice(2),false]);
+ else if(l.startsWith('= '))cur.ex=l.slice(2);
+ else cur.text+=l}
+/* shuffle MC options once per load so the answer position varies */
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+Q.forEach(q=>{if(q.type==='mc')shuf(q.opts)});
+const N=[];let n=null,sec=null;
+for(const l of raw('d-notes')){
+ if(l.startsWith('===')){const [id,group,title,rel]=l.slice(3).split('|');n={id,group,title,rel:rel?rel.split(',').map(Number):[],s:{}};N.push(n)}
+ else if(/^@[QCSEATPRX]$/.test(l)){sec=l[1];n.s[sec]=n.s[sec]||[]}else n.s[sec].push(l)}
+const SECS=[['Q','The question'],['C','Concepts and key ideas'],['S','Subproblem'],['E','Recurrence and base cases'],['A','Algorithm'],['T','Tracing the solution'],['P','Correctness proof'],['R','Runtime and space'],['X','Fix in your notes']];
+
+const FULL={};let fk='';
+for(const l of raw('d-full')){if(l.startsWith('===')){const [id,pg]=l.slice(3).split('|');fk=id;FULL[id]={pages:pg.split(','),lines:[]}}else FULL[fk].lines.push(l)}
+const QCARDS=['fib','wis','subset','knap','lis','lisfast','lcs','edit','mistree','misinc','obst','bf','negcyc','findcyc','fw'];
+const extra=note=>{const f=FULL[note.id];if(!f)return'';return `<details class="extra" data-sec="N"${ui.open.N?' open':''}><summary>Full lecture notes: every page typed out, with the thinking process (optional)</summary><div class="bd">${md(f.lines)}<details data-sk="pg-${note.id}"${skOpen['pg-'+note.id]?' open':''}><summary>Original pages (${f.pages.length})</summary><div class="bd">${f.pages.map(n=>`<img loading="lazy" src="pages/${n}.jpg" alt="Lecture page ${n}">`).join('')}</div></details></div></details>`};
+
+/* state */
+let ui={tab:'N',note:'wis',topic:'all',type:'all',stat:'all',flag:'all',nflag:false,qid:null,open:{Q:true}};
+let prog={},store=null,answered={},order=null,resetArm=false,skOpen={};
+try{Object.assign(ui,JSON.parse(localStorage.getItem('c341ui')||'{}'));prog=JSON.parse(localStorage.getItem('c341prog')||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('c341ui',JSON.stringify(ui));localStorage.setItem('c341prog',JSON.stringify(prog))}catch(e){}};
+const flagged=id=>!!(prog[id]&&prog[id].f);
+const flagBtn=id=>`<button class="flag" data-flag="${id}" aria-pressed="${flagged(id)}">${flagged(id)?'⚑ Flagged as unfamiliar':'⚐ Flag as unfamiliar'}</button>`;
+const status=q=>(prog[q.id]&&prog[q.id].s)||'n';
+let queue=Promise.resolve();
+function put(id,patch){prog[id]=Object.assign({},prog[id],patch);saveLocal();
+ if(store){const v=prog[id];queue=queue.then(()=>store.doc(id).set({s:v.s||'n',a:v.a||'',f:!!v.f})).catch(()=>{$('sync').textContent='Could not save to your account just now. Progress is kept in this browser.'})}}
+
+function typeset(){const M=window.MathJax;if(M&&M.typesetPromise){M.typesetPromise([$('app')]).catch(()=>{})}else setTimeout(typeset,150)}
+function render(){
+ $('tabN').setAttribute('aria-pressed',ui.tab==='N');$('tabQ').setAttribute('aria-pressed',ui.tab==='Q');
+ const sc=document.querySelector('.side'),top=sc?sc.scrollTop:0;
+ if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([$('app')]);
+ $('app').innerHTML=ui.tab==='N'?notesView():quizView();
+ const ns=document.querySelector('.side');if(ns)ns.scrollTop=top;
+ saveLocal();typeset()}
+
+function notesView(){
+ const vis=ui.nflag?N.filter(x=>flagged('n-'+x.id)):N;
+ const note=N.find(x=>x.id===ui.note)||N[0];
+ const nf=N.filter(x=>flagged('n-'+x.id)).length;
+ let side=`<button data-nflag="1" aria-pressed="${ui.nflag}">⚑ Flagged only (${nf})</button><p class="note" style="margin:8px"><span class="qb on" style="display:inline-block">Q</span> = a question. No badge = concept or lemma.</p><h3>Dynamic programming</h3>`,g='';
+ vis.forEach(x=>{if(x.group!==g){g=x.group;side+='<h3>'+esc(g)+'</h3>'}
+  side+=`<button class="item${x===note?' on':''}" data-note="${x.id}"><span class="num">${N.indexOf(x)+1}</span>${QCARDS.includes(x.id)?'<span class="qb on" title="Question">Q</span>':'<span class="qb"></span>'}<span class="t">${esc(x.title)}</span>${flagged('n-'+x.id)?'<span class="fl">⚑</span>':''}</button>`});
+ if(!vis.length)side+='<div class="empty">Nothing flagged yet.</div>';
+ side+='<h3>Waiting for your notes</h3>'+TOPICS.filter(t=>t[0]!=='dp').map(t=>`<div class="empty">${esc(t[1])}</div>`).join('');
+ return `<div class="cols"><aside class="side tall">${side}</aside><section class="main">
+ <div class="row" style="justify-content:space-between"><h2>${esc(note.title)}</h2><span class="row">${flagBtn('n-'+note.id)}<button data-all="1">Open all</button><button data-all="0">Close all</button></span></div>
+ ${SECS.filter(([key])=>note.s[key]).map(([key,label])=>`<details data-sec="${key}"${key==='X'?' class="warn"':''}${ui.open[key]?' open':''}><summary>${key==='Q'&&!QCARDS.includes(note.id)?'Overview':label}</summary><div class="bd">${md(note.s[key])}</div></details>`).join('')}
+ ${extra(note)}
+ ${note.rel.length?`<div class="note">Practise on workbook problems: ${note.rel.map(r=>`<button class="link" data-go="p${r}">#${r} ${esc(Q.find(q=>q.id==='p'+r).title)}</button>`).join('')}</div>`:''}
+ </section></div>`}
+
+const match=(q,skip)=>(skip==='topic'||ui.topic==='all'||q.topic===ui.topic)&&(skip==='type'||ui.type==='all'||q.type===ui.type)&&(skip==='stat'||ui.stat==='all'||status(q)===ui.stat)&&(skip==='flag'||ui.flag==='all'||flagged(q.id));
+const label=q=>q.title||q.text;
+function chips(name,entries,skip){return `<div class="row"><span class="lab">${name}</span>`+entries.map(([v,t])=>{
+ const c=Q.filter(q=>match(q,skip)&&(v==='all'||(skip==='topic'?q.topic:skip==='type'?q.type:skip==='flag'?(flagged(q.id)?'f':''):status(q))===v)).length;
+ return `<button data-f="${skip}" data-v="${v}" aria-pressed="${ui[skip]===v}">${esc(t)} (${c})</button>`}).join('')+'</div>'}
+function list(){
+ if(!order){order=Q.filter(q=>match(q)).map(q=>q.id)}
+ return order.map(id=>Q.find(q=>q.id===id))}
+function quizView(){
+ const L=list();
+ let q=L.find(x=>x.id===ui.qid)||L[0];ui.qid=q?q.id:null;
+ const topics=[['all','All'],...TOPICS.filter(t=>Q.some(q=>q.topic===t[0]))];
+ const filters=`<div class="filters">${chips('Topic',topics,'topic')}${chips('Type',[['all','All'],...Object.entries(TYPES)],'type')}${chips('Result',[['all','All'],...Object.entries(STAT)],'stat')}${chips('Flag',[['all','All'],['f','⚑ Flagged']],'flag')}
+ <div class="row"><span class="lab"></span><button data-act="shuffle">Shuffle</button><button data-act="reset">${resetArm?'Click again to erase all results':'Reset results'}</button></div></div>`;
+ if(!q)return filters+'<div class="card">No questions match these filters. Set Result to All, or pick another topic.</div>';
+ const side=L.map((x,i)=>`<button class="item${x===q?' on':''}" data-q="${x.id}"><span class="dot ${status(x)}"></span><span class="num">${x.num?'#'+x.num:i+1}</span><span class="t">${esc(x.num?x.title:x.text.length>60?plain(x.text).slice(0,58)+'…':plain(x.text))}</span>${flagged(x.id)?'<span class="fl">⚑</span>':''}</button>`).join('');
+ const st=status(q);
+ let body=`<div class="row" style="margin-bottom:8px"><span class="tag">${esc(tname(q.topic))}</span><span class="tag">${TYPES[q.type]}</span><span class="tag ${st}">${STAT[st]}</span><span style="margin-left:auto">${flagBtn(q.id)}</span></div>`;
+ if(q.type==='la'){
+  body+=`<h2>${q.num}. ${esc(q.title)}</h2><p class="note">${esc(q.sec)}</p><p><b>Input:</b> ${inl(q.inp)}</p><p><b>Output:</b> ${inl(q.out)}</p><p><b>Target time:</b> ${inl(q.target)}</p>
+  <p class="note">${q.topic==='dp'?'Give the subproblem, recurrence, correctness and runtime.':'Give all three parts: algorithm, correctness, runtime.'}</p>
+  <textarea id="ans" aria-label="Your answer" placeholder="${q.topic==='dp'?'Subproblem:&#10;Recurrence:&#10;Correctness:&#10;Runtime:':'Algorithm:&#10;Correctness:&#10;Runtime:'}">${esc((prog[q.id]&&prog[q.id].a)||'')}</textarea>`;
+  const sk=SK[q.num];
+  body+=sk?`<p class="note">Check each part (my sketches, not the prof's solutions):</p>`+SKS.map(([k,l])=>`<details data-sk="${q.id}${k}" style="margin:6px 0"${skOpen[q.id+k]?' open':''}><summary>${l}</summary><div class="bd">${md([sk[k]])}</div></details>`).join(''):'<p class="note">No answer sketch yet. It gets added when this topic is filled in.</p>';
+  body+=`<p>How did you do?</p><div class="row"><button data-mark="c" aria-pressed="${st==='c'}">Got it</button><button data-mark="w" aria-pressed="${st==='w'}">Got it wrong</button><button data-mark="i" aria-pressed="${st==='i'}">Don't know how</button></div>`;
+ }else{
+  const a=answered[q.id];
+  body+=`<p style="font-size:17px">${inl(q.text)}</p>`+q.opts.map(([t,ok],i)=>`<button class="opt${a!==undefined&&ok?' right':a===i?' wrong':''}" data-opt="${i}">${a!==undefined&&ok?'✓ ':a===i?'✗ ':''}${inl(t)}</button>`).join('');
+  body+=a===undefined?`<button data-act="idk">Don't know</button>`:`<p>${inl(q.ex)}</p><button data-act="retry">Try again</button>`;
+ }
+ const i=L.indexOf(q);
+ return filters+`<div class="cols"><aside class="side">${side}</aside><section class="main"><div class="card">${body}</div>
+ <div class="row" style="justify-content:space-between"><button data-step="-1"${i===0?' disabled':''}>Previous</button><span class="note">${i+1} of ${L.length}</span><button data-step="1"${i===L.length-1?' disabled':''}>Next</button></div></section></div>`}
+const plain=s=>s.replace(/\\\(|\\\)/g,'').replace(/\\texttt\{(.*?)\}/g,'$1').replace(/\\mathrm\{(.*?)\}/g,'$1').replace(/\\log/g,'log').replace(/\\Theta/g,'Θ').replace(/\\to/g,'→').replace(/\\sum/g,'Σ').replace(/[\\{}*]/g,'');
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id!==''&&b.id==='tabN')ui.tab='N';else if(b.id==='tabQ'){ui.tab='Q';order=null}
+ else if(d.note)ui.note=d.note;
+ else if(d.flag)put(d.flag,{f:!flagged(d.flag)});
+ else if(d.nflag)ui.nflag=!ui.nflag;
+ else if(d.all!==undefined){SECS.forEach(s=>ui.open[s[0]]=d.all==='1')}
+ else if(d.go){ui.tab='Q';ui.topic='all';ui.type='all';ui.stat='all';ui.flag='all';order=null;ui.qid=d.go}
+ else if(d.f){ui[d.f]=d.v;order=null;ui.qid=null}
+ else if(d.q)ui.qid=d.q;
+ else if(d.step){const i=order.indexOf(ui.qid)+ +d.step;if(order[i])ui.qid=order[i]}
+ else if(d.mark)put(ui.qid,{s:d.mark});
+ else if(d.opt!==undefined){const q=Q.find(x=>x.id===ui.qid);if(answered[q.id]!==undefined)return;answered[q.id]=+d.opt;put(q.id,{s:q.opts[+d.opt][1]?'c':'w'})}
+ else if(d.act==='idk'){answered[ui.qid]=-1;put(ui.qid,{s:'i'})}
+ else if(d.act==='retry')delete answered[ui.qid];
+ else if(d.act==='shuffle'){shuf(order);ui.qid=order[0]}
+ else if(d.act==='reset'){if(!resetArm){resetArm=true}else{resetArm=false;Object.keys(prog).forEach(id=>put(id,{s:'n'}));answered={};order=null}}
+ if(d.act!=='reset')resetArm=false;
+ render()});
+document.addEventListener('toggle',e=>{const s=e.target.dataset&&e.target.dataset.sk;if(s)skOpen[s]=e.target.open;const k=e.target.dataset&&e.target.dataset.sec;if(k){ui.open[k]=e.target.open;saveLocal()}},true);
+document.addEventListener('change',e=>{if(e.target.id==='ans')put(ui.qid,{a:e.target.value.slice(0,20000)})});
+render();
+
+/* account sync: results and typed answers follow you across devices */
+(async()=>{
+ if(!window.claude||!claude.use){$('sync').textContent='Progress is saved in this browser.';return}
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ const uid=user&&await user.id();
+ if(!db||!uid){$('sync').textContent='Progress is saved in this browser.';return}
+ store=db.collection('data/users/'+uid);
+ store.onSnapshot(snap=>{let changed=false;
+  snap.docs.forEach(doc=>{const v=doc.data(),o=prog[doc.id]||{};if(o.s!==v.s||(o.a||'')!==(v.a||'')||!!o.f!==!!v.f){prog[doc.id]={s:v.s,a:v.a,f:v.f};changed=true}});
+  $('sync').textContent='Progress is saved to your account.';
+  if(changed&&!(document.activeElement&&document.activeElement.id==='ans')){saveLocal();render()}
+ },()=>{$('sync').textContent='Progress is saved in this browser.'});
+})();
+})();
+</script>

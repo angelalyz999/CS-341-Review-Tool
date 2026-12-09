@@ -1,0 +1,2054 @@
+<title>CS 341 Final Prep</title>
+<meta name="claude:search" content="CS 341 algorithms final exam study tool: collapsible dynamic programming notes (question, concept, algorithm, correctness, runtime) and a question bank with multiple choice, true/false and long answer problems tracked by result and topic.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* graph-paper study desk: sticky tabs, list on the left, one card open on the right */
+:root{--bg:#f4f6f8;--grid:#e6eaef;--panel:#fff;--fg:#17202b;--mute:#5b6878;--line:#d5dce4;--accent:#2347b8;--soft:#e9eefb;
+--good:#1c7a4a;--goodbg:#e3f3ea;--bad:#b3372f;--badbg:#fbe9e7;--idk:#8a5d00;--idkbg:#fbf0d4;
+--disp:'Space Grotesk',system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11151b;--grid:#1a2029;--panel:#181e27;--fg:#e4e9f0;--mute:#98a4b4;--line:#2c3543;--accent:#8fa8ff;--soft:#222c47;--good:#6fd19c;--goodbg:#17301f;--bad:#ff9a91;--badbg:#3a1d1b;--idk:#f0c25c;--idkbg:#352a10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11151b;--grid:#1a2029;--panel:#181e27;--fg:#e4e9f0;--mute:#98a4b4;--line:#2c3543;--accent:#8fa8ff;--soft:#222c47;--good:#6fd19c;--goodbg:#17301f;--bad:#ff9a91;--badbg:#3a1d1b;--idk:#f0c25c;--idkbg:#352a10;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/100% 24px;color:var(--fg);font:15px/1.6 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 26px/1.2 var(--disp);margin:0}h2{font:700 20px/1.3 var(--disp);margin:0;text-wrap:balance}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+button,select{font:500 13px var(--body);color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;align-items:start}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;max-height:75vh;overflow:auto}
+.side.tall{max-height:none}
+.side h3{font:600 12px var(--body);color:var(--mute);margin:12px 8px 4px}
+.item{display:flex;gap:8px;width:100%;text-align:left;border:0;background:none;padding:6px 8px;font-weight:400}
+.item:hover{background:var(--soft)}.item.on{background:var(--soft);color:var(--accent);font-weight:600}
+.item .num{font:500 12px/1.7 var(--mono);color:var(--mute);min-width:26px}.item .t{flex:1;min-width:0}
+.main{min-width:0;display:flex;flex-direction:column;gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px;overflow-wrap:break-word}
+details{background:var(--panel);border:1px solid var(--line);border-radius:8px}
+summary{cursor:pointer;padding:11px 16px;font:700 15px var(--disp)}
+details[open]>summary{border-bottom:1px solid var(--line);color:var(--accent)}
+.bd{padding:4px 16px 8px}.bd p,.card p{margin:9px 0;max-width:72ch}.bd ul{padding-left:20px;margin:8px 0}
+pre{font:13px/1.65 var(--mono);background:var(--bg);border-radius:6px;padding:12px;overflow-x:auto}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding:2px 0}
+code{font-family:var(--mono)}
+.tag{display:inline-block;font:500 12px var(--body);padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--accent)}
+.tag.c{background:var(--goodbg);color:var(--good)}.tag.w{background:var(--badbg);color:var(--bad)}.tag.i{background:var(--idkbg);color:var(--idk)}
+.dot{width:9px;height:9px;border-radius:50%;border:1px solid var(--line);margin-top:7px;flex:none}
+.dot.c{background:var(--good);border-color:var(--good)}.dot.w{background:var(--bad);border-color:var(--bad)}.dot.i{background:var(--idk);border-color:var(--idk)}
+.note{font-size:13px;color:var(--mute)}.draft{background:var(--idkbg);color:var(--idk);border-radius:6px;padding:8px 12px;font-size:13px;margin-bottom:14px}
+.filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.filters .lab{font-size:12px;color:var(--mute);width:52px}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 14px;font-weight:400;font-size:15px}
+.opt.right{background:var(--goodbg);border-color:var(--good)}.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+textarea{width:100%;min-height:90px;font:13px/1.6 var(--mono);color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:10px 12px;margin:4px;font-size:13px;color:var(--mute)}
+.flag[aria-pressed="true"]{background:var(--idkbg);border-color:var(--idk);color:var(--idk)}
+.fl{color:var(--idk);flex:none}.warn summary{color:var(--idk)}.warn .bd{background:var(--idkbg)}
+.qb{font:700 11px/18px var(--body);width:18px;height:18px;border-radius:4px;text-align:center;flex:none;margin-top:2px}
+.qb.on{background:var(--accent);color:var(--panel)}
+.extra{border-style:dashed}.extra>summary{color:var(--mute)}.extra h4{font:700 14px var(--disp);margin:16px 0 4px}
+.extra details{margin:12px 0}.extra img{display:block;width:100%;margin:10px 0;border:1px solid var(--line);border-radius:6px}
+.link{background:none;border:0;padding:0 8px 0 0;color:var(--accent);text-decoration:underline;font-size:14px}
+@media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}.side,.side.tall{max-height:38vh}}
+</style>
+<div class="wrap">
+<header><h1>CS 341 Final Prep</h1>
+<nav class="row"><button id="tabN">Notes</button><button id="tabQ">Question bank</button></nav></header>
+<div id="app">Loading…</div>
+<p class="note" id="sync"></p>
+</div>
+<script type="text/plain" id="d-prob">
+#T dc
+#S Merge sort
+1@@Stable Sorting@@An array of \(n\) records, each with an integer key.@@The records in nondecreasing key order, with equal-key records in their original relative order.@@\(O(n\log n)\)
+2@@Merging Several Arrays@@\(k\ge 2\) nonempty sorted integer arrays, with \(N\) entries in total.@@One sorted array containing all their entries, with multiplicity.@@\(O(N\log k)\)
+3@@Multiset Intersection@@Sorted integer arrays \(A\) and \(B\), of lengths \(n\) and \(m\).@@A sorted array in which each integer \(x\) occurs exactly \(\min(a_x,b_x)\) times, where \(a_x,b_x\) are its multiplicities in \(A,B\).@@\(O(n+m)\). The output may be empty.
+#S Counting inversions
+4@@Significant Inversions@@An integer array \(A\) of length \(n\).@@The number of pairs \(i<j\) such that \(A[i]>2A[j]\).@@\(O(n\log n)\), including when entries are negative.
+5@@Weighted Inversions@@An integer array \(A\) and nonnegative integer weights \(w\), both of length \(n\).@@The sum \(\sum_{i<j,\;A[i]>A[j]} w[i]\,w[j]\).@@\(O(n\log n)\)
+6@@Disagreement between Rankings@@Two permutations \(P,Q\) of the same set of \(n\) distinct integers.@@The number of unordered pairs of values whose relative orders differ in \(P\) and \(Q\).@@\(O(n\log n)\). The values need not lie in \([1,n]\).
+#S Maximum subarray
+7@@Circular Maximum Subarray@@An integer array \(A\) of length \(n\), whose indices are arranged in a circle.@@A starting index and a length \(1\le\ell\le n\) specifying a consecutive block of maximum sum. Indices after \(n\) continue at \(1\).@@\(O(n\log n)\). The chosen block must be nonempty.
+8@@Two Disjoint Maximum Subarrays@@An integer array \(A\) of length \(n\ge 2\).@@Two nonempty intervals \([i,j]\) and \([u,v]\), with \(j<u\), maximizing \(\sum_{t=i}^{j}A[t]+\sum_{t=u}^{v}A[t]\). Adjacent intervals are allowed.@@\(O(n)\)
+9@@Maximum Submatrix@@An \(n\)-by-\(m\) integer matrix \(A\), with \(n,m\ge 1\).@@The row and column endpoints of a nonempty rectangle of consecutive rows and consecutive columns with maximum sum.@@\(O(n^2 m\log m)\)
+#S Median and selection
+10@@Selection with Repetitions@@An integer array \(A\) of length \(n\) and a rank \(1\le k\le n\).@@The value in position \(k\) of a sorted rearrangement of \(A\). Each occurrence counts toward the rank.@@\(O(n)\)
+11@@Multiple Selection@@An array \(A\) of \(n\) distinct integers and sorted ranks \(1\le k_1<\cdots<k_r\le n\).@@The entries of these \(r\) ranks, in rank order.@@\(O(n\log r)\)
+12@@Weighted Median@@Distinct integer values \(a_1,\dots,a_n\) with positive integer weights \(w_1,\dots,w_n\).@@An input value \(a_j\) such that the total weight strictly below \(a_j\) and the total weight strictly above \(a_j\) are each at most half the total weight.@@\(O(n)\)
+#S Closest pair
+13@@Closest Pair with Equal Coordinates@@\(n\ge 2\) points with integer coordinates, allowing equal \(x\)-coordinates and coincident points.@@Two distinct input occurrences at minimum Euclidean distance.@@\(O(n\log n)\)
+14@@Bichromatic Closest Pair on Parallel Lines@@Red points on \(x=0\) and blue points on \(x=1\), with integer \(y\)-coordinates, \(n\) points in total, and at least one point of each colour.@@A red–blue pair at minimum Euclidean distance.@@\(O(n\log n)\). Repeated points within either colour are allowed.
+15@@Manhattan Closest Pair@@\(n\ge 2\) points with integer coordinates.@@Two distinct input occurrences minimizing \(|p_x-q_x|+|p_y-q_y|\).@@\(O(n\log n)\). Equal coordinates are allowed.
+#S Integer multiplication
+16@@Polynomial Multiplication@@Integer coefficient arrays \(A,B\), each of length \(n\), representing \(P(x)=\sum_{i=1}^{n}A[i]x^{i-1}\) and \(Q(x)=\sum_{i=1}^{n}B[i]x^{i-1}\).@@The \(2n-1\) coefficients of \(P(x)Q(x)\), including any leading zeroes needed for this fixed length.@@\(O(n^{\log_2 3})\) scalar arithmetic operations.
+17@@Truncated Integer Multiplication@@Two nonnegative integers in binary, with \(n\) input bits in total, and an integer \(k\ge 1\).@@Exactly the \(k\) least significant bits of their product, adding leading zeroes if needed; equivalently, the product modulo \(2^k\).@@\(O(n+k^{\log_2 3})\) bit operations.
+18@@Signed Integer Multiplication@@Two integers, each represented by a sign and a binary magnitude of at most \(n\) bits, where \(n\ge 1\).@@The sign and binary magnitude of their product. Use sign \(+\) and magnitude \(0\) as the unique representation of zero.@@\(O(n^{\log_2 3})\) bit operations.
+#S Matrix multiplication
+19@@Rectangular Matrix Multiplication@@Integer matrices \(A\) of dimensions \(n\)-by-\(m\) and \(B\) of dimensions \(m\)-by-\(k\), with all dimensions positive.@@Their \(n\)-by-\(k\) product.@@\(O(N^{\log_2 7})\) scalar arithmetic operations, where \(N=\max(n,m,k)\).
+20@@Matrix Powers@@An \(n\)-by-\(n\) integer matrix \(A\) and an integer \(k\ge 0\).@@\(A^k\), with \(A^0=I_n\).@@\(O(n^{\log_2 7}\log k)\) scalar arithmetic operations.
+21@@Boolean Matrix Multiplication@@Two \(n\)-by-\(n\) matrices \(A,B\) with entries in \(\{0,1\}\).@@A Boolean matrix \(C\) with \(C[i,j]=1\) exactly when some index \(t\) satisfies \(A[i,t]=B[t,j]=1\).@@\(O(n^{\log_2 7})\) scalar arithmetic operations.
+#S Maximum independent set
+22@@Maximum-Weight Independent Set@@A graph with a nonnegative integer weight \(w(v)\) on each vertex.@@An independent set \(S\) maximizing \(\sum_{v\in S}w(v)\).@@\(O(n^2\varphi^n)\) for \(n\ge1\), where \(\varphi=(1+\sqrt5)/2\).
+23@@Counting Independent Sets@@A graph.@@The number of its independent vertex sets, including the empty set.@@\(O(n^2\varphi^n)\) for \(n\ge1\), where \(\varphi=(1+\sqrt5)/2\). Account for the size of the count.
+24@@Minimum Vertex Cover@@A graph.@@A smallest set \(C\subseteq V\) containing at least one endpoint of every edge.@@\(O(n^2\varphi^n)\) for \(n\ge1\), where \(\varphi=(1+\sqrt5)/2\).
+#T gs
+#S Reachability by BFS
+25@@Reachability from a Set@@A graph \(G=(V,E)\), a nonempty set \(S\subseteq V\), and a vertex \(t\).@@Whether some vertex of \(S\) has a path to \(t\).@@\(O(n+m)\)
+26@@Reachability after Deletions@@A graph \(G\), vertices \(s,t\), and a set \(F\subseteq E\) specified by edge identifiers.@@Whether \(s\) and \(t\) are connected after deleting every edge in \(F\).@@\(O(n+m)\)
+27@@Even-Length Reachability@@A graph \(G\) and vertices \(s,t\).@@Whether there is an even-length walk from \(s\) to \(t\). A walk may repeat vertices and edges; length zero is allowed.@@\(O(n+m)\)
+#S Shortest paths (unweighted)
+28@@Multiple-Source Shortest Paths@@An unweighted graph \(G\) and a nonempty set \(S\subseteq V\).@@For every vertex \(v\), its minimum distance from \(S\) and a source attaining it. Return \(+\infty\) and no source if unreachable.@@\(O(n+m)\)
+29@@Counting Shortest Paths@@An unweighted graph \(G\) and a source \(s\).@@For every vertex \(v\), the number of shortest \(s\)–\(v\) paths, distinguished by vertex sequences. Use zero if unreachable and one for \(s\).@@\(O(n(n+m))\), counting bit operations on path counts.
+30@@Edges on Shortest Paths@@An unweighted graph \(G\) and vertices \(s,t\).@@All edges lying on at least one shortest \(s\)–\(t\) path; return the empty set if no path exists.@@\(O(n+m)\)
+#S Connected components
+31@@Component Weights@@A graph \(G\) with an integer weight \(w[v]\) on each vertex.@@The connected-component partition and the sum of vertex weights in each component.@@\(O(n+m)\)
+32@@Connecting a Graph@@A nonempty graph \(G\).@@A smallest set of new edges whose addition makes \(G\) connected. Any pair of distinct vertices may be joined.@@\(O(n+m)\)
+33@@Clique Components@@A graph \(G\).@@Whether every connected component is a clique: every pair of its distinct vertices is adjacent.@@\(O(n+m)\)
+#S Testing bipartiteness
+34@@Extending a Partial Two-Colouring@@A graph \(G\) with prescribed colours \(b[v]\in\{0,1\}\) on a subset \(P\subseteq V\).@@A proper two-colouring extending every prescription, or a report that none exists.@@\(O(n+m)\)
+35@@Counting Two-Colourings@@A graph \(G\).@@The number of proper assignments of labelled colours \(0,1\) to its vertices. Swapping the colours gives a different assignment.@@\(O(n+m)\), including writing the answer in binary.
+36@@Parity Constraints@@A graph \(G\) with a bit \(b_e\in\{0,1\}\) on every edge.@@Bits \(x_v\) satisfying \(x_u\oplus x_v=b_{uv}\) for every edge \(uv\), or a report that no assignment exists.@@\(O(n+m)\)
+#S Reachability by DFS
+37@@Path Recovery@@A graph \(G\) and vertices \(s,t\).@@An \(s\)–\(t\) path, or a report that none exists.@@\(O(n+m)\)
+38@@Subtree Sizes@@A rooted forest, given by its roots and the child list of each vertex.@@The number of vertices in every rooted subtree, including its root.@@\(O(n)\)
+39@@Ancestor Queries@@A rooted forest given by child lists, and \(q\) ordered pairs \((u,v)\).@@For every pair, whether \(u\) is an ancestor of \(v\), allowing \(u=v\).@@\(O(n+q)\)
+#S Cut vertices
+40@@Components after Vertex Deletion@@A graph \(G\).@@For every vertex \(v\), the number of connected components of \(G-\{v\}\). The empty graph has zero components.@@\(O(n+m)\)
+41@@Cut Vertices in a Disconnected Graph@@A graph \(G\), possibly disconnected.@@All vertices whose removal increases the number of connected components.@@\(O(n+m)\)
+42@@Separated Pairs after Vertex Deletion@@A connected graph \(G\).@@For every vertex \(u\), the number of unordered pairs of distinct vertices in \(V\setminus\{u\}\) that become disconnected when \(u\) is removed.@@\(O(n+m)\)
+#S Cut edges
+43@@Edges on Cycles@@A graph \(G\).@@All edges belonging to at least one simple cycle.@@\(O(n+m)\)
+44@@Components after Removing All Cut Edges@@A graph \(G\).@@A component label for every vertex after all cut edges of \(G\) have been removed.@@\(O(n+m)\)
+45@@Unavoidable Edges@@A connected graph \(G\) and vertices \(s,t\).@@All edges contained in every \(s\)–\(t\) path. For \(s=t\), return the empty set.@@\(O(n+m)\)
+#S Directed reachability
+46@@Directed Path Recovery@@A directed graph \(G\) and vertices \(s,t\).@@A directed \(s\)–\(t\) path, or a report that none exists.@@\(O(n+m)\)
+47@@Avoiding Specified Vertices@@A directed graph \(G\), vertices \(s,t\), and \(S\subseteq V\setminus\{s,t\}\).@@Whether a directed \(s\)–\(t\) path avoiding every vertex of \(S\) exists.@@\(O(n+m)\)
+48@@Shortest Directed Path@@An unweighted directed graph \(G\) and vertices \(s,t\).@@A directed \(s\)–\(t\) path with the fewest edges, or a report that none exists.@@\(O(n+m)\)
+#S Strong connectivity
+49@@Strong Connectivity with a Witness@@A nonempty directed graph \(G\).@@A report that \(G\) is strongly connected, or an ordered pair \((u,v)\) with no directed path from \(u\) to \(v\).@@\(O(n+m)\)
+50@@Strongly Connected Component of a Vertex@@A directed graph \(G\) and a vertex \(s\).@@All vertices \(v\) such that \(s\) reaches \(v\) and \(v\) reaches \(s\).@@\(O(n+m)\)
+51@@A Sparse Strongly Connected Subgraph@@A strongly connected directed graph \(G\).@@A set of at most \(2n-2\) edges whose spanning subgraph remains strongly connected.@@\(O(n+m)\)
+#S Directed acyclic graphs
+52@@Directed Cycle Witness@@A directed graph \(G\).@@A directed cycle, or a report that \(G\) is acyclic.@@\(O(n+m)\)
+53@@Acyclicity after One Edge Insertion@@A DAG \(G\) and distinct vertices \(u,v\) with \((u,v)\notin E\).@@Whether adding the edge \(u\to v\) leaves the graph acyclic.@@\(O(n+m)\)
+54@@Longest Directed Path in a DAG@@A DAG \(G\) and vertices \(s,t\).@@A directed \(s\)–\(t\) path with the greatest number of edges, or a report that none exists.@@\(O(n+m)\)
+#S Strongly connected components
+55@@Condensation Graph@@A directed graph \(G\).@@Its strongly connected component labels and a simple DAG with one vertex per component and one edge \(C\to D\) whenever an original edge joins distinct components \(C,D\).@@\(O(n+m)\)
+56@@Universal Source Vertices@@A nonempty directed graph \(G\).@@All vertices from which every vertex of \(G\) is reachable.@@\(O(n+m)\)
+57@@Minimum Starting Set@@A nonempty directed graph \(G\).@@A smallest set \(S\subseteq V\) such that every vertex is reachable from at least one vertex of \(S\).@@\(O(n+m)\)
+#T gr
+#S Interval scheduling
+58@@Scheduling with Turnaround Time@@Closed intervals \(I_i=[s_i,f_i]\), \(1\le i\le n\), with integer endpoints \(s_i\le f_i\), and an integer \(\Delta\ge0\).@@A largest subcollection that can be ordered so each chosen interval satisfies \(f_i+\Delta<s_j\) for the next chosen interval.@@\(O(n\log n)\)
+59@@Scheduling with a Required Interval@@Closed intervals \(I_i=[s_i,f_i]\) with integer endpoints \(s_i\le f_i\), and a required index \(r\).@@A largest pairwise disjoint subcollection containing \(I_r\).@@\(O(n\log n)\)
+60@@Stabbing Intervals@@Closed intervals \(I_i=[s_i,f_i]\) with integer endpoints \(s_i\le f_i\).@@A smallest set of points such that every interval contains at least one selected point.@@\(O(n\log n)\)
+#S Interval colouring
+61@@Coloring Half-Open Intervals@@Half-open intervals \(I_i=[s_i,f_i)\) with integer endpoints \(s_i<f_i\).@@A colouring with the fewest colours such that overlapping intervals receive different colours.@@\(O(n\log n)\)
+62@@Maximum Simultaneous Intervals@@Closed intervals \(I_i=[s_i,f_i]\) with integer endpoints \(s_i\le f_i\).@@A time \(t\) contained in as many intervals as possible, together with the indices of all intervals containing it.@@\(O(n\log n)\)
+63@@Interval Coloring with Demands@@Closed integer-endpoint intervals \(I_1,\dots,I_n\) and positive integer demands \(d_1,\dots,d_n\). Let \(N=\sum_i d_i\).@@Assign \(d_i\) distinct colours to each interval, with disjoint colour sets on overlapping intervals, using the fewest colours overall.@@\(O(N\log N)\)
+#S Total completion time
+64@@Weighted Total Completion Time@@Jobs \(1,\dots,n\) with positive integer processing times \(p_i\) and weights \(w_i\).@@An order on one machine, starting at time zero without idle time, minimizing \(\sum_i w_iC_i\), where \(C_i\) is job \(i\)'s completion time.@@\(O(n\log n)\)
+65@@Minimum Total Waiting Time@@Jobs with positive integer processing times \(p_1,\dots,p_n\).@@An order on one machine, starting at time zero without idle time, minimizing the sum of the jobs' starting times.@@\(O(n\log n)\)
+66@@Maximum Lateness@@Jobs with positive integer processing times \(p_i\) and integer deadlines \(d_i\).@@An order on one machine, starting at time zero without idle time, minimizing \(\max_i(C_i-d_i)\). Lateness may be negative.@@\(O(n\log n)\)
+#S Shortest paths with nonnegative weights
+67@@Nearest Facility@@A directed graph with nonnegative integer edge weights and a nonempty set \(S\subseteq V\) of facilities.@@For every vertex \(v\), the minimum weighted distance from a facility to \(v\) and a facility attaining it. Use \(+\infty\) and no facility if unreachable.@@\(O((n+m)\log n)\)
+68@@One Free Edge@@A directed graph with nonnegative integer edge weights and vertices \(s,t\).@@The minimum cost of an \(s\)–\(t\) path when at most one edge on it may be traversed for free, or \(+\infty\) if no path exists.@@\(O((n+m)\log n)\)
+69@@Vertex Tolls@@A directed graph with nonnegative integer edge costs \(w(u,v)\) and vertex tolls \(c(v)\), and vertices \(s,t\).@@The minimum sum of edge costs and vertex tolls on an \(s\)–\(t\) path, including tolls at both endpoints, or \(+\infty\) if unreachable.@@\(O((n+m)\log n)\)
+#S Minimum spanning trees
+70@@Minimum Spanning Forest@@An undirected graph \(G\) with integer edge weights, possibly disconnected.@@A minimum-total-weight forest containing one spanning tree of each connected component.@@\(O((n+m)\log n)\)
+71@@MST after One Edge Insertion@@An MST \(T\) of a connected weighted graph \(G\), and a new edge \(e=uv\notin E(G)\) with \(u\ne v\) and its integer weight. The tree is given by adjacency lists.@@An MST of \(G+e\).@@\(O(n)\)
+72@@Minimum Bottleneck Spanning Tree@@A connected graph with integer edge weights and \(n\ge2\).@@A spanning tree minimizing the weight of its heaviest edge.@@\(O((n+m)\log n)\)
+73@@Maximum Spanning Tree@@A connected graph \(G\) with integer edge weights.@@A spanning tree of maximum total weight.@@\(O((n+m)\log n)\)
+74@@MST with Required Edges@@A connected graph \(G\) with integer edge weights and a set \(F\subseteq E\) of required edges.@@A minimum-weight spanning tree containing every edge in \(F\), or a report that no such tree exists.@@\(O((n+m)\log n)\)
+75@@Threshold Connectivity Queries@@A graph \(G\) with integer edge weights and \(q\) queries \((s_i,t_i,b_i)\).@@For each query, whether there is an \(s_i\)–\(t_i\) path all of whose edge weights are at most \(b_i\).@@\(O((n+m+q)\log(n+q))\)
+#T dp
+#S Weighted interval scheduling
+76@@Scheduling at Most k Intervals@@Closed intervals \(I[1..n]\), nonnegative integer weights \(w[1..n]\), and \(1\le k\le n\).@@A pairwise disjoint subcollection of at most \(k\) intervals with maximum total weight.@@\(O(n\log n+nk)\)
+77@@Weighted Scheduling with a Required Interval@@Closed intervals \(I[1..n]\), nonnegative integer weights \(w[1..n]\), and a designated interval \(I_r\).@@A maximum-weight pairwise disjoint subcollection containing \(I_r\).@@\(O(n\log n)\)
+78@@Weighted Scheduling with Turnaround Time@@Closed intervals \(I[1..n]\), nonnegative integer weights \(w[1..n]\), and an integer \(\Delta\ge0\).@@A maximum-weight subcollection such that consecutive chosen intervals satisfy \(f_i+\Delta<s_j\).@@\(O(n\log n)\)
+#S Subset sum
+79@@Equal-Sum Partition@@A positive integer array \(A[1..n]\); write \(S=\sum_i A[i]\).@@A partition of the indices into two sets of equal sum, or a report that none exists.@@\(O(nS)\)
+80@@Most Balanced Partition@@A positive integer array \(A[1..n]\); write \(S=\sum_i A[i]\).@@A partition of the indices minimizing the absolute difference between the two sums.@@\(O(nS)\)
+81@@Subset Sum with Fewest Items@@A positive integer array \(A[1..n]\) and a positive integer target \(K\).@@A smallest set of indices summing to \(K\), or a report that none exists.@@\(O(nK)\)
+#S Knapsack
+82@@Unbounded Knapsack@@Positive integer weights \(w[1..n]\), nonnegative integer values \(v[1..n]\), and positive integer capacity \(W\).@@Nonnegative multiplicities \(a_i\) maximizing \(\sum_i a_iv_i\) subject to \(\sum_i a_iw_i\le W\).@@\(O(nW)\)
+83@@Exact-Weight Knapsack@@Positive integer weights \(w[1..n]\), nonnegative integer values \(v[1..n]\), and positive integer target \(W\).@@A maximum-value subset of total weight exactly \(W\), or a report that none exists.@@\(O(nW)\)
+84@@Knapsack with Two Resource Limits@@Positive integer resource requirements \(a[1..n], b[1..n]\), nonnegative values \(v[1..n]\), and positive integer limits \(A,B\).@@A maximum-value subset \(J\) with \(\sum_{i\in J}a_i\le A\) and \(\sum_{i\in J}b_i\le B\).@@\(O(nAB)\)
+#S Longest increasing subsequence
+85@@Maximum-Weight Increasing Subsequence@@An integer array \(A[1..n]\) and nonnegative integer weights \(w[1..n]\).@@Increasing indices \(i_1<\cdots<i_k\) with strictly increasing values and maximum total weight.@@\(O(n^2)\)
+86@@Longest Bitonic Subsequence@@An integer array \(A[1..n]\).@@A longest subsequence that strictly increases to a peak and then strictly decreases; either side may consist only of the peak.@@\(O(n^2)\)
+87@@Counting Longest Increasing Subsequences@@An integer array \(A[1..n]\) and an integer modulus \(p\ge2\).@@The maximum increasing-subsequence length and the number of index sequences attaining it, modulo \(p\).@@\(O(n^2)\)
+88@@Longest Nondecreasing Subsequence@@An integer array \(A[1..n]\).@@Indices of a longest subsequence whose values are nondecreasing.@@\(O(n\log n)\)
+89@@Fewest Deletions to Make an Array Increasing@@An integer array \(A[1..n]\).@@A smallest set of indices to delete so that the retained entries are strictly increasing.@@\(O(n\log n)\)
+90@@Nesting Rectangles@@\(n\) rectangles with positive integer widths \(a_i\) and heights \(b_i\); rotations are not allowed.@@A longest chain with both width and height strictly increasing.@@\(O(n\log n)\)
+#S Longest common subsequence
+91@@Longest Palindromic Subsequence@@A string \(A[1..n]\).@@A longest subsequence that reads the same forwards and backwards.@@\(O(n^2)\)
+92@@Shortest Common Supersequence@@Strings \(A[1..n]\) and \(B[1..m]\).@@A shortest string containing both inputs as subsequences.@@\(O(nm)\)
+93@@Common Subsequence of Three Strings@@Strings \(A[1..n]\), \(B[1..m]\), and \(C[1..\ell]\).@@The length of a longest subsequence common to all three strings.@@\(O(nm\ell)\)
+#S Edit distance
+94@@Edit Distance with Unequal Costs@@Strings \(A[1..n], B[1..m]\) and nonnegative integer costs \(d,a,s\) for a deletion, insertion, and substitution.@@The minimum edit cost and an alignment attaining it; matching equal characters costs zero.@@\(O(nm)\)
+95@@Closest Substring by Edit Distance@@Strings \(A[1..n]\) and \(B[1..m]\).@@A contiguous substring of \(B\) having minimum edit distance from \(A\), together with that distance. The empty substring is allowed.@@\(O(nm)\)
+96@@Editing with Insertions and Deletions@@Strings \(A[1..n]\) and \(B[1..m]\).@@The minimum number of edits needed to transform \(A\) into \(B\) when only insertions and deletions are permitted.@@\(O(nm)\)
+#S Independent sets on trees
+97@@Maximum-Weight Independent Set on a Tree@@A tree \(T\) with nonnegative integer vertex weights \(w\).@@An independent set of maximum total weight.@@\(O(n)\)
+98@@Minimum-Weight Vertex Cover on a Tree@@A tree \(T\) with nonnegative integer vertex costs \(c\).@@A minimum-cost vertex set containing at least one endpoint of every edge.@@\(O(n)\)
+99@@Counting Independent Sets of a Tree@@A tree \(T\) and an integer modulus \(p\ge2\).@@The number of all independent sets, including the empty set, modulo \(p\).@@\(O(n)\)
+#S Optimal binary search trees
+100@@Height-Bounded Optimal Search Tree@@Increasing keys \(x[1..n]\), positive integer access frequencies \(f[1..n]\), and a positive integer height limit \(h\). Height counts vertices on a longest root-to-leaf path.@@A binary search tree of height at most \(h\) minimizing the weighted number of comparisons, or a report that none exists.@@\(O(hn^3)\)
+101@@Optimal Alphabetic Tree@@Positive integer weights \(w[1..n]\) in a fixed order.@@A full binary tree whose leaves, left to right, are \(1,\dots,n\), minimizing \(\sum_i w_i\,\mathrm{depth}(i)\). A one-leaf tree is allowed.@@\(O(n^3)\)
+102@@Search Trees with Unsuccessful Queries@@Increasing keys \(x[1..n]\), nonnegative successful-query frequencies \(f[1..n]\), and nonnegative gap-query frequencies \(q[0..n]\). Gap \(i\) is between \(x_i\) and \(x_{i+1}\), with unbounded end gaps.@@A search tree minimizing the total number of key comparisons over both kinds of query, weighted by their frequencies.@@\(O(n^3)\)
+#S Shortest paths with negative weights
+103@@Cheapest Walk with an Edge Limit@@A directed graph with integer edge weights, vertices \(s,t\), and a positive integer \(k\). Negative cycles are permitted.@@A minimum-weight \(s\)–\(t\) walk with at most \(k\) edges, or a report that none exists. Vertices and edges may repeat.@@\(O(k(n+m))\)
+104@@Shortest Paths in a Weighted DAG@@A directed acyclic graph with integer edge weights and a source \(s\). Weights may be negative.@@The minimum path weight from \(s\) to every vertex, with \(+\infty\) for unreachable vertices.@@\(O(n+m)\)
+105@@Distances to a Destination@@A directed graph with integer edge weights and no negative cycle, and a destination \(t\).@@For every vertex \(v\), the minimum weight of a path from \(v\) to \(t\), or \(+\infty\) if no path exists.@@\(O(n+nm)\)
+#S Negative cycles
+106@@A Reachable Negative Cycle@@A directed graph with integer edge weights and a source \(s\).@@A negative-weight cycle reachable from \(s\), or a report that none exists.@@\(O(n(n+m))\)
+107@@Vertices with Unboundedly Small Walk Weights@@A directed graph with integer edge weights and a source \(s\).@@All vertices \(v\) for which \(s\)–\(v\) walks have arbitrarily negative weight.@@\(O(n(n+m))\)
+108@@A Cycle below a Mean-Weight Threshold@@A directed graph with integer edge weights and a rational threshold \(a/b\), where \(a\) is an integer and \(b\) is a positive integer.@@A directed cycle whose average edge weight is less than \(a/b\), or a report that none exists.@@\(O(n(n+m))\)
+#S All-pairs shortest paths
+109@@Transitive Closure@@A directed graph \(G\).@@A Boolean matrix \(R\) with \(R[i,j]=\) true exactly when a directed path from \(i\) to \(j\) exists. Zero-edge paths are allowed.@@\(O(n^3)\)
+110@@Minimum-Bottleneck Paths@@A directed graph with nonnegative integer edge weights.@@For every ordered pair, the smallest possible maximum edge weight on a path; use zero for a zero-edge path and \(+\infty\) for an unreachable pair.@@\(O(n^3)\)
+111@@Minimum-Weight Directed Cycle@@A directed graph without self-loops, with integer edge weights and no negative cycle.@@The minimum weight of a directed cycle, or a report that no cycle exists.@@\(O(n^3)\)
+#T flow
+#S Maximum flow and minimum cut
+115@@Flow with Several Sources and Sinks@@A directed graph with nonnegative integer edge capacities and disjoint nonempty source and sink sets \(A,B\).@@A capacity-respecting flow conserving flow outside \(A\cup B\), with nonnegative net outflow at each source and nonnegative net inflow at each sink, maximizing total net outflow from \(A\).@@\(O(n(n+m)^2)\)
+116@@Flow with Vertex Capacities@@A flow network \((G,c,s,t)\) and nonnegative integer bounds \(b(v)\) for vertices other than \(s,t\).@@A maximum flow whose total inflow at every internal vertex \(v\) is at most \(b(v)\).@@\(O(n(n+m)^2)\)
+117@@Circulation with Lower Bounds@@A directed graph and integer edge bounds \(0\le\ell(e)\le u(e)\).@@An assignment \(\ell(e)\le f(e)\le u(e)\) conserving flow at every vertex, or a report that none exists.@@\(O(n(n+m)^2)\)
+118@@One Unit of Additional Capacity@@A flow network, an integral maximum flow \(f\), and an edge \(e\) whose capacity is increased by one.@@A maximum flow for the modified network.@@\(O(n+m)\)
+119@@Checking a Maximum-Flow Claim@@A flow network \((G,c,s,t)\) and an integer assignment \(f(e)\) to its edges.@@If \(f\) is infeasible, a violated capacity or conservation constraint. Otherwise, either an augmenting path proving nonoptimality or a cut proving that \(f\) is maximum.@@\(O(n+m)\)
+120@@Is the Minimum Cut Unique?@@A flow network and an integral maximum flow \(f\).@@Whether its minimum cut is unique as a source-side vertex set; if not, two distinct minimum cuts.@@\(O(n+m)\)
+#S Edge-disjoint paths
+121@@Edge-Disjoint Paths between Terminal Sets@@A directed graph and disjoint nonempty vertex sets \(A,B\).@@A largest collection of edge-disjoint paths, each starting in \(A\) and ending in \(B\). Endpoints may be shared; write \(F\) for the optimum number.@@\(O((F+1)(n+m))\)
+122@@Edge-Disjoint Paths to Distinct Destinations@@A directed graph, a source \(s\), and a set \(T\subseteq V\setminus\{s\}\).@@A largest collection of edge-disjoint paths from \(s\) to distinct vertices of \(T\).@@\(O(n(n+m))\)
+123@@Minimum Directed Edge Separator@@A directed graph and distinct vertices \(s,t\).@@A smallest edge set whose deletion makes \(t\) unreachable from \(s\).@@\(O(n(n+m))\)
+#S Vertex-disjoint paths
+124@@Vertex-Disjoint Paths between Terminal Sets@@A directed graph and disjoint nonempty terminal sets \(A,B\).@@A largest collection of paths from \(A\) to \(B\) with no shared vertices, including endpoints.@@\(O(n(n+m))\)
+125@@Minimum Internal Vertex Separator@@A directed graph and distinct vertices \(s,t\) with \((s,t)\notin E\).@@A smallest set of vertices other than \(s,t\) whose deletion makes \(t\) unreachable from \(s\).@@\(O(n(n+m))\)
+126@@Edge-Disjoint Paths with Vertex Limits@@A directed graph, distinct vertices \(s,t\), and nonnegative integer limits \(b(v)\) for internal vertices.@@A largest collection of edge-disjoint \(s\)–\(t\) paths in which each internal vertex \(v\) occurs in at most \(b(v)\) paths.@@\(O(n(n+m))\)
+#S Edge-disjoint paths, undirected
+127@@Edge Connectivity of an Undirected Graph@@A connected undirected graph on \(n\ge2\) vertices.@@A smallest edge set whose deletion disconnects the graph.@@\(O(n^2(n+m))\)
+128@@Undirected Paths with Edge-Use Capacities@@An undirected graph, distinct \(s,t\), and nonnegative integer capacities \(c(e)\).@@A maximum-size multiset of \(s\)–\(t\) paths using each edge at most \(c(e)\) times, represented by at most \(m\) paths with positive integer multiplicities.@@\(O(n+m+nm^2)\)
+129@@Two Edge-Disjoint Routes or a Small Separator@@An undirected graph and distinct vertices \(s,t\).@@Two edge-disjoint \(s\)–\(t\) paths, or a set of at most one edge whose deletion separates them.@@\(O(n+m)\)
+#S Bipartite matching
+130@@Bipartite Matching with Vertex Quotas@@A bipartite graph \(G=(X\cup Y,E)\) and nonnegative integer quotas \(b(v)\).@@A largest edge subset in which each vertex \(v\) is incident to at most \(b(v)\) chosen edges.@@\(O(n(n+m)^2)\)
+131@@Bipartite Matching with Required Edges@@A bipartite graph \(G=(X\cup Y,E)\) and a specified edge set \(R\subseteq E\).@@A largest matching containing every edge of \(R\), or a report that none exists.@@\(O(n(n+m))\)
+132@@Matching Covering Specified Left Vertices@@A bipartite graph \(G=(X\cup Y,E)\) and a subset \(Q\subseteq X\).@@A largest matching that matches every vertex of \(Q\), or a report that none exists.@@\(O(n(n+m))\)
+#S Vertex cover in bipartite graphs
+133@@Minimum-Weight Bipartite Vertex Cover@@A bipartite graph \(G=(X\cup Y,E)\) and nonnegative integer vertex costs \(c(v)\).@@A vertex cover of minimum total cost.@@\(O(n(n+m)^2)\)
+134@@Maximum-Weight Bipartite Independent Set@@A bipartite graph \(G=(X\cup Y,E)\) and nonnegative integer weights \(w(v)\).@@An independent vertex set of maximum total weight.@@\(O(n(n+m)^2)\)
+135@@Vertex Cover with Required Vertices@@A bipartite graph \(G=(X\cup Y,E)\) and a specified vertex set \(R\).@@A smallest vertex cover containing all of \(R\).@@\(O(n(n+m))\)
+#S Baseball elimination
+136@@Possible First Place with Ties Allowed@@Current wins \(w[1..n]\), a symmetric matrix \(g[1..n,1..n]\) of remaining game counts with zero diagonal, and a team \(x\). Each game has one winner.@@An allocation of remaining wins in which no team finishes above \(x\), or a report that none exists. Counts are nonnegative integers.@@\(O(n^6)\)
+137@@League Winner with Prescribed Results@@Current wins \(w\), remaining counts \(g\), a designated team \(x\), and nonnegative counts \(h_{ij}\) prescribing wins for \(i\) against \(j\), with \(h_{ij}+h_{ji}\le g_{ij}\) and \(h_{ii}=0\). There are \(n\) teams.@@A remaining-win allocation obeying the prescriptions and making \(x\) strictly first, or a report that none exists.@@\(O(n^6)\)
+138@@League Completion under Win Caps@@Current wins \(w[1..n]\), a symmetric nonnegative remaining-game matrix \(g\) with zero diagonal, and integer final-win caps \(U[1..n]\).@@An allocation in which every team \(i\) finishes with at most \(U_i\) wins, or a report that none exists. Each remaining game has one winner.@@\(O(n^6)\)
+#S Project selection
+139@@Projects with Prerequisites@@A directed graph on \(n\) projects with \(m\) prerequisite arcs and integer profits \(w(v)\), which may be negative. An arc \(u\to v\) requires choosing \(v\) whenever \(u\) is chosen.@@A prerequisite-closed project set of maximum total profit. The empty set is allowed.@@\(O(n(n+m)^2)\)
+140@@Required and Forbidden Projects@@A directed prerequisite graph with integer project profits, a required set \(R\), and a forbidden set \(F\). Write \(n=|V|\), \(m=|E|\).@@A maximum-profit prerequisite-closed set containing \(R\) and avoiding \(F\), or a report that none exists.@@\(O(n(n+m)^2)\)
+141@@Projects with Penalties for Missing Prerequisites@@A directed graph on \(n\) projects with integer profits \(w(v)\) and a nonnegative integer penalty \(p(u,v)\) on each of its \(m\) arcs.@@A set \(A\) maximizing \(\sum_{v\in A}w(v)-\sum_{u\in A,\,v\notin A}p(u,v)\). A missing prerequisite incurs its penalty instead of making the choice infeasible.@@\(O(n(n+m)^2)\)
+</script>
+<script type="text/plain" id="d-sk">
+#76
+S|Sort by start; next[i] as in lecture. \(\mathrm{opt}(i,j)\) = max weight from intervals \(i..n\) using at most \(j\). Answer \(\mathrm{opt}(1,k)\).
+E|\(\mathrm{opt}(i,j)=\max\{\mathrm{opt}(i+1,j),\;w_i+\mathrm{opt}(\mathrm{next}[i],j-1)\}\). Base \(\mathrm{opt}(n+1,j)=\mathrm{opt}(i,0)=0\).
+P|An optimal solution skips \(i\), or takes it and has at most \(j-1\) picks from \(\mathrm{next}[i]..n\).
+R|\(O(n\log n)\) to sort and find next, \(O(nk)\) subproblems at \(O(1)\): \(O(n\log n+nk)\).
+#77
+S|Delete every other interval that intersects \(I_r\). On the rest (sorted by start), \(\mathrm{opt}(i)\) = max weight from \(i..n\). Answer \(w_r+\mathrm{opt}(1)\).
+E|\(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(\mathrm{next}[i]),\;\mathrm{opt}(i+1)\}\), \(\mathrm{opt}(\text{end})=0\).
+P|Solutions containing \(I_r\) are exactly \(I_r\) plus a disjoint set of intervals compatible with it.
+R|\(O(n)\) filtering plus \(O(n\log n)\).
+#78
+S|\(\mathrm{opt}(i)\) = max weight from intervals \(i..n\) (sorted by start), with \(\mathrm{next}[i]\) = smallest \(j\) with \(s_j>f_i+\Delta\). Answer \(\mathrm{opt}(1)\).
+E|\(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(\mathrm{next}[i]),\;\mathrm{opt}(i+1)\}\), \(\mathrm{opt}(n+1)=0\).
+P|After taking \(i\), the allowed intervals are still a suffix of the sorted order.
+R|\(O(n\log n)\).
+#79
+S|If \(S\) is odd, report none. \(\mathrm{subsum}(i,L)\) = some subset of \(A[i..n]\) sums to \(L\). Answer \(\mathrm{subsum}(1,S/2)\), then trace.
+E|\(\mathrm{subsum}(i,L)=\mathrm{subsum}(i+1,L)\lor\mathrm{subsum}(i+1,L-A[i])\). \(L=0\) true; else \(i>n\) or \(L<0\) false.
+P|Two equal parts exist iff some subset sums to \(S/2\).
+R|\(O(nS)\).
+#80
+S|\(\mathrm{subsum}(i,L)\) for \(0\le L\le\lfloor S/2\rfloor\). Answer: the largest \(L\) with \(\mathrm{subsum}(1,L)\) true; difference \(S-2L\).
+E|\(\mathrm{subsum}(i,L)=\mathrm{subsum}(i+1,L)\lor\mathrm{subsum}(i+1,L-A[i])\). \(L=0\) true; else \(i>n\) or \(L<0\) false.
+P|The smaller side has some sum \(L\le S/2\), and \(S-2L\) is smallest for the largest \(L\).
+R|\(O(nS)\).
+#81
+S|\(c(i,L)\) = fewest items from \(A[i..n]\) summing to \(L\). Answer \(c(1,K)\) (\(\infty\) means none).
+E|\(c(i,L)=\min\{c(i+1,L),\;1+c(i+1,L-A[i])\}\) (second only if \(A[i]\le L\)). \(c(i,0)=0\), \(c(n+1,L>0)=\infty\).
+P|Item \(i\) is either unused or used exactly once.
+R|\(O(nK)\).
+#82
+S|\(B(c)\) = best value with capacity \(c\). Answer \(B(W)\).
+E|\(B(c)=\max\{0,\;\max_{i:\,w_i\le c}(v_i+B(c-w_i))\}\), \(B(0)=0\). Store the winning \(i\) to recover multiplicities.
+P|A non-empty optimal packing contains some item \(i\); removing one copy leaves an optimal packing of capacity \(c-w_i\).
+R|\(W\) subproblems, \(n\) choices: \(O(nW)\).
+#83
+S|\(K(i,c)\) = max value from items \(i..n\) with weight exactly \(c\). Answer \(K(1,W)\) (\(-\infty\) means none).
+E|\(K(i,c)=\max\{K(i+1,c),\;v_i+K(i+1,c-w_i)\}\) (second only if \(w_i\le c\)). \(K(n+1,0)=0\), \(K(n+1,c>0)=-\infty\).
+P|\(-\infty\) marks unreachable weights, so they never win the max.
+R|\(O(nW)\).
+#84
+S|\(K(i,x,y)\) = max value from items \(i..n\) within limits \(x,y\). Answer \(K(1,A,B)\).
+E|\(K(i,x,y)=\max\{K(i+1,x,y),\;v_i+K(i+1,x-a_i,y-b_i)\}\) (second only if both fit). \(K(n+1,x,y)=0\).
+P|Item \(i\) is skipped or taken, using up both resources.
+R|\(O(nAB)\).
+#85
+S|\(L(i)\) = max weight of an increasing subsequence starting at \(i\). Answer \(\max_iL(i)\).
+E|\(L(i)=w_i+\max(\{0\}\cup\{L(j):j>i,\;A[j]>A[i]\})\).
+P|Try every possible second element \(j\); induct downward on \(i\).
+R|\(O(n^2)\).
+#86
+S|\(\mathrm{Inc}(i)\) = longest increasing subsequence ending at \(i\); \(\mathrm{Dec}(i)\) = longest decreasing one starting at \(i\). Answer \(\max_i(\mathrm{Inc}(i)+\mathrm{Dec}(i)-1)\).
+E|\(\mathrm{Inc}(i)=1+\max\{\mathrm{Inc}(j):j<i,A[j]<A[i]\}\); \(\mathrm{Dec}(i)=1+\max\{\mathrm{Dec}(j):j>i,A[j]<A[i]\}\). Empty max = 0.
+P|Fixing the peak makes the two sides independent.
+R|\(O(n^2)\).
+#87
+S|\(L(i)\) = LIS length starting at \(i\); \(N(i)\) = number attaining it (mod \(p\)). Answer \(\ell=\max L(i)\) and \(\sum_{L(i)=\ell}N(i)\bmod p\).
+E|\(L(i)=1+\max\{L(j):j>i,A[j]>A[i]\}\). \(N(i)=1\) if \(L(i)=1\), else \(\sum N(j)\) over \(j>i\), \(A[j]>A[i]\), \(L(j)=L(i)-1\).
+P|Grouping by the second element counts each sequence exactly once.
+R|\(O(n^2)\).
+#88
+S|Right to left, \(\mathrm{pos}[k]\) = index with the largest starting value of a nondecreasing subsequence of length \(k\).
+E|If \(A[i]\le A[\mathrm{pos}[m]]\): extend, \(m{+}{+}\), \(\mathrm{pos}[m]=i\). Else take the smallest \(j\) with \(A[\mathrm{pos}[j]]<A[i]\) and set \(\mathrm{pos}[j]=i\). Set parent\([i]\) = pos\([j-1]\).
+P|The values \(A[\mathrm{pos}[k]]\) are non-increasing in \(k\), and a larger start is never worse.
+R|Binary search per element: \(O(n\log n)\).
+#89
+S|Find an LIS with the lecture's \(\mathrm{pos}[k]\) algorithm, keeping parent\([i]\) = pos\([j-1]\). Delete every index not on it.
+E|If \(A[i]<A[\mathrm{pos}[m]]\): \(\mathrm{pos}[{+}{+}m]=i\). Else smallest \(j\) with \(A[\mathrm{pos}[j]]\le A[i]\), set \(\mathrm{pos}[j]=i\).
+P|Kept entries must form an increasing subsequence, so keeping the most means deleting the fewest.
+R|\(O(n\log n)\).
+#90
+S|Sort by width increasing, ties by height **decreasing**; find a strict LIS of the heights with \(\mathrm{pos}[k]\).
+E|Same update as the fast LIS algorithm.
+P|The tie rule stops two rectangles of equal width both appearing in an increasing height sequence.
+R|\(O(n\log n)\).
+#91
+S|\(P(i,j)\) = longest palindromic subsequence length in \(A[i..j]\). Answer \(P(1,n)\).
+E|If \(i<j\) and \(A[i]=A[j]\): \(2+P(i+1,j-1)\). If \(i<j\) otherwise: \(\max\{P(i+1,j),P(i,j-1)\}\). \(P(i,i)=1\), empty = 0. Fill by width.
+P|Equal end characters can both be used; otherwise at least one end is unused.
+R|\(O(n^2)\).
+#92
+S|\(C(i,j)\) = LCS length of \(A[i..n]\), \(B[j..m]\). SCS length is \(n+m-C(1,1)\).
+E|The LCS recurrence. Trace from \((1,1)\): output a matched character once, otherwise output the character you skip, then append leftovers.
+P|A supersequence saves one character for each pair shared in order.
+R|\(O(nm)\).
+#93
+S|\(C(i,j,k)\) = LCS length of \(A[i..], B[j..], C[k..]\). Answer \(C(1,1,1)\).
+E|\(\max\{\mathrm{SOL},C(i+1,j,k),C(i,j+1,k),C(i,j,k+1)\}\), with \(\mathrm{SOL}=1+C(i+1,j+1,k+1)\) if all three characters match, else 0. Zero past any end.
+P|Every solution uses all three first characters or skips at least one. (LCS of LCS(A,B) with C is wrong.)
+R|\(O(nm\ell)\).
+#94
+S|\(D(i,j)\) = min cost to turn \(A[i..n]\) into \(B[j..m]\). Answer \(D(1,1)\).
+E|\(\min\{a+D(i,j+1),\;d+D(i+1,j),\;s+D(i+1,j+1),\;D(i+1,j+1)\text{ if }A_i=B_j\}\), using only allowed options. \(D(n+1,m+1)=0\).
+P|These are all the ways to handle the first symbols.
+R|\(O(nm)\).
+#95
+S|\(D(i,j)\) = min cost to turn \(A[i..n]\) into some prefix of \(B[j..m]\). Answer \(\min_jD(1,j)\).
+E|Edit distance recurrence, but \(D(n+1,j)=0\) for every \(j\) (the substring may end anywhere). Trace from the best \((1,j)\) until \(i=n+1\) at column \(j'\): substring \(B[j..j'-1]\).
+P|Trying every start \(j\) and letting the end be free covers every substring.
+R|\(O(nm)\).
+#96
+S|\(D(i,j)\) = min insertions/deletions to turn \(A[i..n]\) into \(B[j..m]\). Answer \(D(1,1)=n+m-2\,\mathrm{LCS}\).
+E|\(\min\{1+D(i+1,j),\;1+D(i,j+1),\;D(i+1,j+1)\text{ if }A_i=B_j\}\). \(D(n+1,m+1)=0\).
+P|Untouched characters form a common subsequence; keep the longest one.
+R|\(O(nm)\).
+#97
+S|\(I^+(v),I^-(v)\) = best weight in the subtree of \(v\) with / without \(v\). Answer \(\max\) at the root.
+E|\(I^+(v)=w(v)+\sum I^-(c)\), \(I^-(v)=\sum\max\{I^+(c),I^-(c)\}\). Leaf: \(w(v)\) and 0.
+P|Induction on height; child subtrees do not interact.
+R|\(O(n)\).
+#98
+S|\(I^+(v),I^-(v)\) = min cover cost of the subtree with / without \(v\). Answer \(\min\) at the root.
+E|\(I^+(v)=c(v)+\sum\min\{I^+(u),I^-(u)\}\), \(I^-(v)=\sum I^+(u)\). Leaf: \(c(v)\) and 0.
+P|If \(v\) is not in the cover, every child edge forces the child in.
+R|\(O(n)\).
+#99
+S|\(I^+(v),I^-(v)\) = number of independent sets of the subtree containing / not containing \(v\). Answer their sum at the root, mod \(p\).
+E|\(I^+(v)=\prod I^-(u)\), \(I^-(v)=\prod(I^+(u)+I^-(u))\). Leaf: 1 and 1.
+P|Choices in different child subtrees are independent, so counts multiply.
+R|\(O(n)\) arithmetic operations.
+#100
+S|\(C(t,i,j)\) = best cost for keys \(i..j\) with height at most \(t\). Answer \(C(h,1,n)\) (\(\infty\) means none).
+E|\(C(t,i,j)=F_{i,j}+\min_{i\le r\le j}\{C(t-1,i,r-1)+C(t-1,r+1,j)\}\). Empty range 0; non-empty with \(t=0\) is \(\infty\).
+P|The two subtrees of the root have height at most \(t-1\).
+R|\(O(hn^2)\) subproblems, \(O(n)\) each: \(O(hn^3)\).
+#101
+S|\(C(i,j)\) = best cost of a tree with leaves \(i..j\). Answer \(C(1,n)\).
+E|\(C(i,i)=0\); \(C(i,j)=\sum_{k=i}^{j}w_k+\min_{i\le r<j}\{C(i,r)+C(r+1,j)\}\).
+P|The root splits the leaves into two blocks and adds 1 to every leaf depth.
+R|\(O(n^3)\).
+#102
+S|\(C(i,j)\) covers keys \(i..j\) and gaps \(i-1..j\). Answer \(C(1,n)\).
+E|\(W_{i,j}=\sum_{k=i}^{j}f_k+\sum_{k=i-1}^{j}q_k\). \(C(i,i-1)=0\); \(C(i,j)=W_{i,j}+\min_{i\le r\le j}\{C(i,r-1)+C(r+1,j)\}\).
+P|Every query reaching this subtree compares with its root once.
+R|\(O(n^3)\).
+#103
+S|\(D(v,i)\) = cheapest \(s\to v\) walk with at most \(i\) edges. Answer \(D(t,k)\).
+E|\(D(v,i)=\min\{D(v,i-1),\min_{uv\in E}D(u,i-1)+l_{uv}\}\). \(D(s,0)=0\), else \(\infty\). Keep a parent per layer.
+P|The Bellman–Ford induction; it never needs the no-negative-cycle assumption for "at most \(i\) edges". Use two layers, not one array.
+R|\(O(k(n+m))\).
+#104
+S|\(d(v)\) = shortest distance from \(s\) to \(v\). Compute in topological order.
+E|\(d(s)=0\); \(d(v)=\min_{uv\in E}\{d(u)+l_{uv}\}\), \(\infty\) if no in-neighbour.
+P|Every in-neighbour of \(v\) is final before \(v\).
+R|\(O(n+m)\).
+#105
+S|\(D(v,i)\) = shortest \(v\to t\) distance using at most \(i\) edges. Answer \(D(v,n-1)\).
+E|\(D(v,i)=\min\{D(v,i-1),\min_{vu\in E}\,l_{vu}+D(u,i-1)\}\). \(D(t,0)=0\), else \(\infty\). (Same as Bellman–Ford on the reversed graph.)
+P|Condition on the first edge of the path.
+R|\(O(n+nm)\).
+#106
+S|\(D(v,i)\) from \(s\) with parent\((v,i)\), up to \(i=n\).
+E|Bellman–Ford recurrence. If \(D(w,n)<D(w,n-1)\), trace parents from \((w,n)\) and output the repeated-vertex cycle; else report none.
+P|The traced path has exactly \(n\) edges, and its cycle must be negative (finding a negative cycle claim).
+R|\(O(n(n+m))\).
+#107
+S|\(D(v,i)\) from \(s\) up to \(i=n\). Let \(W=\{w:D(w,n)<D(w,n-1)\}\). Output everything reachable from \(W\).
+E|Bellman–Ford recurrence, then one BFS from \(W\).
+P|Every reachable negative cycle has an edge that still improves, so it is reached from \(W\); each \(w\in W\) lies after a negative cycle.
+R|\(O(n(n+m))\).
+#108
+S|Reweight \(l'=b\,l-a\). \(D(v,i)\) with \(D(v,0)=0\) for all \(v\) (a super-source).
+E|Bellman–Ford recurrence up to \(i=n\); find a negative cycle if the last layer improves.
+P|\(\sum_C(b\,l_e-a)<0\iff\) average of \(l_e\) on \(C\) is below \(a/b\).
+R|\(O(n(n+m))\).
+#109
+S|\(R(i,j,k)\) = is there an \(i\to j\) path with intermediates in \(\{1..k\}\). Answer \(R(i,j,n)\).
+E|\(R(i,j,k+1)=R(i,j,k)\lor\big(R(i,k+1,k)\land R(k+1,j,k)\big)\). Base: true if \(i=j\) or \(ij\in E\).
+P|A path avoids \(k+1\) or splits there.
+R|\(O(n^3)\).
+#110
+S|\(B(i,j,k)\) = smallest bottleneck over \(i\to j\) paths with intermediates in \(\{1..k\}\). Answer \(B(i,j,n)\).
+E|\(B(i,j,k+1)=\min\{B(i,j,k),\max(B(i,k+1,k),B(k+1,j,k))\}\). Base \(0\) if \(i=j\), \(l_{ij}\) if edge, else \(\infty\).
+P|A path through \(k+1\) has bottleneck equal to the larger of its two halves.
+R|\(O(n^3)\).
+#111
+S|Floyd–Warshall \(D(i,j,n)\). Answer \(\min_{uv\in E}\{l_{uv}+D(v,u,n)\}\); \(\infty\) means no cycle.
+E|\(D(i,j,k+1)=\min\{D(i,j,k),D(i,k+1,k)+D(k+1,j,k)\}\).
+P|A cycle through edge \(uv\) is that edge plus a \(v\to u\) path.
+R|\(O(n^3)\).
+</script>
+<script type="text/plain" id="d-full">
+===frame|A-1,A-2,L14-8
+## Lecture 11: Dynamic Programming (p. A-1)
+- **Dynamic programming (DP):** if there is a recurrence relation with only a small number of subproblems (e.g. polynomially many). (A subproblem is one smaller version of the original question, identified by its parameters.)
+- Example: Fibonacci sequence, \(F(n)=F(n-1)+F(n-2)\), \(F(1)=F(2)=1\).
+- The subproblem is \(F(i)\) for \(i=1\) to \(n\), so it really only has \(n\) subproblems, repeated.
+- (Naive recurrence: \(\Theta(1.618^n)\).)
+- DP works by answering each distinct question once and looking it up instead of reanswering.
+- There are two approaches to solve efficiently: top-down memoization and bottom-up computation (both worked out for Fibonacci on the Fibonacci card).
+## The framework (p. A-2)
+- **Framework:** store the intermediate values so that we don't need to recompute them.
+- **Top-down approach:** if there are polynomially many subproblems with additional polynomial-time processing, then total = (# of subproblems) × (work per subproblem), which is polynomial time.
+- How to think about it: top-down starts from \(F(n)\) and breaks into subproblems if not computed already. If computed, it is just an \(O(1)\) call. If not computed, think about the work done to **merge** subproblems, not the total of all work done by each subproblem too.
+- Example: \(F(n)=F(n-1)+F(n-2)\): \(O(1)\) calling, \(O(1)\) addition and \(O(1)\) storing the result, so \(O(1)\) of its own work.
+- **Key:** designing an efficient DP amounts to coming up with a nice recursion (similar to D&C).
+- **D&C vs DP:** repeated subproblems / cases? (No and yes.)
+- In practice, prefer bottom-up since it is non-recursive.
+- (Sometimes we can translate from top-down to bottom-up.)
+- (Key: the correct ordering to compute the subproblems.)
+- **Focus:** come up with the right recurrence.
+## Lecture 14: concluding remark (p. L14-8)
+- We have seen many examples and structures to design dynamic programming algorithms, from **lines to trees to graphs**.
+- With the help of homework problems and supplementary exercises, I hope that you will be familiar with this technique, with which you could solve a much larger class of interesting problems.
+- In 2022 there is a new paper, "Negative-weight single-source shortest paths in near linear time", solving a long-standing open question on this fundamental problem.
+===fib|A-1,A-2
+## The problem and why it repeats (p. A-1)
+Fibonacci sequence: \(F(n)=F(n-1)+F(n-2)\), \(F(1)=F(2)=1\).
+```
+              F(n)
+            /      \
+       F(n−1)      F(n−2)
+       /    \      /    \
+      o      o    o      o
+     / \    / \  / \    / \
+```
+- The subproblem is \(F(i)\) for \(i=1\) to \(n\), so there are really only \(n\) subproblems, repeated.
+- Naive recurrence: \(\Theta(1.618^n)\).
+- DP answers each distinct question once and looks it up instead of reanswering.
+## Top-down memoization (p. A-1)
+- Use array visited[i] to ensure we only compute each subproblem once.
+- Use array answer[i] to store the value F(i) for future lookup.
+```
+// main program
+visited[i] = false for 1 ≤ i ≤ n
+F(n)
+
+// recursive function
+F(i):
+    if visited[i] = true, return answer[i]
+    if i = 1 or i = 2, return 1
+    answer[i] = F(i−1) + F(i−2)
+    visited[i] = true
+    return answer[i]
+```
+**Time complexity:** each subproblem is computed once, and looks up two values, so \(O(n)\).
+## Bottom-up computation (p. A-2)
+```
+F[1] = F[2] = 1              // store the answer in array F
+for 3 ≤ i ≤ n do
+    F[i] = F[i−1] + F[i−2]   // look up previous F[i] instead of re-calculating
+```
+- **Time complexity:** \(O(n)\) additions.
+- But the number gets big exponentially, so one addition is not always \(O(1)\) (e.g. 10 digits + 10 digits).
+- (Honest count: \(O(n)\cdot n\to O(n^2)\).)
+===wis|A-3,A-4,A-5
+## Problem (p. A-3)
+- \(n\) intervals \([s_1,f_1],[s_2,f_2],\dots,[s_n,f_n]\) with weights \(w_1,w_2,\dots,w_n\in\mathbb{R}\).
+- Want a subset \(S\) of disjoint intervals that maximizes \(\sum_{i\in S}w_i\).
+- This is a generalization of the interval scheduling seen before.
+- Now each booking has a monetary value attached and the goal is to maximize income.
+## Step 1: exhaustive search (p. A-3)
+- Consider interval 1, either keep it or not.
+- If we choose 1, then we cannot choose any intervals intersecting with 1, so go to the next available one.
+- If we don't choose 1, then go to 2.
+- Going through one by one is \(2^n\) (exponential), **but it has redundancy**.
+- Example: \(\{1,3\}\) and \(\{3\}\) lead to the same future intervals (it is just based on the last chosen interval).
+## Step 2: the idea that removes the redundancy (p. A-3)
+- Sort the intervals by starting time, so \(s_1\le s_2\le\dots\le s_n\).
+- For each interval \(i\), use next\([i]\) to denote the smallest \(j\) with \(s_j>f_i\), \(j>i\).
+- If no such interval exists, next\([i]\) is defined as \(n+1\) (end).
+- So for interval \(i\), next\([i]\) has the property that \(\{i,\dots,\mathrm{next}[i]-1\}\) overlap it, but \(\{\mathrm{next}[i],\dots,n\}\) do not.
+## Step 3: how we get the recursion (p. A-3)
+- Write a recursion with **one parameter**, giving \(n\) subproblems.
+- Let opt\((i)\) = maximum income earned using intervals \(\{i,i+1,\dots,n\}\).
+- Want: opt\((1)\).
+- For opt\((1)\): if we choose interval 1, we get \(w_1+\mathrm{opt}(\mathrm{next}[1])\).
+- If we don't choose interval 1, we get opt\((2)\).
+- So \(\mathrm{opt}(1)=\max\{w_1+\mathrm{opt}(\mathrm{next}[1]),\;\mathrm{opt}(2)\}\).
+- ★ This recurrence is true for all \(i\).
+## Algorithm, as written (p. A-4)
+**① Sort the intervals by start time:** \(O(n\log n)\).
+**② Compute next[i]** = next \(j\) with \(j>i\), \(f_i<s_j\). (⚠ marks a bug, see "Fix in your notes".)
+```
+for i = 1 to n do
+    low = i+1, high = n+1
+    while low < high
+        mid = (low+high)/2
+        if s[mid] > f[i]
+            high = mid
+        else  low = mid          ⚠ should be mid+1
+    next[i] = low
+```
+\(n\cdot O(\log n)=O(n\log n)\), the \(\log n\) through binary search.
+**③ Top-down memoization**
+```
+// initialization
+for i = 1 to n: visited[i] = false; answer[i] = 0
+// main
+return opt(1)
+// recursive function
+opt(i):
+    if i = n+1, return 0        // base case, no interval left
+    if visited[i] = true, return answer[i]
+    answer[i] = max(w[i] + opt(next[i]), opt(i+1))
+    visited[i] = true
+    return answer[i]
+```
+**Correctness:** follows from the analysis before.
+**Runtime:** \(O(n\log n)+O(n\log n)+n\cdot O(1)=O(n\log n)\). There are \(n\) subproblems; each only accesses previous problems and combines with + and max.
+## Bottom-up implementation, from n+1 upward (p. A-5)
+```
+opt[n+1] = 0
+for i = n to 1 do
+    opt[i] = max{ w_i + opt[next[i]], opt[i+1] }
+```
+- ★ Use opt[ ] to store the calculated results, so no need to use answer[ ] and visited[ ].
+- ★ Make sure every answer used for a computation has already been calculated, ready for direct use, in bottom-up.
+## To print the intervals (p. A-5)
+```
+// run either algorithm first
+i = 1
+while i ≤ n:
+    if w_i + opt(next[i]) ≥ opt(i+1)    // taking I_i is optimal
+        print i
+        i = next[i]
+    else,  i += 1
+// this is O(n)
+```
+===subset|A-5,B-1,B-2,B-3
+## Problem (p. A-5)
+- Given \(n\) positive integers \(a_1,a_2,\dots,a_n\) and an integer \(k\).
+- Want a subset \(S\) with sum \(k\), or report that no such subset exists.
+## Step 1: exhaustive search (p. A-5)
+- Start from the first number, either keep it or not.
+- If we keep it, consider the second to \(n\)-th numbers summing to \(k-a_1\).
+- If we don't keep it, consider the second to \(n\)-th numbers summing to \(k\).
+## Step 2: subproblem and how we get the recursion (p. B-1)
+- subsum\([i,L]\) for \(1\le i\le n\) and \(L\le k\), where subsum\([i,L]\) returns true **iff** there is a subset in \(\{i..n\}\) that sums to \(L\). Total of \(n\cdot k\) subproblems.
+- So the original problem is subsum\([1,k]\).
+- So the recurrence relationship is:
+\[\mathrm{subsum}[i,L]=\underbrace{\mathrm{subsum}[i+1,L]}_{\text{not choose }a_i}\ \text{OR}\ \underbrace{\mathrm{subsum}[i+1,L-a_i]}_{\text{choose }a_i}\]
+## Top-down memoization (p. B-1)
+```
+// initialization: n×k table
+for i = 1 to n:
+    for L = 0 to k:
+        visited[i][L] = false
+        answer[i][L] = NULL
+// main
+return subsum(1, k)
+// recursive
+subsum(i, L):
+    if L == 0: return true            // reach target
+    if i > n or L < 0: return false   // no more number / exceed sum
+    if visited[i][L]: return answer[i][L]
+    answer[i][L] = subsum(i+1, L) or subsum(i+1, L−a[i])
+    visited[i][L] = true
+    return answer[i][L]
+```
+## Time and pseudo-polynomial (p. B-2)
+- **Time complexity:** total of \(n\cdot k\) subproblems, each solved by looking up 2 values, so \(O(nk)\).
+- **Pseudo-polynomial:** polynomial in the numbers' **actual values**.
+- Here: \(O(nk)\), which depends on \(k\). When \(k\) is small this is fast, but when \(k\) is big it is slow.
+- **Polynomial time:** polynomial in the **length of the input**.
+## Bottom-up implementation (p. B-2)
+- Idea: need subsum[i][L], a two-D array.
+- Base: subsum[i][0] = true, subsum[n][a_n] = subsum[n][0] = true (basically the bottom case for each).
+```
+// initialization
+subsum[i][L] = false for all 1 ≤ i ≤ n and 0 ≤ L ≤ k
+// base case
+subsum[n][a_n] = subsum[n][0] = true
+subsum[i][0] = true for all 1 ≤ i ≤ n
+// function
+for i = n to 1        // because i is counted from 1 to n →    ⚠ start at n−1
+  for L = 0 to k      // L is counted from k to 0
+    // can skip a_i, so subsum[i+1][L] needs to be true
+    if subsum[i+1][L], then subsum[i][L] = true
+    // can take a_i, so subsum[i+1][L−a_i] needs to be true
+    if (L−a_i ≥ 0 and subsum[i+1][L−a_i] = true), then subsum[i][L] = true
+        ↑ make sure not out of range
+```
+## Space efficiency and order of the two calls (p. B-3)
+- We just need a \(2k\) array instead of \(nk\): once we know the values of \(i+1\) we get \(i\); then for \(i-1\) we just need \(i\) and no longer need \(i+1\) anyway.
+- Runtime: still \(n\cdot k\), because the loop runs that way.
+- So it might be better to solve subsum\((i+1,L-a_i)\) before subsum\((i+1,L)\).
+- Since it is OR, one true choice is enough, and \(L-a_i\) is closer to the base case.
+## To trace the final answer (p. B-3)
+- Start at \((1,k)\), which we know is true.
+- If subsum\((i+1,L-a_i)\) is true, then add \(a_i\) to the set.
+- If subsum\((i+1,L)\) is true, then don't add \(a_i\) and continue.
+- (One of the two must be true, else \((1,k)\) wouldn't be true.)
+- Stop when \(L=0\).
+===knap|B-3,B-4
+## Problem (p. B-3)
+- Given \(n\) items, each of weight \(w_i\) and value \(v_i\), and a positive integer \(W\).
+- Want a subset \(S\) with \(\sum_{i\in S}w_i\le W\) that maximizes \(\sum_{i\in S}v_i\).
+## Subproblem and how we get the recursion (p. B-3)
+- Subproblem: knapsack\((i,w)\), and **keep track of the maximum value achieved**.
+- Define knapsack\((i,w)\) as the max value we can earn from items in \(\{i..n\}\) with total weight \(\le w\).
+\[\mathrm{knapsack}(i,w)=\max_{S\subseteq\{i..n\}}\Big\{\sum_{j\in S}v_j\ \Big|\ \sum_{j\in S}w_j\le w\Big\}\]
+- Two choices. Take item \(i\): \(v_i+\mathrm{knapsack}(i+1,w-w_i)\).
+- Don't take item \(i\): \(\mathrm{knapsack}(i+1,w)\).
+- So \(\mathrm{knapsack}(i,w)=\max\{v_i+\mathrm{knapsack}(i+1,w-w_i),\ \mathrm{knapsack}(i+1,w)\}\).
+- Table directions: \(i\) from 1 to \(n\), \(w\) from \(W\) to 0.
+## Top-down memoization (p. B-4)
+```
+// initialization
+for i = 1 to n
+    for w = 0 to W
+        visited[i][w] = false
+        answer[i][w] = NULL
+// main
+knapsack(1, W)
+// recursive
+knapsack(i, w)
+    if i > n, return 0        (no items left)     ⚠ must come after the next line
+    if w < 0, return −∞       (exceeds capacity)
+    if visited[i][w], return answer[i][w]
+    answer[i][w] = max(v[i] + knapsack(i+1, w−w[i]), knapsack(i+1, w))
+    visited[i][w] = true
+    return answer[i][w]
+```
+**Runtime and space:** \(O(n\cdot W)\), pseudo-polynomial.
+## Bottom-up implementation and trace (p. B-4)
+```
+knapsack[n+1][c] = 0 for all 0 ≤ c ≤ W        // n+1 is exceeding
+knapsack[i][0] = 0 for all 1 ≤ i ≤ n+1        // though not necessary
+for i = n to 1
+    for c = 0 to W
+        knapsack[i][c] = knapsack[i+1][c]     // skip item i
+        if w[i] ≤ c,
+            knapsack[i][c] = max(knapsack[i+1][c], K[i+1][c−w[i]] + v[i])
+
+To trace: c = W
+for i = 1..n,
+    if K[i][c] > K[i+1][c], print i, c = c − w[i]
+```
+\(K[i][c]>K[i+1][c]\): better than not having it, so take it.
+===lis|L12-1,L12-2
+## Lecture 12: Dynamic Programming II (p. L12-1)
+We use dynamic programming to design efficient algorithms for basic sequence and string problems. [DPV 6.2]
+- Given \(n\) numbers \(a_1,\dots,a_n\), a **subsequence** is a subset of these numbers taken in order, \(a_{i_1},a_{i_2},\dots,a_{i_k}\) where \(1\le i_1<i_2<\dots<i_k\le n\). It is **increasing** if \(a_{i_1}<a_{i_2}<\dots<a_{i_k}\).
+- **Input:** \(n\) numbers. **Output:** an increasing subsequence of maximum length.
+- Example: 5,1,9,8,8,8,4,5,6,7 ("recognize this?") has longest increasing subsequence 1,4,5,6,7.
+- By now it should be relatively straightforward to solve this using dynamic programming.
+## Subproblem and how we get the recursion (p. L12-1)
+- **Subproblems:** \(L(i)\) = length of a longest increasing subsequence starting at \(a_i\) and only using the numbers \(a_i,\dots,a_n\). So there are only \(n\) subproblems.
+- **Final answer:** after computing \(L(1),\dots,L(n)\), it is \(\max_{1\le i\le n}L(i)\).
+- **Reasoning:** given that we start at \(a_i\), we try all possible numbers \(a_j\) with \(j>i\) and \(a_j>a_i\), and form an increasing subsequence from \(a_i\) by concatenating with a longest increasing subsequence starting at \(a_j\).
+```
+a_i  <  [ a_j < · < · < · ]
+         optimal solution starting at a_j
+```
+- More precisely, \(L(i)=1+\max_{i+1\le j\le n}\{L(j)\mid a_j>a_i\}\).
+- Note that the subsequences formed must be increasing.
+- **Correctness** can be proved by induction: if \(L(i+1),\dots,L(n)\) are correct, then \(L(i)\) is also correct.
+## Bottom-up implementation (p. L12-1)
+```
+L(i) = 1  for all 1 ≤ i ≤ n        // initialization
+for i from n downto 1 do
+    for j from i+1 to n do
+        if a_j > a_i and L(j)+1 > L(i)
+            then update L(i) ← L(j)+1
+```
+Example: for 3,8,7,2,6,4,12,14,9 the L-values are 4,3,3,4,3,3,2,1,1.
+## Time and printing (p. L12-2)
+- **Time complexity:** it should be clear that it is bounded by \(O(n^2)\).
+- **Printing** is left as an exercise. One way is to keep track of the next number (e.g. parent[i] = j) when we update \(L(i)\leftarrow L(j)+1\).
+- We can also directly trace back a longest increasing subsequence using the \(L\)-values in \(O(n)\) time without extra storage.
+## Another way to think: longest path in a DAG (p. L12-2)
+- Given \(n\) numbers, create a graph of \(n\) vertices, each corresponding to a number.
+- There is a directed edge from \(i\) to \(j\) if \(j>i\) and \(a_j>a_i\).
+- An increasing subsequence corresponds to a directed path in this directed acyclic graph, and vice versa. So a longest path gives a longest increasing subsequence.
+- Example: the graph for 3,8,7,2,6,4,12,14,9 is drawn on the original page.
+- In general the longest path problem in a DAG can be solved efficiently by DP; it is a useful exercise to work out the details.
+===lisfast|L12-2,L12-3,L12-4
+## High-level summary (p. L12-2)
+- There is a clever algorithm solving the problem in \(O(n\log n)\) time.
+- The observation: we don't need to store all the subproblems, as some are "dominated" by others.
+- For each length \(k\), we only store the "best" position to start an increasing subsequence of length \(k\).
+- It will turn out that these best positions satisfy a monotone property, which lets us use binary search to update them in \(O(\log n)\) time when we consider a new element.
+## Which subproblem is best? (p. L12-2, L12-3)
+- Suppose we have computed \(L(i+1),\dots,L(n)\) and now want \(L(i)\).
+- For a given length \(k\), consider indices \(i<i_1<i_2<\dots<i_l\) with \(L(i_1)=L(i_2)=\dots=L(i_l)=k\).
+- What is the best subproblem to keep for future computations of \(L(i),L(i-1),\dots,L(1)\)?
+- Since we extend these subsequences using elements in \(\{1,\dots,i\}\), the starting **positions** are not important. What is important is the starting **value**.
+- If \(L(i_1)=L(i_2)=k\) and \(a_{i_1}>a_{i_2}\), then \(L(i_1)\) dominates \(L(i_2)\): any increasing subsequence using numbers in \(\{a_1,\dots,a_i\}\) that can be extended by one of length \(k\) starting at \(a_{i_2}\) can also be extended by one of length \(k\) starting at \(a_{i_1}\).
+- That is, among increasing subsequences of length \(k\), the one with the largest starting value is easiest to extend.
+- So define \(\mathrm{pos}[k]=\arg\max_{j>i}\{a_j\mid L(j)=k\}\) when \(L(i)\) is the current subproblem. Intuitively it is the best position to start length \(k\) after index \(i\).
+- Let \(m=\max_{i<j\le n}\{L(j)\}\), the longest length computed so far.
+- So when computing \(L(i)\) we only need \(L(\mathrm{pos}[1]),L(\mathrm{pos}[2]),\dots,L(\mathrm{pos}[m])\); the others are dominated.
+- **Example:** 2,7,6,1,4,8,5,3. When computing \(L(2)\): \(L(3)=L(5)=2\), \(L(4)=3\), \(L(6)=L(7)=L(8)=1\). We only keep pos[1] = 6 (\(a_6=8\)), pos[2] = 3 (\(a_3=6\)), pos[3] = 4 (\(a_4=1\)).
+## Monotonicity (p. L12-3)
+- Once we only keep the best subproblems, we have this important property.
+- **Claim:** \(a[\mathrm{pos}[1]]>a[\mathrm{pos}[2]]>\dots>a[\mathrm{pos}[m]]\).
+- (Intuition: a longer subsequence should be more difficult to extend, i.e. its starting value is smaller.)
+- **Proof:** suppose by contradiction there is \(j\) with \(a[\mathrm{pos}[j]]\ge a[\mathrm{pos}[j-1]]\).
+- Let an optimal increasing subsequence of length \(j\) be \(a_{p_1}<a_{p_2}<\dots<a_{p_j}\) where \(p_1=\mathrm{pos}[j]\).
+- Then \(a_{p_2}<\dots<a_{p_j}\) is an increasing subsequence of length \(j-1\) with \(a_{p_2}>a_{p_1}=a[\mathrm{pos}[j]]\ge a[\mathrm{pos}[j-1]]\).
+- This contradicts that pos[j−1] is the best position to start length \(j-1\). ∎
+## Updating with binary search (p. L12-3, L12-4)
+- Suppose we have found pos[m], pos[m−1], …, pos[1] after processing \(a_n,\dots,a_{i+1}\). Now we process \(a_i\) and update the best subproblems. Three cases.
+- **(1)** \(a_i<a[\mathrm{pos}[m]]\). The good case: we extend the longest increasing subsequence by one, adding \(a_i\) in front of the one of length \(m\) starting at pos[m]. So increase \(m\) by 1 and set pos[m] = i.
+- **(2)** \(a[\mathrm{pos}[j]]\le a_i<a[\mathrm{pos}[j-1]]\). Since \(a_i\ge a[\mathrm{pos}[j]]\), we cannot use \(a_i\) to form length \(j+1\). But we can form length \(j\) by adding \(a_i\) in front of the one of length \(j-1\) starting at pos[j−1]. This one is better than the one at pos[j], as \(a_i\ge a[\mathrm{pos}[j]]\). So update pos[j] = i.
+- **(3)** \(a[\mathrm{pos}[1]]\le a_i\). We cannot use \(a_i\) to extend any increasing subsequence because it is at least all the starting values, but we can update pos[1] = i.
+- Note that since \(a[\mathrm{pos}[m]]<a[\mathrm{pos}[m-1]]<\dots<a[\mathrm{pos}[1]]\), we can binary search for the smallest \(j\) with \(a[\mathrm{pos}[j]]\le a_i\), then update by the rules above.
+## Fast algorithm (p. L12-4)
+```
+m = 1,  pos[1] = n                 // base case
+for i from n−1 downto 1 do
+    if a_i < a[pos[m]], then set m ← m+1 and pos[m] = i   // longer increasing subsequence
+    else use binary search to find the smallest j so that a[pos[j]] ≤ a_i,
+         then set pos[j] = i
+return m
+```
+- (The final algorithm is very simple, but may not be easy to come up with.)
+- **Time complexity:** \(O(n\log n)\).
+- **Exercise:** write the code to print a longest increasing subsequence.
+===lcs|L12-4,L12-5
+## Problem, example and reduction (p. L12-4) [CLRS 15.3]
+- **Input:** two strings \(a_1,\dots,a_n\) and \(b_1,\dots,b_m\), each \(a_i,b_j\) a symbol.
+- **Output:** the largest \(k\) such that there exist \(i_1<\dots<i_k\) and \(j_1<\dots<j_k\) with \(a_{i_l}=b_{j_l}\) for \(1\le l\le k\).
+- One example: given two DNA sequences, identify common structures.
+```
+S1 = AAACCGTGAGTTATTCGTTCTAGAA
+S2 = CACCCCTAAGGTACCTTTGGTTC     ⇒  ACCTAGTACTTTG
+```
+The longest increasing subsequence problem is a special case of LCS:
+```
+3,8,7,2,6,4,12,14,9  (for LIS)   reduces to LCS of
+3,8,7,2,6,4,12,14,9
+2,3,4,6,7,8,9,12,14
+```
+Since the second sequence is sorted, it forces the LCS solution to be an increasing subsequence.
+## Subproblem and how we get the recursion (p. L12-5)
+- Let \(C(i,j)\) = length of an LCS of \(a_i,\dots,a_n\) and \(b_j,\dots,b_m\). The answer is \(C(1,1)\).
+- Base cases: \(C(n+1,j)=0\) for all \(j\), and \(C(i,m+1)=0\) for all \(i\) (the page writes \(C(1,m+1)\) ⚠).
+- To compute \(C(i,j)\) there are three cases, depending on whether \(a_i\) and \(b_j\) are used or not.
+- **① Use both:** if \(a_i=b_j\), put them at the beginning of a common subsequence; the remaining subproblem is an LCS of \(a_{i+1..n}\) and \(b_{j+1..m}\). So \(\mathrm{SOL}_1=1+C(i+1,j+1)\) if \(a_i=b_j\), otherwise 0.
+- **② Not use \(a_i\):** find an LCS of \(a_{i+1..n}\) and \(b_{j..m}\). \(\mathrm{SOL}_2=C(i+1,j)\).
+- **③ Not use \(b_j\):** find an LCS of \(a_{i..n}\) and \(b_{j+1..m}\). \(\mathrm{SOL}_3=C(i,j+1)\).
+- Take the best of the three: \(C(i,j)=\max\{\mathrm{SOL}_1,\mathrm{SOL}_2,\mathrm{SOL}_3\}\).
+## Correctness, time, tracing (p. L12-5)
+- **Correctness:** all solutions for \(C(i,j)\) fall into at least one of the three cases. Then prove by induction.
+- **Time:** \(n\cdot m\) subproblems, each looks up three values. With top-down memoization the total is \(O(mn)\).
+- **Tracing:** either record "parent" information when computing \(C(i,j)\), or compute it directly from \(C(i,j)\) only, by recursively going to a subproblem that gives the maximum value for \(C(i,j)\).
+## Bottom-up implementation (p. L12-5)
+```
+C(i, m+1) = 0 for all 1 ≤ i ≤ n,   C(n+1, j) = 0 for all 1 ≤ j ≤ m   // base cases
+for i from n downto 1 do
+    for j from m downto 1 do
+        if a_i = b_j, set SOL ← 1 + C(i+1, j+1), else SOL ← 0
+        C(i,j) = max{ SOL, C(i+1,j), C(i,j+1) }
+```
+===edit|L12-5,L12-6,L12-7
+## Problem and example (p. L12-5, L12-6) [DPV 6.3]
+- **Input:** two strings \(a_1,\dots,a_n\) and \(b_1,\dots,b_m\).
+- **Output:** the minimum \(k\) so that \(k\) add / delete / change operations transform \(a\) into \(b\).
+```
+S - N O W Y          - S N O W - Y
+S U N N - Y          S U N - - N Y
+  Cost: 3              Cost: 5
+```
+- First way: match S, add U, match N, change O to N, delete W, match Y. Three operations.
+- The second way requires five.
+- The minimum number of operations to transform one string into another is the **edit distance**. It is a useful measure of similarity, e.g. in a word processor.
+## Subproblem and how we get the recursion (p. L12-6)
+- The recurrence is similar to LCS.
+- \(D(i,j)\) = edit distance of \(a_i,\dots,a_n\) and \(b_j,\dots,b_m\). Answer \(D(1,1)\). Base case \(D(n+1,m+1)=0\).
+- To compute \(D(i,j)\) there are four possible operations.
+**(Add)** add \(b_j\) to the current string, when \(j\le m\). Then we match one more symbol of the target string and move on. \(\mathrm{SOL}_1=1+D(i,j+1)\) if \(j\le m\), else \(\infty\).
+```
+...|abc   ⇒   ... -|abc
+...|def       ... d|ef
+```
+**(Delete)** delete \(a_i\) from the current string, when \(i\le n\). Then we move one symbol forward in the current string. \(\mathrm{SOL}_2=1+D(i+1,j)\) if \(i\le n\), else \(\infty\).
+```
+...|abc   ⇒   ... a|bc
+...|def       ... -|def
+```
+**(Change)** change \(a_i\) to \(b_j\), when \(i\le n\) and \(j\le m\). Move one symbol forward in both. \(\mathrm{SOL}_3=1+D(i+1,j+1)\), else \(\infty\).
+```
+...|abc   ⇒   ... a|bc
+...|def       ... d|ef
+```
+**(Match)** if \(i\le n\), \(j\le m\) and \(a_i=b_j\), match and move forward in both. \(\mathrm{SOL}_4=D(i+1,j+1)\), else \(\infty\).
+```
+...|abc   ⇒   ... a|bc
+...|aac       ... a|ac
+```
+Finally \(D(i,j)=\min\{\mathrm{SOL}_1,\mathrm{SOL}_2,\mathrm{SOL}_3,\mathrm{SOL}_4\}\).
+## Correctness, time, exercise (p. L12-7)
+- **Correctness:** follows from the base case and an inductive argument. In the inductive step, as discussed above, we have considered all possibilities to transform one string into another.
+- **Time:** \(m\cdot n\) subproblems, each needing a constant number of operations. With top-down memoization, \(O(nm)\).
+- **Bottom-up implementation and returning a solution:** similar to LCS. Leave as an important exercise.
+## DP as graph searching (p. L12-7)
+- Once again, DP can be thought of as finding a (shortest) path from the starting state to the target state in the state graph.
+- This connection is even more transparent when we use the state table to trace out a solution (EXPONENTIAL vs POLYNOMIAL grid on the original page, [DPV 6.3]).
+===mistree|T-1,T-2
+## Lecture 13: DP on Trees. Definitions (p. T-1)
+- Given a graph \(G=(V,E)\), a subset of vertices \(S\subseteq V\) is called an **independent set** if \(ij\notin E\) for all \(i,j\in S\) (none form an edge).
+- **Problem:** given a tree \(T=(V,E)\), want an independent set \(S\subseteq V\) of maximum cardinality.
+- Example tree drawn on the original page: 9 vertices is optimal.
+## Idea and how we get the recursion (p. T-1)
+- Define a subproblem for each subtree rooted at vertex \(v\).
+- Since there are no edges between different subtrees, solve each subtree separately and write a recurrence relation between a parent and its children.
+- **Subproblems:** \(I(v)\) = size of a maximum independent set in the subtree rooted at \(v\). Answer \(I(\text{root})\).
+- **Base case:** \(I(\text{leaf})=1\) for all leaves.
+- **① If \(v\) is in the set,** none of its children can be, so go to grandchildren: \(1+\sum_{w:\text{ grandchildren of }v}I(w)\). (We can take all grandchildren since there are no edges between them.)
+- **② If \(v\) is not in the set,** go to children: \(\sum_{w:\text{ children of }v}I(w)\).
+\[I(v)=\max\Big\{1+\sum_{w:\text{ grandchildren of }v}I(w),\;\sum_{w:\text{ children of }v}I(w)\Big\}\]
+- ★ "Go to children / grandchildren" means the subtree rooted there; we don't have to take them.
+## Bottom-up algorithm (p. T-2)
+```
+// base case: all leaves
+for each leaf v:
+    I[v] = 0, childSum[v] = 0, take[v] = True      ⚠ I[v] should be 1
+// recurrence, bottom up
+for each vertex v in reverse order:
+    if v is a leaf, continue
+    cs = 0, gs = 0
+    for each child c of v
+        cs += I[c]            // account for if c is taken
+        gs += childSum[c]     // childSum is sum of I[w] for c's children
+    childSum[v] = cs
+    if (1+gs > cs), take[v] = True    // locally, take v
+    I[v] = max(gs+1, cs)
+answer = I[root]
+```
+★ Key: take[v] is whether to take v locally, in the subtree rooted at v.
+## Print, time, correctness (p. T-2)
+- **To print:** pop root. If take[root] is true, push all its grandchildren and print root; if not, push all its children. Print when take is true.
+- **Time:** there are \(n\) subproblems, each requiring (# of children) × 2 lookups here (in class: # of children + # of grandchildren). Total: \(\sum\) # of children \(\in O(n)\), because each vertex has only one parent, so is counted once.
+- **Correctness:** follows from the recurrence and induction.
+===misinc|T-3
+## Alternative recurrence involving children only (p. T-3)
+- Let \(I^+(v)\) be the size with \(v\) included, and \(I^-(v)\) the size without \(v\).
+- Answer \(=\max\{I^+(\text{root}),I^-(\text{root})\}\).
+- Base case: \(I^+(\text{leaf})=1\) and \(I^-(\text{leaf})=0\) for every leaf.
+\[I^+(v)=1+\sum_{w:\text{ child of }v}I^-(w),\qquad I^-(v)=\sum_{w:\text{ child of }v}\max\{I^-(w),I^+(w)\}\]
+- ★ Not including \(v\) means \(I^-(v)\) now depends on \(I(w)\); we don't have to take the children \(w\).
+## Bottom-up algorithm (p. T-3)
+```
+for all vertex: inc[v] = 1, exc[v] = 0        // inc[v] = I⁺(v)
+for v in reverse order:
+    if v is a leaf, continue
+    for all children c of v:
+        inc[v] += exc[c]
+        exc[v] += max(inc[c], exc[c])
+answer = max(inc[r], exc[r])
+```
+===obst|T-3,T-4,T-5
+## Problem and example (p. T-3)
+- Use a binary search tree to support queries (compare: balanced binary search tree).
+- **Problem:** given \(n\) keys \(k_1<k_2<\dots<k_n\) and frequencies \(f_1,\dots,f_n\) with \(\sum_{i=1}^n f_i=1\), want a binary search tree \(T\) that minimizes \(\sum_{i=1}^n f_i\cdot\mathrm{depth}(k_i)\).
+- Example \(f_1=0.1,f_2=0.2,f_3=0.25,f_4=0.05,f_5=0.4\):
+```
+Tree A: root k3, children k2 and k5, k1 under k2, k4 under k5
+  0.25×1 + 0.2×2 + 0.4×2 + 0.1×3 + 0.05×3 = 1.9
+Tree B: root k5, then k3, with k2 and k4 under k3, k1 under k2
+  0.4×1 + 0.25×2 + 0.2×3 + 0.05×3 + 0.1×4 = 2.05
+```
+## How we get the recursion (p. T-4)
+- **Notice:** it is not necessarily optimal to put the highest frequency at the root, because we also need to maintain the binary search tree structure (smaller keys left, larger keys right).
+- Let \(F_{i,j}=\sum_{l=i}^{j}f_l\) (the frequency sum from \(i\) to \(j\)), and \(F_{i,j}=0\) for \(i>j\).
+- **Subproblems:** \(C(i,j)\) = objective value of an optimal BST for \(k_i<\dots<k_j\). Final answer \(C(1,n)\).
+- **Base case:** \(C(i,i)=f_i\) for \(1\le i\le n\). To handle the base case: \(C(i,i-1)=0\) for all \(i\).
+- To compute \(C(i,j)\), try all possible roots. For \(i\le l\le j\), let \(k_l\) be the root: then keys \(k_i..k_{l-1}\) must be in the left subtree and \(k_{l+1}..k_j\) in the right subtree (independent).
+- So we need an optimal BST for \(k_i..k_{l-1}\) and for \(k_{l+1}..k_j\).
+\[C(i,j)=\min_{i\le l\le j}\{\underbrace{f_l}_{\text{root}}+\underbrace{C(i,l-1)+F_{i,l-1}}_{\text{left subtree}}+\underbrace{C(l+1,j)+F_{l+1,j}}_{\text{right subtree}}\}\]
+- We add the \(\sum f\) of a subtree because all its keys go down one level of depth when attached.
+\[C(i,j)=\min_{i\le l\le j}\{F_{i,j}+C(i,l-1)+C(l+1,j)\}\]
+## Finding the fill order (p. T-4)
+- **Exploring:** if we do the standard "for i = 1 to n, for j = 1 to n", then when computing, for example, \(C(1,4)\) we would need \(C(2,4)\), which hasn't been computed yet.
+- So we need another way to fill the table (diagonally here).
+## Bottom-up implementation (p. T-4)
+Solve the subproblems with \(j-i=1\) first, then \(j-i=2\), etc.
+```
+C(i, i−1) = 0  for all 1 ≤ i ≤ n        // boundary cases    ⚠ up to n+1
+compute F[i][j] for all 1 ≤ i, j ≤ n
+for 1 ≤ width ≤ n−1 do                                       ⚠ start at 0
+    for i from 1 to (n−width) do        // so there is space for j
+        j = i + width,  C(i,j) = ∞
+        for l from i to j do
+            C(i,j) ← min{ C(i,j), F[i][j] + C(i,l−1) + C(l+1,j) }
+```
+## Building F (p. T-5)
+- **M1:** build the table, \(F[i,j]=F[i,j-1]+f_j\), filled along diagonals. \(\in O(n^2/2)=O(n^2)\).
+- **M2:** build a table of frequency sums up to each number, so \(F_{i,j}=F_j-F_i\) ⚠ (should be \(F_j-F_{i-1}\)). \(\in O(n)\) with \(O(1)\) lookup, \(O(n)\) total.
+## Time, trace, faster algorithm (p. T-5)
+**Time complexity:** \(O(n)+O(n^2)\,[\text{full table}]+(n-1)(n)(1)\cdot O(1)=O(n^3)\) overall (as written).
+**To trace the solution,** in the loop:
+```
+for l from i to j do
+    cost = F[i][j] + C(i,l−1) + C(l+1,j)
+    if cost < C(i,j):
+        C(i,j) = cost
+        root[i][j] = l        // root of tree with k_i..k_j is l
+```
+This builds a root[i][j] table, then build the tree using:
+```
+build(i, j):
+    if i > j: return null     // empty
+    l = root[i][j]
+    node = new Node(key = l)
+    node.left  = build(i, l−1)
+    node.right = build(l+1, j)
+    return node
+```
+**Faster algorithm:** can be done in \(O(n^2)\) time (same subproblems).
+===neg|L14-1,L14-2
+## Lecture 14: DP on graphs (p. L14-1)
+We use DP to design algorithms for graphs, including shortest path problems.
+- **Single-source shortest paths with arbitrary edge lengths.** Input: directed graph \(G=(V,E)\), length \(l_e\) for each edge, a vertex \(s\). Output: shortest path distances from \(s\) to every vertex.
+## Why Dijkstra fails (p. L14-1)
+- Dijkstra solves this in the special case of non-negative edge lengths, in near-linear time.
+- Allowing negative edge lengths makes the problem considerably harder.
+- In Dijkstra we maintain a set \(R\subseteq V\) so that dist[v] is computed correctly for all \(v\in R\), then grow \(R\) greedily by adding the vertex \(v\notin R\) closest to \(R\).
+- With negative edge lengths, this greedy algorithm does not maintain the invariant anymore.
+```
+s → v : 4        s → y : 6        y → x : 10
+x → v : −20      v → u : 1        v → w : 1
+```
+- In the example, \(v\) is closest to \(s\) and is added to \(R\) first, but dist[v] ≠ 4, as the path \(s,y,x,v\) has length \(-4\) because of the negative edge \(xv\).
+- The correctness of Dijkstra crucially uses that the length of a prefix of a path cannot be more than the length of the path, and this doesn't hold anymore with negative edges.
+- With this wrong start, Dijkstra adds \(u\) and \(w\) to \(R\).
+- Only after \(x\) is added and explored later do we realize there is a shorter path from \(s\) to \(v\) via \(x\). Then we know the distances to \(u\) and \(w\) are not computed correctly.
+- To fix it, we need to use the new distance to \(v\) to update \(u\) and \(w\), but then we can no longer say each vertex is only explored once.
+- We can extend this example so that this update process needs to be done many times.
+- This is why we could not maintain near-linear time for this more general problem.
+## Negative cycles (p. L14-1)
+- Another issue of negative edges is that there may exist negative cycles.
+```
+s → (cycle of three edges, each −1) → t        (edges into and out of the cycle have length 1)
+```
+- From \(s\) to \(t\) we can go around the negative cycle as many times as we want, so the shortest path distance is not even well-defined.
+## The two problems we study (p. L14-2)
+- ① If \(G\) has no negative cycles, solve the single-source shortest paths problem.
+- ② Given a directed graph \(G\), check if there exists a negative cycle \(C\), i.e. \(\sum_{e\in C}l_e<0\).
+===bf|L14-2,L14-3
+## Intuition (p. L14-2) [KT 6.8]
+- Although Dijkstra may not compute all distances correctly in one pass, it will compute the distances to some vertices correctly, e.g. the first vertex on a shortest path.
+- In the example above, dist[y] will be computed correctly.
+- If we do the update on every edge again, we would get dist[x] right for sure.
+- With one more update phase on every edge, we would get dist[v] correct, and so on.
+- **How many times do we need to do this?**
+- If the graph has no negative cycles, any shortest walk must be a simple path, which has at most \(n-1\) edges.
+- So by repeating the update phase at most \(n-1\) times we should have all shortest path distances, with time about \(O(nm)\). This is basically Bellman–Ford.
+## Dynamic programming: how we get the recursion (p. L14-2)
+- To formalize the idea, design a DP computing the shortest distance from \(s\) to every \(v\) using at most \(i\) edges, from the base case up to \(i=n-1\). Then show it is equivalent to the textbook Bellman–Ford.
+- **Subproblems:** \(D(v,i)\) = shortest path distance from \(s\) to \(v\) using at most \(i\) edges.
+- **Answers:** for each \(v\), \(D(v,n-1)\), when the graph has no negative cycles.
+- **Base cases:** \(D(s,0)=0\) and \(D(v,0)=\infty\) for all \(v\in V-s\).
+- **Recurrence:** to compute \(D(v,i+1)\), note that a path with at most \(i+1\) edges from \(s\) to \(v\) must come from a path using at most \(i\) edges from \(s\) to \(u\), for an in-neighbour \(u\) of \(v\).
+- Since we want the shortest such path, we should use a shortest path with at most \(i\) edges from \(s\) to \(u\).
+```
+s ~~~~~~~~~~> u ──→ v
+```
+- We try all possibilities of \(u\):
+\[D(v,i+1)=\min\Big\{D(v,i),\;\min_{u:\,uv\in E}\{D(u,i)+l_{uv}\}\Big\}\]
+## Time and space (p. L14-3)
+- **Time:** given \(D(v,i)\) for all \(v\), it takes in-deg\((w)\) time to compute \(D(w,i+1)\). So all \(w\) take \(O(\sum_{w\in V}\text{in-deg}(w))=O(m)\). We do this for \(1\le i\le n-1\), so \(O(nm)\) total.
+- **Space:** a direct implementation needs \(\Theta(n^2)\) space to store all \(D(v,i)\).
+- To compute \(D(w,i+1)\) we just need \(D(v,i)\), not \(D(v,j)\) for \(j\le i-1\), so we can throw those away and use only \(O(n)\) space.
+## Simple algorithm (p. L14-3)
+The algorithm can be made even simpler, matching the intuition at the beginning.
+```
+dist[s] = 0,  dist[v] = ∞  for all v ∈ V−s
+for i from 1 to n−1 do
+    for each edge uv ∈ E do
+        if dist[u] + l_uv < dist[v]
+            dist[v] = dist[u] + l_uv  and  parent[v] = u
+```
+- This is the Bellman–Ford algorithm. The simplification is that we don't need two arrays.
+- Why: using one array could only make the intermediate distances smaller, and they remain upper bounds on the true distances, so using tighter upper bounds would not hurt (and may speed up in practice).
+===sptree|L14-3,L14-4
+## The question (p. L14-3)
+- As in Dijkstra, we would like to return a shortest path from \(s\) to \(v\) by following the edges (parent[v], v).
+- In Bellman–Ford there are many iterations of the outer loop, and it is not clear whether these edges still form a tree.
+- Actually it **is** possible to have a directed cycle in the edges (parent[v], v), but the lemma shows such cycles must be negative.
+```
+s → u : 2      s → v : 2      u → v : −1      v → u : −1
+```
+## Lemma and proof (p. L14-3, L14-4)
+- **Lemma:** if there is a directed cycle \(C\) in the edges (parent[v], v), then \(C\) must be a negative cycle, \(\sum_{e\in C}l_e<0\).
+- **Proof:** let \(C\) be \(v_1,v_2,\dots,v_k\) with \(v_iv_{i+1}\in E\) for \(1\le i\le k-1\) and \(v_kv_1\in E\).
+- Assume \(v_kv_1\) is the last edge of the cycle formed in the algorithm: \(C\) is formed when \(v_k\) becomes the parent of \(v_1\), while parent[v_i] = v_{i−1} already for \(2\le i\le k\).
+- Consider the values dist[v_i] right before \(v_k\) becomes the parent of \(v_1\).
+- Since \(v_{i-1}\) is the parent of \(v_i\), we have \(\mathrm{dist}[v_i]\ge\mathrm{dist}[v_{i-1}]+l_{v_{i-1}v_i}\) for \(2\le i\le k\).
+- (At the time we set parent[v_i] = v_{i−1} it holds as an equality, but later dist[v_{i−1}] could decrease and it may become an inequality.)
+- (We cannot have \(\mathrm{dist}[v_i]<\mathrm{dist}[v_{i-1}]+l_{v_{i-1}v_i}\), as otherwise parent[v_i] would be updated.)
+- When we set parent[v_1] = v_k, it must be because \(\mathrm{dist}[v_1]>\mathrm{dist}[v_k]+l_{v_kv_1}\) at that time.
+- Adding all these \(k\) inequalities: \(\sum_{i=1}^k\mathrm{dist}[v_i]>\sum_{i=1}^k\mathrm{dist}[v_i]+\sum_{e\in C}l_e\), which implies \(\sum_{e\in C}l_e<0\). ∎
+## Conclusion (p. L14-4)
+- The lemma implies that with no negative cycles there are no directed cycles in the edges (parent[v], v).
+- Assuming every vertex can be reached from \(s\), every vertex has exactly one incoming edge in (parent[v], v), and there are no directed cycles by the lemma.
+- So these edges form a directed tree, with edges pointing away from \(s\).
+- The page concludes: "when there are no negative edges" ⚠ (meaning negative **cycles**), the edges (parent[v], v) form a shortest path tree from \(s\).
+===negcyc|L14-4,L14-5
+## Ideas (p. L14-4) [KT 6.10]
+- We can extend the DP to identify a negative cycle if it exists.
+- Even with negative cycles, after \(k\) iterations the same recurrence proves we have the shortest distance from \(s\) to \(v\) using at most \(k\) edges, for all \(v\).
+- To solve single-source shortest paths, we only used "no negative cycles" to prove the algorithm can stop after \(n-1\) iterations with correct distances.
+- If there are negative cycles, we expect \(D(v,k)\to-\infty\) as \(k\to\infty\) for some \(v\).
+```
+s ──1──> (cycle of three −1 edges, with t on the cycle)
+D(t,3) = −1,  D(t,6) = −4,  D(t,9) = −7,  and so on
+```
+- If there are no negative cycles, we expect \(D(v,n)=D(v,n-1)\) for all \(v\), and this implies \(D(v,k)\) does not go to \(-\infty\).
+- So intuitively, checking whether \(D(v,n)=D(v,n-1)\) for all \(v\) determines whether there is a negative cycle.
+- **Assumption:** every vertex can be reached from \(s\). For finding a negative cycle this is without loss of generality, since we can restrict attention to strongly connected components, and we learnt in L07 how to find all SCCs in linear time.
+## Claims (p. L14-4, L14-5)
+- **Claim 1:** if the graph has a negative cycle, then \(D(v,k)\to-\infty\) as \(k\to\infty\) for some \(v\).
+- Proof: follows from the definition of \(D(v,k)\) and every vertex being reachable from \(s\). ∎
+- **Claim 2:** if the graph has no negative cycles, then \(D(v,n)=D(v,n-1)\) for all \(v\).
+- Proof: any cycle is non-negative, so we can assume any shortest walk from \(s\) to \(v\) has no cycles, thus length at most \(n-1\). ∎
+- **Claim 3:** if \(D(v,n)=D(v,n-1)\) for all \(v\), then the graph has no negative cycles.
+- Proof: then \(D(v,n+1)=D(v,n)\) for all \(v\), as the recurrences are the same.
+\[D(v,n)=\min\Big\{D(v,n-1),\min_{u:uv\in E}\{D(u,n-1)+l_{uv}\}\Big\}\quad(*)\]
+\[D(v,n+1)=\min\Big\{D(v,n),\min_{u:uv\in E}\{D(u,n)+l_{uv}\}\Big\}\]
+\[=\min\Big\{D(v,n-1),\min_{u:uv\in E}\{D(u,n-1)+l_{uv}\}\Big\}=D(v,n)\]
+- The middle step is because \(D(v,n)=D(v,n-1)\) for all \(v\) by assumption; the last because of \((*)\).
+- Hence by induction \(D(v,k)=D(v,n-1)\) for all \(v\), \(k\ge n-1\), so \(D(v,k)\) is finite as \(k\to\infty\). By Claim 1 there are no negative cycles. ∎
+## Early termination and checking (p. L14-5)
+- The same proof shows that as long as \(D(v,k+1)=D(v,k)\) for all \(v\), then \(D(v,l)=D(v,k)\) for all \(l>k\), so we can stop in that iteration with all distances correct.
+- This early termination rule is useful in practice (when shortest paths have few edges).
+- **Checking:** Claims 2 and 3 imply no negative cycles iff \(D(v,n-1)=D(v,n)\) for all \(v\). Since both can be computed in \(O(mn)\), we get an \(O(mn)\) checking algorithm.
+===findcyc|L14-5,L14-6
+## Finding a negative cycle (p. L14-5)
+- **Question:** if \(D(w,n)<D(w,n-1)\) for some \(w\), how do we find a negative cycle?
+- Assume we use the \(\Theta(n^2)\)-space DP to compute \(D(w,n)\), and have stored parent\((w,n)=u\) if \(D(w,n)=D(u,n-1)+l_{uw}\).
+- Since \(D(w,n)<D(w,n-1)\), the path \(P\) from \(s\) to \(w\) with length \(D(w,n)\) and at most \(n\) edges must have **exactly** \(n\) edges, as otherwise \(D(w,n-1)=D(w,n)\).
+- A path with \(n\) edges must have a repeated vertex, thus a cycle \(C\).
+- We claim \(C\) must be a negative cycle.
+- Suppose not, that \(C\) is a non-negative cycle.
+- Then we can skip \(C\) to get a path \(P'\) with fewer edges than \(P\), and length\((P')\le\) length\((P)\) since \(C\) is non-negative.
+```
+P:   s ~~~~~(cycle C)~~~~~ w      ⇒      P':  s ~~~~~~~~ w
+```
+- But then \(D(w,n-1)\le\) length\((P')\) since \(P'\) has at most \(n-1\) edges, and so \(D(w,n-1)\le\) length\((P')\le\) length\((P)=D(w,n)\), a contradiction.
+## Result (p. L14-6)
+- So the cycle \(C\) must be negative.
+- By tracing out the parents using the stored information, we can find \(P\) and thus \(C\).
+- This gives an \(O(mn)\)-time algorithm to find a negative cycle, using \(\Theta(n^2)\) space.
+- **Space-efficient:** there is also an \(O(mn)\)-time algorithm using only \(O(n)\) space. The details are more involved; see [KT 6.10].
+===fw|L14-6,L14-7
+## All-pairs shortest paths (p. L14-6) [DPV 6.6]
+- **Input:** directed graph, edge lengths \(l_e\). **Output:** shortest path length from \(s\) to \(t\) for all \(s,t\in V\).
+- We can run Bellman–Ford for each \(s\). That takes \(O(n^2m)\), which could be \(\Theta(n^4)\) when \(m=\Theta(n^2)\).
+- It is possible to solve it in \(O(n^3)\) using a different recurrence: the Floyd–Warshall algorithm.
+- In Floyd–Warshall, more subproblems are used to store information for each pair of vertices.
+## Subproblem (p. L14-6)
+- Let \(V=\{1,2,\dots,n\}\). \(D(i,j,k)\) = length of a shortest path from \(i\) to \(j\) using only vertices \(\{1,\dots,k\}\) as intermediate vertices.
+- (Another, perhaps more natural, choice is \(D'(i,j,k)\), the shortest path from \(i\) to \(j\) using at most \(k\) edges, as in Bellman–Ford. It is left as a question why \(D'\) doesn't work as well.)
+- **Answers:** \(D(i,j,n)\) for all \(i,j\).
+- **Base cases:** \(D(i,j,0)=l_{ij}\) if \(ij\in E\), and \(\infty\) if \(ij\notin E\). This is because \(D(i,j,0)\) asks for the shortest path from \(i\) to \(j\) without intermediate vertices.
+## How we get the recursion (p. L14-6, L14-7)
+- Assume \(D(i,j,k)\) are computed correctly for all \(i,j\) for some \(k\). We want \(D(i,j,k+1)\).
+- The only difference is that \(D(i,j,k+1)\) is allowed to use vertex \(k+1\) as an intermediate vertex, while \(D(i,j,k)\) is not.
+- To use \(k+1\), the path has to go from \(i\) to \(k+1\) and then from \(k+1\) to \(j\).
+- What is the optimal way to do it using only \(\{1,\dots,k+1\}\) as intermediate vertices? Of course, a shortest path from \(i\) to \(k+1\) using \(\{1..k\}\), and a shortest path from \(k+1\) to \(j\) using \(\{1..k\}\).
+- We don't need to use vertex \(k+1\) more than once, as there are no negative cycles.
+\[D(i,j,k+1)=\min\{D(i,j,k),\;D(i,k+1,k)+D(k+1,j,k)\}\]
+- The first term considers paths not going through \(k+1\), the second considers paths that use it.
+```
+      using {1..k}      k+1      using {1..k}
+  i ~~~~~~~~~~~~~~~~~~~> o ~~~~~~~~~~~~~~~~~~~> j
+```
+## Algorithm, time, exercise (p. L14-7)
+```
+D(i,j,0) = ∞ for all ij ∉ E,   D(i,j,0) = l_ij for all ij ∈ E     // base cases
+for k from 1 to n do              // allowing more and more intermediate vertices
+    for i from 1 to n do          // going through all pairs
+        for j from 1 to n do
+            D(i,j,k+1) = min{ D(i,j,k), D(i,k+1,k) + D(k+1,j,k) }
+```
+- ⚠ With this update, \(k\) should run from 0 to \(n-1\).
+- **Time:** it is clear that the runtime is \(O(n^3)\).
+- **Exercise:** given \(s,t\in V\), return a shortest path from \(s\) to \(t\).
+- **Open problem:** whether there is a truly sub-cubic algorithm for all-pairs shortest paths, i.e. \(O(n^{3-\varepsilon})\) for some \(\varepsilon>0\), e.g. \(O(n^{2.99})\).
+</script>
+<script type="text/plain" id="d-notes">
+===frame|Foundations (L11)|The DP framework|
+@Q
+What is dynamic programming, and when does it work?
+@C
+- Use DP when there is a recurrence with only a **small number of subproblems** (e.g. polynomially many).
+- A **subproblem** is a smaller version of the original question, identified by its parameters.
+- DP answers each distinct question once and **looks it up** instead of re-answering it. Store intermediate values.
+- **D&C vs DP:** both use recursion. D&C has no repeated subproblems; DP does.
+- The focus is coming up with the right recurrence.
+- Total time = (number of subproblems) × (own work per subproblem). Own work counts combining the answers, **not** the work inside the recursive calls.
+@A
+**Top-down (memoization):**
+```
+visited[·] ← false
+F(x):
+    if x is a base case: return its value
+    if visited[x]: return answer[x]
+    answer[x] ← combine F(smaller subproblems)
+    visited[x] ← true
+    return answer[x]
+```
+**Bottom-up:** fill a table in an order where every value needed is already computed. No recursion, so usually preferred. The key is the **correct ordering** of subproblems.
+@T
+Two options: record a "parent" (which choice won) while computing, or walk the table again and follow whichever choice achieves the stored value.
+@P
+Induction over the order of subproblems: base cases are correct; if all smaller subproblems are correct and the recurrence covers **every** case, this one is correct.
+@C
+**DP as graph search (L12):** each state is a vertex and each choice an edge, so solving the DP is finding a (shortest or longest) path from the start state to the target state.
+===fib|Foundations (L11)|Fibonacci numbers|
+@Q
+Compute \(F(n)\), where \(F(1)=F(2)=1\) and \(F(n)=F(n-1)+F(n-2)\).
+@S
+\(F(i)\) for \(i=1..n\): only \(n\) distinct subproblems. Answer \(F(n)\).
+@E
+\[F(i)=F(i-1)+F(i-2),\qquad F(1)=F(2)=1\]
+@C
+- Naive recursion takes \(\Theta(1.618^n)\) because the same \(F(i)\) is recomputed many times.
+@A
+```
+F[1] ← F[2] ← 1
+for i = 3..n:  F[i] ← F[i−1] + F[i−2]
+```
+@R
+\(O(n)\) additions. But the numbers grow exponentially (\(\Theta(n)\) bits), so one addition is not \(O(1)\). Honest count: **\(O(n^2)\)** bit operations.
+===wis|Intervals and numbers (L11)|Weighted interval scheduling|76,77,78
+@Q
+\(n\) intervals \([s_1,f_1],\dots,[s_n,f_n]\) with weights \(w_i\). Find a set \(S\) of disjoint intervals maximizing \(\sum_{i\in S}w_i\).
+@C
+- Generalizes interval scheduling: each booking now has a value.
+- Exhaustive search (keep or skip each interval) is \(2^n\), but redundant: \(\{1,3\}\) and \(\{3\}\) leave the same future choices, which depend only on the last chosen interval.
+- **Sort by start time**, \(s_1\le\dots\le s_n\). Let \(\mathrm{next}[i]\) = smallest \(j>i\) with \(s_j>f_i\), or \(n+1\) if none.
+- So intervals \(i..\mathrm{next}[i]-1\) overlap \(i\), and \(\mathrm{next}[i]..n\) do not.
+@S
+\(\mathrm{opt}(i)\) = maximum income using intervals \(\{i,i+1,\dots,n\}\). Only \(n\) subproblems. **Answer: \(\mathrm{opt}(1)\).**
+@E
+\[\mathrm{opt}(i)=\max\{\,w_i+\mathrm{opt}(\mathrm{next}[i]),\;\mathrm{opt}(i+1)\,\}\]
+Base: \(\mathrm{opt}(n+1)=0\). First term: choose \(i\). Second: skip \(i\).
+@A
+1. Sort by start time.
+2. Compute \(\mathrm{next}[i]\) by binary search.
+3. Fill the table (top-down memoized, or bottom-up).
+```
+for i = 1..n:                     // next[i]
+    low ← i+1, high ← n+1
+    while low < high:
+        mid ← ⌊(low+high)/2⌋
+        if s[mid] > f[i]: high ← mid
+        else: low ← mid+1
+    next[i] ← low
+
+opt[n+1] ← 0
+for i = n down to 1:
+    opt[i] ← max(w[i] + opt[next[i]], opt[i+1])
+```
+@T
+```
+i ← 1
+while i ≤ n:
+    if w[i] + opt[next[i]] ≥ opt[i+1]: print i; i ← next[i]
+    else: i ← i+1
+```
+\(O(n)\).
+@P
+Induction from \(i=n+1\) downward. An optimal solution for \(\{i..n\}\) either contains \(i\), so the rest is an optimal solution within \(\{\mathrm{next}[i]..n\}\), or it does not, so it is optimal within \(\{i+1..n\}\). Both options are feasible, so the max is exactly the optimum.
+@R
+Sort \(O(n\log n)\) + all next\([i]\) \(O(n\log n)\) + \(n\) subproblems × \(O(1)\) = **\(O(n\log n)\)**. Space \(O(n)\).
+@X
+Your binary search has `else low = mid`. That loops forever once high = low + 1. It must be `low = mid + 1`. Also the definition of next[i] needs \(j>i\) (your page says \(j>1\)).
+===subset|Intervals and numbers (L11)|Subset sum|79,80,81
+@Q
+Given positive integers \(a_1,\dots,a_n\) and an integer \(k\), find a subset summing to \(k\), or report none.
+@C
+- Exhaustive search: keep \(a_1\) (then need \(k-a_1\) from the rest) or not (need \(k\) from the rest).
+- **Pseudo-polynomial:** polynomial in the numbers' actual **values**. Polynomial time means polynomial in the **length** of the input. \(O(nk)\) is fast for small \(k\), slow for large \(k\).
+@S
+\(\mathrm{subsum}(i,L)\) = true iff some subset of \(\{a_i,\dots,a_n\}\) sums to \(L\), for \(1\le i\le n\), \(0\le L\le k\). About \(nk\) subproblems. **Answer: \(\mathrm{subsum}(1,k)\).**
+@E
+\[\mathrm{subsum}(i,L)=\mathrm{subsum}(i+1,L)\ \lor\ \mathrm{subsum}(i+1,L-a_i)\]
+First: don't choose \(a_i\). Second: choose it.
+Base: \(L=0\) is true. Otherwise \(i>n\) or \(L<0\) is false.
+@A
+**Top-down:**
+```
+subsum(i, L):
+    if L == 0: return true
+    if i > n or L < 0: return false
+    if visited[i][L]: return answer[i][L]
+    answer[i][L] ← subsum(i+1, L) or subsum(i+1, L−a[i])
+    visited[i][L] ← true
+    return answer[i][L]
+```
+**Bottom-up:**
+```
+all entries ← false
+subsum[i][0] ← true for 1 ≤ i ≤ n
+if a[n] ≤ k: subsum[n][a[n]] ← true
+for i = n−1 down to 1:
+    for L = 0..k:
+        if subsum[i+1][L]: subsum[i][L] ← true
+        if L − a[i] ≥ 0 and subsum[i+1][L−a[i]]: subsum[i][L] ← true
+```
+- Top-down: try \(\mathrm{subsum}(i+1,L-a_i)\) first. With OR one true is enough, and it is closer to the base case.
+@T
+Start at \((1,k)\), known true. If \(\mathrm{subsum}(i+1,L-a_i)\) is true, add \(a_i\) and reduce \(L\); otherwise \(\mathrm{subsum}(i+1,L)\) must be true, so skip. Stop when \(L=0\).
+@P
+A subset of \(\{a_i..a_n\}\) summing to \(L\) either omits \(a_i\) or contains it, and then the rest sums to \(L-a_i\). Conversely each true case gives such a subset. Induct from \(i=n\) downward.
+@R
+\(nk\) subproblems, 2 lookups each: **\(O(nk)\)**.
+Space: only \(2k\) is needed (rows \(i\) and \(i+1\)), time stays \(O(nk)\). Keep the full table if you need to trace the subset.
+@X
+Your bottom-up loop starts at \(i=n\), which reads row \(n+1\). With row \(n\) set as the base case, start at \(i=n-1\) (as above), and only set subsum[n][a[n]] if \(a_n\le k\).
+===knap|Intervals and numbers (L11)|0/1 knapsack|82,83,84
+@Q
+\(n\) items with weights \(w_i\) and values \(v_i\), and a positive integer \(W\). Find \(S\) with \(\sum_{i\in S}w_i\le W\) maximizing \(\sum_{i\in S}v_i\).
+@C
+- Subset sum, but keep track of the **maximum value** achieved.
+- Pseudo-polynomial.
+@S
+\(\mathrm{knapsack}(i,w)\) = max value from items \(\{i..n\}\) with total weight \(\le w\):
+\[\mathrm{knapsack}(i,w)=\max_{S\subseteq\{i..n\}}\Big\{\sum_{j\in S}v_j \;\Big|\; \sum_{j\in S}w_j\le w\Big\}\]
+**Answer: \(\mathrm{knapsack}(1,W)\).**
+@E
+\[\mathrm{knapsack}(i,w)=\max\{\,v_i+\mathrm{knapsack}(i+1,w-w_i),\;\mathrm{knapsack}(i+1,w)\,\}\]
+Base: \(w<0\) gives \(-\infty\) (over capacity); \(i>n\) with \(w\ge0\) gives 0.
+@A
+**Top-down:**
+```
+knapsack(i, w):
+    if w < 0: return −∞        // check this FIRST
+    if i > n: return 0
+    if visited[i][w]: return answer[i][w]
+    answer[i][w] ← max(v[i] + knapsack(i+1, w−w[i]), knapsack(i+1, w))
+    visited[i][w] ← true
+    return answer[i][w]
+```
+**Bottom-up:**
+```
+K[n+1][c] ← 0 for all 0 ≤ c ≤ W
+for i = n down to 1:
+    for c = 0..W:
+        K[i][c] ← K[i+1][c]                   // skip item i
+        if w[i] ≤ c:
+            K[i][c] ← max(K[i][c], K[i+1][c−w[i]] + v[i])
+```
+@T
+```
+c ← W
+for i = 1..n:
+    if K[i][c] > K[i+1][c]: print i; c ← c − w[i]
+```
+Strictly better than not having it, so item i is taken.
+@P
+Induction on \(i\) downward. An optimal subset of \(\{i..n\}\) either excludes \(i\), or includes it and the rest is optimal for \((i+1,w-w_i)\) (otherwise swap in a better rest).
+@R
+**\(O(nW)\)** time and space, pseudo-polynomial.
+@X
+Your top-down version checks `i > n` before `w < 0`. Then knapsack(n+1, negative) returns 0, so an item that doesn't fit can be taken. Check \(w<0\) first.
+===lis|Sequences (L12)|Longest increasing subsequence|85,86,87
+@Q
+Given \(a_1,\dots,a_n\), find an increasing subsequence \(a_{i_1}<a_{i_2}<\dots<a_{i_k}\) (\(i_1<\dots<i_k\)) of maximum length. Example: 5,1,9,8,8,8,4,5,6,7 gives 1,4,5,6,7.
+@C
+- **Longest path in a DAG:** one vertex per number, edge \(i\to j\) if \(j>i\) and \(a_j>a_i\). Increasing subsequences are exactly the directed paths.
+- **Special case of LCS:** LCS of the sequence with its sorted copy (remove duplicates for strictly increasing).
+@S
+\(L(i)\) = length of a longest increasing subsequence **starting at \(a_i\)**, using only \(a_i,\dots,a_n\). \(n\) subproblems. **Answer: \(\max_{1\le i\le n}L(i)\).**
+@E
+\[L(i)=1+\max_{i+1\le j\le n}\{\,L(j)\mid a_j>a_i\,\}\]
+(the max of an empty set is 0)
+@A
+```
+L[i] ← 1 for all i
+for i = n down to 1:
+    for j = i+1..n:
+        if a[j] > a[i] and L[j]+1 > L[i]:
+            L[i] ← L[j]+1;  parent[i] ← j
+```
+Example: 3,8,7,2,6,4,12,14,9 has L-values 4,3,3,4,3,3,2,1,1.
+@T
+Follow parent from the index with the largest \(L\). Or without extra storage, trace with the \(L\)-values alone in \(O(n)\).
+@P
+By induction: if \(L(i+1),\dots,L(n)\) are correct, then \(L(i)\) is. A subsequence starting at \(a_i\) is \(a_i\) alone or \(a_i\) followed by one starting at some \(a_j>a_i\), \(j>i\), and we try all such \(j\).
+@R
+**\(O(n^2)\)**.
+===lisfast|Sequences (L12)|LIS in O(n log n)|88,89,90
+@Q
+Same problem as LIS, solved faster.
+@C
+- We don't need all subproblems: some are **dominated** by others.
+- If \(L(i_1)=L(i_2)=k\) and \(a_{i_1}>a_{i_2}\), then \(i_1\) dominates: anything that can extend \(i_2\) can extend \(i_1\). Only the starting **value** matters, not the position.
+- A longer subsequence is harder to extend, so its best starting value is smaller.
+@S
+While processing \(i\) (right to left): \(\mathrm{pos}[k]=\arg\max_{j>i}\{a_j\mid L(j)=k\}\), the best place to start an increasing subsequence of length \(k\). \(m\) = longest length so far. **Answer: \(m\).**
+@E
+Processing \(a_i\), three cases:
+1. \(a_i<a[\mathrm{pos}[m]]\): \(m\leftarrow m+1\), \(\mathrm{pos}[m]=i\).
+2. \(a[\mathrm{pos}[j]]\le a_i<a[\mathrm{pos}[j-1]]\): \(\mathrm{pos}[j]=i\).
+3. \(a[\mathrm{pos}[1]]\le a_i\): \(\mathrm{pos}[1]=i\).
+@A
+```
+m ← 1, pos[1] ← n
+for i = n−1 down to 1:
+    if a[i] < a[pos[m]]: m ← m+1; pos[m] ← i
+    else: j ← smallest j with a[pos[j]] ≤ a[i]   (binary search)
+          pos[j] ← i
+return m
+```
+@T
+(Left as an exercise in lecture.) When setting pos[j] ← i, also set parent[i] ← pos[j−1] if j > 1. Follow parent from pos[m].
+@P
+**Claim (monotonicity):** \(a[\mathrm{pos}[1]]>a[\mathrm{pos}[2]]>\dots>a[\mathrm{pos}[m]]\).
+**Proof:** suppose \(a[\mathrm{pos}[j]]\ge a[\mathrm{pos}[j-1]]\). Take a length-\(j\) subsequence \(a_{p_1}<\dots<a_{p_j}\) with \(p_1=\mathrm{pos}[j]\). Then \(a_{p_2}<\dots<a_{p_j}\) has length \(j-1\) and starts at \(a_{p_2}>a_{p_1}\ge a[\mathrm{pos}[j-1]]\), contradicting that pos\([j-1]\) is best for length \(j-1\).
+In case 2, \(a_i\) cannot make length \(j+1\), but it makes length \(j\) with a better (larger) start.
+@R
+One binary search per element: **\(O(n\log n)\)**.
+===lcs|Sequences (L12)|Longest common subsequence|91,92,93
+@Q
+Strings \(a_1..a_n\) and \(b_1..b_m\). Find the largest \(k\) with \(i_1<\dots<i_k\), \(j_1<\dots<j_k\) and \(a_{i_l}=b_{j_l}\). (Used e.g. to find common structure in DNA.)
+@C
+- LIS is a special case of LCS.
+- Case on whether \(a_i\) and \(b_j\) are used.
+@S
+\(C(i,j)\) = length of an LCS of \(a_i..a_n\) and \(b_j..b_m\). \(n\cdot m\) subproblems. **Answer: \(C(1,1)\).**
+@E
+\[C(i,j)=\max\{\mathrm{SOL}_1,\;C(i+1,j),\;C(i,j+1)\}\]
+\(\mathrm{SOL}_1=1+C(i+1,j+1)\) if \(a_i=b_j\), else 0. (Use both / skip \(a_i\) / skip \(b_j\).)
+Base: \(C(n+1,j)=0\) and \(C(i,m+1)=0\), including the corner \(C(n+1,m+1)\).
+@A
+```
+C(i, m+1) ← 0 for all i ≤ n+1;  C(n+1, j) ← 0 for all j ≤ m+1
+for i = n down to 1:
+    for j = m down to 1:
+        SOL ← (a[i] == b[j]) ? 1 + C(i+1, j+1) : 0
+        C(i,j) ← max(SOL, C(i+1,j), C(i,j+1))
+```
+@T
+Record a parent, or from \((1,1)\) keep moving to a subproblem that achieves the value of \(C(i,j)\), outputting \(a_i\) on each diagonal match.
+@P
+Every solution for \(C(i,j)\) falls into at least one of the three cases. Then induction.
+@R
+\(nm\) subproblems, 3 lookups each: **\(O(nm)\)**.
+@X
+The lecture page writes the second base case as C(1, m+1); it means \(C(i,m+1)=0\), as the bottom-up code has it.
+===edit|Sequences (L12)|Edit distance|94,95,96
+@Q
+Minimum number of add / delete / change operations to turn \(a_1..a_n\) into \(b_1..b_m\). Example: SNOWY to SUNNY costs 3.
+@C
+- A measure of string similarity (e.g. in a word processor).
+- Like LCS. Also a shortest path in the grid of states (DP as graph search).
+@S
+\(D(i,j)\) = edit distance between \(a_i..a_n\) and \(b_j..b_m\). **Answer: \(D(1,1)\).**
+@E
+\(D(i,j)=\min\{\mathrm{SOL}_1,\mathrm{SOL}_2,\mathrm{SOL}_3,\mathrm{SOL}_4\}\), each \(\infty\) if not allowed:
+- **Add** \(b_j\) (\(j\le m\)): \(1+D(i,j+1)\)
+- **Delete** \(a_i\) (\(i\le n\)): \(1+D(i+1,j)\)
+- **Change** \(a_i\to b_j\): \(1+D(i+1,j+1)\)
+- **Match** (\(a_i=b_j\)): \(D(i+1,j+1)\)
+Base: \(D(n+1,m+1)=0\).
+@A
+The "important exercise" from lecture:
+```
+for i = n+1 down to 1:
+    for j = m+1 down to 1:
+        if i == n+1 and j == m+1: D[i][j] ← 0; continue
+        D[i][j] ← ∞
+        if j ≤ m: D[i][j] ← min(D[i][j], 1 + D[i][j+1])
+        if i ≤ n: D[i][j] ← min(D[i][j], 1 + D[i+1][j])
+        if i ≤ n and j ≤ m:
+            D[i][j] ← min(D[i][j], D[i+1][j+1] + (a[i] ≠ b[j]))
+```
+@T
+From \((1,1)\), repeatedly take an operation whose value equals \(D(i,j)\), print it, and move to that subproblem.
+@P
+Base case plus induction: the inductive step considers all possible ways to handle the first symbols of the two strings.
+@R
+\(n\cdot m\) subproblems, constant work each: **\(O(nm)\)**.
+===mistree|Trees (L13)|Max independent set on a tree (grandchildren)|97,98,99
+@Q
+\(S\subseteq V\) is **independent** if \(ij\notin E\) for all \(i,j\in S\). Given a tree \(T\), find an independent set of maximum size.
+@C
+- One subproblem per rooted subtree.
+- No edges between different subtrees, so solve each separately and relate a parent to its children.
+- "Go to children / grandchildren" means use the answer of the subtree rooted there. It does not force taking them.
+@S
+\(I(v)\) = size of a maximum independent set in the subtree rooted at \(v\). **Answer: \(I(\text{root})\).**
+@E
+\[I(v)=\max\Big\{1+\sum_{w:\text{ grandchildren of }v}I(w),\;\;\sum_{w:\text{ children of }v}I(w)\Big\}\]
+Base: \(I(\text{leaf})=1\). First term: \(v\) is in the set, so no child is. Second: \(v\) is not.
+@A
+```
+for each leaf v: I[v] ← 1, childSum[v] ← 0, take[v] ← true
+for each non-leaf v, children before parents:
+    cs ← 0, gs ← 0
+    for each child c of v:
+        cs += I[c]
+        gs += childSum[c]      // sum of I over c's children
+    childSum[v] ← cs
+    take[v] ← (1 + gs > cs)
+    I[v] ← max(1 + gs, cs)
+answer I[root]
+```
+take[v] says whether to take v locally, within the subtree rooted at v.
+@T
+Push the root. Pop \(v\): if take\([v]\), print \(v\) and push its grandchildren; otherwise push its children.
+@P
+Follows from the recurrence by induction on subtree height: either \(v\) is in the set or not, and the remaining subtrees are independent of each other.
+@R
+\(n\) subproblems; each vertex is looked at once as a child (one parent) and once as a grandchild: **\(O(n)\)**.
+@X
+Your bottom-up code sets I[v] = 0 for leaves. It should be **1**, matching your base case \(I(\text{leaf})=1\).
+===misinc|Trees (L13)|Max independent set (include / exclude)|97,98,99
+@Q
+Same problem, with a recurrence involving only children.
+@S
+\(I^+(v)\) = best size in the subtree of \(v\) **with** \(v\) included; \(I^-(v)\) = **without** \(v\). **Answer: \(\max\{I^+(\text{root}),I^-(\text{root})\}\).**
+@E
+\[I^+(v)=1+\sum_{w:\text{ child of }v}I^-(w),\qquad I^-(v)=\sum_{w:\text{ child of }v}\max\{I^-(w),I^+(w)\}\]
+Base: \(I^+(\text{leaf})=1\), \(I^-(\text{leaf})=0\).
+@C
+- Not including \(v\) does not force its children in: each child takes its better option.
+@A
+```
+for all v: inc[v] ← 1, exc[v] ← 0
+for v in reverse order (children first):
+    for each child c of v:
+        inc[v] += exc[c]
+        exc[v] += max(inc[c], exc[c])
+answer max(inc[r], exc[r])
+```
+@T
+Top-down: take the root if inc \(\ge\) exc. A child of a taken vertex is not taken; otherwise take the child if inc\([c]>\)exc\([c]\).
+@P
+Induction on subtree height; child subtrees do not interact.
+@R
+**\(O(n)\)**.
+===obst|Trees (L13)|Optimal binary search tree|100,101,102
+@Q
+Keys \(k_1<\dots<k_n\) with frequencies \(f_i\), \(\sum f_i=1\). Find a BST minimizing \(\sum_{i=1}^n f_i\cdot\mathrm{depth}(k_i)\).
+@C
+- Putting the highest frequency at the root is **not** necessarily optimal; the BST order must be kept.
+- Example \(f=(0.1,0.2,0.25,0.05,0.4)\): one tree costs 1.9, another with \(k_5\) at the root costs 2.05.
+- \(F_{i,j}=\sum_{l=i}^{j}f_l\), and 0 if \(i>j\).
+@S
+\(C(i,j)\) = cost of an optimal BST for keys \(k_i..k_j\). **Answer: \(C(1,n)\).**
+@E
+Try every root \(k_l\):
+\[C(i,j)=\min_{i\le l\le j}\{f_l+C(i,l-1)+F_{i,l-1}+C(l+1,j)+F_{l+1,j}\}=\min_{i\le l\le j}\{F_{i,j}+C(i,l-1)+C(l+1,j)\}\]
+Base: \(C(i,i-1)=0\) (so \(C(i,i)=f_i\)). \(F\) is added because every key in a subtree goes one level deeper when attached.
+@A
+- Looping \(i=1..n\), \(j=1..n\) fails: \(C(1,4)\) needs \(C(2,4)\), not yet computed. Fill **by width** \(j-i\) (diagonals).
+```
+C(i, i−1) ← 0 for 1 ≤ i ≤ n+1
+compute F[i][j]
+for width = 0..n−1:
+    for i = 1..n−width:
+        j ← i + width;  C(i,j) ← ∞
+        for l = i..j:
+            cost ← F[i][j] + C(i,l−1) + C(l+1,j)
+            if cost < C(i,j): C(i,j) ← cost; root[i][j] ← l
+```
+- Building \(F\): either the table \(F[i][j]=F[i][j-1]+f_j\) in \(O(n^2)\), or prefix sums \(P_j\) in \(O(n)\) with \(F_{i,j}=P_j-P_{i-1}\).
+@T
+```
+build(i, j):
+    if i > j: return null
+    l ← root[i][j]
+    node ← new Node(key l)
+    node.left ← build(i, l−1)
+    node.right ← build(l+1, j)
+    return node
+```
+@P
+With root \(k_l\), keys \(k_i..k_{l-1}\) must be on the left and \(k_{l+1}..k_j\) on the right, independently, so each side must be optimal. All \(l\) are tried; induct on width.
+@R
+\(O(n)\) or \(O(n^2)\) for \(F\), then \(O(n^2)\) subproblems × \(O(n)\) roots: **\(O(n^3)\)**. A faster \(O(n^2)\) algorithm exists with the same subproblems.
+@X
+Three fixes to your pages: (1) the bottom-up loop starts at width 1, so \(C(i,i)\) is never set; start at width 0. (2) \(C(i,i-1)=0\) is needed up to \(i=n+1\). (3) With prefix sums, \(F_{i,j}=P_j-P_{i-1}\), not \(F_j-F_i\).
+===neg|Shortest paths (L14)|Negative edges and negative cycles|
+@Q
+Single-source shortest paths with arbitrary edge lengths \(l_e\). Why doesn't Dijkstra work?
+@C
+- Dijkstra solves the **non-negative** case in near-linear time. Negative lengths make the problem considerably harder.
+- Dijkstra grows a set \(R\) of correctly solved vertices greedily. With negative edges that invariant breaks.
+- Its proof uses that a prefix of a path is never longer than the whole path, which fails with negative edges.
+- Fixing it means re-updating vertices already explored, possibly many times, losing near-linear time.
+- With a **negative cycle** reachable on the way to \(t\), you can loop forever, so the shortest distance is not well defined.
+- Two problems: (1) shortest paths when there is no negative cycle; (2) detect a negative cycle, \(\sum_{e\in C}l_e<0\).
+- A 2022 paper solves negative-weight SSSP in near-linear time (remark only).
+===bf|Shortest paths (L14)|Bellman–Ford|103,104,105
+@Q
+Directed graph, edge lengths \(l_e\), source \(s\), no negative cycle. Find shortest distances to every vertex.
+@C
+- Intuition: one pass of updates gets some distances right (the first vertex of a shortest path); each further pass gets one more edge right.
+- With no negative cycles a shortest walk is a simple path, with at most \(n-1\) edges.
+@S
+\(D(v,i)\) = shortest distance from \(s\) to \(v\) using **at most \(i\) edges**. **Answer: \(D(v,n-1)\)** for each \(v\).
+@E
+\[D(v,i+1)=\min\Big\{D(v,i),\;\min_{u:\,uv\in E}\{D(u,i)+l_{uv}\}\Big\}\]
+Base: \(D(s,0)=0\), \(D(v,0)=\infty\) for \(v\ne s\).
+@A
+```
+dist[s] ← 0; dist[v] ← ∞ for v ≠ s
+for i = 1..n−1:
+    for each edge uv:
+        if dist[u] + l(u,v) < dist[v]:
+            dist[v] ← dist[u] + l(u,v);  parent[v] ← u
+```
+- One array is enough: values only get smaller and stay upper bounds on the true distances.
+@T
+Follow parent pointers back from \(v\) to \(s\) (see the shortest path tree card).
+@P
+A path with at most \(i+1\) edges to \(v\) is either one with at most \(i\) edges, or a path with at most \(i\) edges to an in-neighbour \(u\) plus \(uv\). All \(u\) are tried. Induct on \(i\).
+@R
+Layer \(i+1\) costs \(\sum_w \text{in-deg}(w)=O(m)\); \(n-1\) layers: **\(O(nm)\)**.
+Space: \(\Theta(n^2)\) for the full table, **\(O(n)\)** keeping only the last layer.
+===sptree|Shortest paths (L14)|Shortest path tree lemma|
+@Q
+Do the edges \((\mathrm{parent}[v],v)\) form a tree?
+@C
+- **Lemma:** any directed cycle in the parent edges is a **negative** cycle.
+- So with no negative cycle (and all vertices reachable from \(s\)), each vertex except \(s\) has one incoming parent edge and there are no cycles: a shortest path tree from \(s\).
+@P
+Let the cycle be \(v_1,\dots,v_k\), and let \(v_kv_1\) be the last edge formed. Just before, \(\mathrm{parent}[v_i]=v_{i-1}\) for \(2\le i\le k\), so \(\mathrm{dist}[v_i]\ge \mathrm{dist}[v_{i-1}]+l_{v_{i-1}v_i}\) (equality when set; \(\mathrm{dist}[v_{i-1}]\) may have dropped since).
+We set \(\mathrm{parent}[v_1]=v_k\) because \(\mathrm{dist}[v_1]>\mathrm{dist}[v_k]+l_{v_kv_1}\).
+Adding all \(k\) inequalities: \(\sum\mathrm{dist}[v_i]>\sum\mathrm{dist}[v_i]+\sum_{e\in C}l_e\), so \(\sum_{e\in C}l_e<0\).
+@X
+The lecture's concluding line says "no negative edges"; the lemma gives the conclusion for **no negative cycles**.
+===negcyc|Shortest paths (L14)|Checking for a negative cycle|106,107,108
+@Q
+Does a directed graph contain a negative cycle?
+@C
+- Assume every vertex is reachable from \(s\). For finding cycles this is without loss of generality: restrict to strongly connected components (found in linear time).
+- Even with negative cycles, \(D(v,k)\) is still correct for "at most \(k\) edges".
+@S
+The same \(D(v,i)\) as Bellman–Ford, computed up to \(i=n\).
+@A
+Compute \(D(v,n-1)\) and \(D(v,n)\). **No negative cycle iff \(D(v,n)=D(v,n-1)\) for all \(v\).**
+@P
+**Claim 1:** a negative cycle implies \(D(v,k)\to-\infty\) for some \(v\) (all vertices reachable).
+**Claim 2:** no negative cycle implies \(D(v,n)=D(v,n-1)\): every cycle is non-negative, so shortest walks have no cycles and at most \(n-1\) edges.
+**Claim 3:** if \(D(v,n)=D(v,n-1)\) for all \(v\), there is no negative cycle. The next layer is computed from identical inputs, so \(D(v,n+1)=D(v,n)\); by induction \(D(v,k)\) stays finite. Apply Claim 1 contrapositive.
+@C
+- **Early termination:** whenever \(D(v,k+1)=D(v,k)\) for all \(v\), stop; all distances are final.
+@R
+**\(O(mn)\)**.
+===findcyc|Shortest paths (L14)|Finding a negative cycle|106,107,108
+@Q
+If \(D(w,n)<D(w,n-1)\) for some \(w\), output a negative cycle.
+@S
+\(D(v,i)\) in the \(\Theta(n^2)\)-space table, with \(\mathrm{parent}(w,i)=u\) when \(D(w,i)=D(u,i-1)+l_{uw}\).
+@A
+Trace parents back from \((w,n)\) to get the path \(P\). It has a repeated vertex; output that cycle \(C\).
+@P
+\(P\) has weight \(D(w,n)<D(w,n-1)\), so it has **exactly** \(n\) edges, hence a repeated vertex and a cycle \(C\).
+Suppose \(C\) were non-negative. Skipping it gives \(P'\) with at most \(n-1\) edges and \(\text{length}(P')\le\text{length}(P)\). Then \(D(w,n-1)\le \text{length}(P')\le D(w,n)\), a contradiction. So \(C\) is negative.
+@R
+**\(O(mn)\)** time, \(\Theta(n^2)\) space. An \(O(n)\)-space \(O(mn)\) version exists [KT 6.10].
+===fw|Shortest paths (L14)|Floyd–Warshall (all pairs)|109,110,111
+@Q
+Shortest path length from \(s\) to \(t\) for **all** pairs \(s,t\), with no negative cycle.
+@C
+- Bellman–Ford from every source is \(O(n^2m)\), which is \(\Theta(n^4)\) on dense graphs.
+- Use more subproblems per pair, with a different recurrence.
+- **Think about:** why not \(D'(i,j,k)\) = at most \(k\) edges? Extending by one edge tries every in-neighbour of \(j\), costing \(O(nm)\) per layer over \(n\) layers: no better than running Bellman–Ford \(n\) times. (My answer; lecture leaves it open.)
+- **Open problem:** is there a truly sub-cubic \(O(n^{3-\varepsilon})\) all-pairs algorithm?
+@S
+\(V=\{1..n\}\). \(D(i,j,k)\) = length of a shortest \(i\to j\) path using only \(\{1..k\}\) as **intermediate** vertices. **Answer: \(D(i,j,n)\).**
+@E
+\[D(i,j,k+1)=\min\{D(i,j,k),\;D(i,k+1,k)+D(k+1,j,k)\}\]
+Base: \(D(i,j,0)=l_{ij}\) if \(ij\in E\), else \(\infty\) (and \(D(i,i,0)=0\)).
+@A
+```
+set base cases D(·,·,0)
+for k = 0..n−1:            // allow more intermediate vertices
+    for i = 1..n:
+        for j = 1..n:
+            D(i,j,k+1) ← min(D(i,j,k), D(i,k+1,k) + D(k+1,j,k))
+```
+@T
+(Lecture exercise.) Store next[i][j], the first vertex after i. When going through the new vertex wins, set next[i][j] ← next[i][k+1]. Follow next from s to t.
+@P
+A path allowed to use \(k+1\) either avoids it, or goes \(i\to k+1\to j\) with both halves using only \(\{1..k\}\). Vertex \(k+1\) is needed at most once since there are no negative cycles.
+@R
+**\(O(n^3)\)**.
+@X
+The lecture code loops k from 1 to n but updates D(i,j,k+1), which skips vertex 1 and reaches a vertex n+1. Loop \(k=0..n-1\), as in the algorithm above.
+</script>
+<script type="text/plain" id="d-quiz">
+?dp tf F
+A dynamic programming algorithm that runs in \(O(nW)\) time for 0/1 knapsack is polynomial in the input size.
+= \(W\) takes only \(\log W\) bits to write, so \(O(nW)\) can be exponential in the input length. It is pseudo-polynomial.
+?dp tf F
+Greedy by largest value-to-weight ratio always solves 0/1 knapsack optimally.
+= Capacity 10, items \((6,7),(5,5),(5,5)\) as (weight, value): greedy gets 7, optimum is 10.
+?dp tf T
+In the \(O(n\log n)\) LIS algorithm, the array of smallest tails is always increasing.
+= A length-\(\ell\) increasing subsequence contains a length-\((\ell-1)\) one with a smaller last value.
+?dp tf F
+In the \(O(n\log n)\) LIS algorithm, the final tail array is always itself a longest increasing subsequence of \(A\).
+= For \(A=(2,5,1)\) the tails end as \((1,5)\), and 1 comes after 5 in \(A\). Only the length is guaranteed.
+?dp tf T
+Weighted interval scheduling can be solved in \(O(n)\) after sorting if all \(\mathrm{next}[i]\) are given.
+= Each \(\mathrm{opt}(i)\) is \(O(1)\).
+?dp tf F
+In Floyd–Warshall, the order of the three loops does not matter.
+= \(k\) (the allowed intermediate) must be outermost.
+?dp tf T
+If a directed graph has no negative cycle, some shortest \(s\to v\) path uses at most \(n-1\) edges.
+= Removing a cycle of nonnegative weight never makes a walk longer, so a simple shortest path exists.
+?dp tf F
+Adding a large constant to every edge weight and running Dijkstra gives correct shortest paths in graphs with negative edges.
+= It penalizes paths with more edges by more, which can change which path is shortest.
+?dp tf T
+Bellman–Ford can stop early if one full round changes no distance.
+= Every later round would see the same values.
+?dp skip
+?dp tf T
+Maximum independent set on a tree can be solved in \(O(n)\) time.
+= Two values per vertex, post-order.
+?dp tf F
+For three strings, computing \(\mathrm{LCS}(\mathrm{LCS}(A,B),C)\) always gives their longest common subsequence.
+= The particular LCS of \(A,B\) that was picked may share nothing with \(C\), while a shorter one does.
+?dp mc
+Which is the correct recurrence for weighted interval scheduling (sorted by start time)?
+* \(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(\mathrm{next}[i]),\,\mathrm{opt}(i+1)\}\)
+- \(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(i+1),\,\mathrm{opt}(i+1)\}\)
+- \(\mathrm{opt}(i)=w_i+\max_{j>i}\mathrm{opt}(j)\)
+- \(\mathrm{opt}(i)=\max\{\mathrm{opt}(\mathrm{next}[i]),\,w_i+\mathrm{opt}(i+1)\}\)
+= Take \(i\) and jump to the next compatible interval, or skip it.
+?dp mc
+Space needed to decide subset sum (yes/no only) with target \(K\):
+* \(O(K)\)
+- \(O(\log K)\)
+- \(\Theta(nK)\) is unavoidable
+- \(O(n)\)
+= Keep one row and iterate \(t\) from \(K\) down so each item is used once.
+?dp mc
+If the 1-D knapsack loop iterates capacity \(c\) from small to large, \(M[c]=\max(M[c],\,v_i+M[c-w_i])\) solves:
+* unbounded knapsack
+- 0/1 knapsack
+- fractional knapsack
+- neither, it is incorrect
+= \(M[c-w_i]\) may already include item \(i\), so copies are allowed.
+?dp mc
+For the optimal BST DP, why is \(\sum_{k=i}^{j}f_k\) added?
+* every key in the range sits one level deeper under the new root
+- it counts the comparisons for unsuccessful searches
+- it balances the tree
+- it is the cost of choosing the root only
+= Each access in the range passes through the root once.
+?dp mc
+Running time of the standard optimal BST DP:
+* \(\Theta(n^3)\)
+- \(\Theta(n^2)\)
+- \(\Theta(n\log n)\)
+- \(\Theta(2^n)\)
+= \(\Theta(n^2)\) ranges, up to \(n\) roots each.
+?dp mc
+In edit distance, the entry \(D[i-1][j]+1\) corresponds to:
+* deleting \(A_i\)
+- inserting \(B_j\)
+- substituting \(A_i\) with \(B_j\)
+- matching \(A_i\) with \(B_j\)
+= \(A_i\) is consumed and nothing in \(B\) is.
+?dp mc
+LCS of \(A=\texttt{ABCBDAB}\) and \(B=\texttt{BDCABA}\) has length:
+* 4
+- 3
+- 5
+- 6
+= For example BCBA.
+?dp mc
+The length of an LIS of \((3,1,4,1,5,9,2,6)\) is:
+* 4
+- 3
+- 5
+- 6
+= For example \(3,4,5,9\) or \(1,4,5,6\).
+?dp mc
+The natural subproblem for DP on a rooted tree is:
+* the subtree rooted at a vertex \(v\)
+- the first \(i\) vertices by label
+- every subset of vertices
+- each pair of vertices
+= Children are solved before parents.
+?dp mc
+After \(i\) rounds of the layered Bellman–Ford DP, \(D_i[v]\) is:
+* the minimum weight of an \(s\to v\) walk with at most \(i\) edges
+- the exact shortest distance for the \(i\) closest vertices
+- the minimum weight of a walk with exactly \(i\) edges
+- the shortest path using only vertices \(1..i\)
+= The last option describes Floyd–Warshall.
+?dp mc
+Which of these is **not** needed in a DP correctness proof?
+* that the greedy choice stays ahead
+- that the base cases are correct
+- that the recurrence considers every possible case
+- that subproblems are computed before they are used
+= "Greedy stays ahead" is a greedy proof technique.
+?dc tf T
+\(T(n)=2T(n/2)+\Theta(n)\) solves to \(\Theta(n\log n)\).
+= Linear work on each of \(\log n\) levels.
+?dc mc
+Karatsuba's recurrence for \(n\)-bit multiplication is:
+* \(T(n)=3T(n/2)+\Theta(n)\)
+- \(T(n)=4T(n/2)+\Theta(n)\)
+- \(T(n)=3T(n/3)+\Theta(n)\)
+- \(T(n)=7T(n/2)+\Theta(n^2)\)
+= Three half-size products give \(\Theta(n^{\log_2 3})\).
+?dc mc
+Strassen's matrix multiplication runs in:
+* \(\Theta(n^{\log_2 7})\)
+- \(\Theta(n^{\log_2 3})\)
+- \(\Theta(n^3\log n)\)
+- \(\Theta(n^2\log n)\)
+= Seven recursive products on half-size blocks.
+?dc tf F
+Deterministic linear-time selection must fully sort the array.
+= Median-of-medians gives \(O(n)\) without sorting.
+?dc mc
+\(T(n)=4T(n/2)+n\) solves to:
+* \(\Theta(n^2)\)
+- \(\Theta(n)\)
+- \(\Theta(n\log n)\)
+- \(\Theta(n^2\log n)\)
+= \(n^{\log_2 4}=n^2\) dominates \(n\).
+?gs tf T
+An undirected graph is bipartite if and only if it has no odd cycle.
+= BFS layering gives the 2-colouring.
+?gs tf T
+In a DFS of an undirected graph, every non-tree edge joins an ancestor and a descendant.
+= There are no cross edges in undirected DFS.
+?gs tf F
+A DFS tree root is a cut vertex whenever it has at least one child.
+= It needs at least two children.
+?gs tf T
+A directed graph is a DAG if and only if DFS finds no back edge.
+= A back edge closes a cycle, and every cycle produces one.
+?gs mc
+In DFS-based topological sort of a DAG, output vertices in:
+* decreasing finish time
+- increasing finish time
+- increasing discovery time
+- BFS layer order
+= For every edge \(u\to v\), \(u\) finishes after \(v\).
+?gr tf T
+Choosing the interval with the earliest finish time gives a maximum set of disjoint intervals.
+= Greedy stays ahead.
+?gr tf F
+Choosing the shortest interval first gives a maximum set of disjoint intervals.
+= One short interval can overlap two disjoint longer ones.
+?gr mc
+To minimize \(\sum w_iC_i\) on one machine, order jobs by:
+* increasing \(p_i/w_i\)
+- increasing \(p_i\)
+- decreasing \(w_i\)
+- increasing \(w_ip_i\)
+= An adjacent swap argument (Smith's rule).
+?gr mc
+To minimize maximum lateness, order jobs by:
+* earliest deadline first
+- shortest processing time first
+- smallest slack \(d_i-p_i\) first
+- longest processing time first
+= Removing inversions never increases the maximum lateness.
+?gr tf T
+If all edge weights are distinct, the MST is unique.
+= By the cut property, each cut has one lightest edge.
+?flow tf T
+The value of a maximum flow equals the capacity of a minimum \(s\)–\(t\) cut.
+= Max-flow min-cut theorem.
+?flow tf T
+If all capacities are integers, there is a maximum flow that is integral on every edge.
+= Ford–Fulkerson augments by integers.
+?flow tf F
+Increasing the capacity of an edge that crosses some minimum cut always increases the max flow.
+= Another minimum cut that avoids the edge may still limit the flow.
+?flow mc
+A flow is maximum exactly when:
+* the residual graph has no \(s\to t\) path
+- every edge out of \(s\) is saturated
+- the residual graph has no cycle
+- every edge is either empty or saturated
+= The vertices reachable from \(s\) then form a minimum cut.
+?flow mc
+To enforce a capacity on a vertex \(v\):
+* split \(v\) into \(v_{in}\to v_{out}\) with that capacity
+- cap every incoming edge of \(v\) at that value
+- delete \(v\) and rejoin its neighbours
+- add a new source feeding \(v\)
+= All flow through \(v\) must cross the single middle edge.
+?dp mc
+Counting bit operations, bottom-up computation of the \(n\)-th Fibonacci number takes:
+* \(\Theta(n^2)\)
+- \(\Theta(n)\)
+- \(\Theta(1.618^n)\)
+- \(\Theta(n\log n)\)
+= \(n\) additions, but the numbers have \(\Theta(n)\) bits.
+?dp tf T
+In top-down memoization, the work charged to a subproblem excludes the work done inside its recursive calls.
+= Those calls are charged to their own subproblems.
+?dp tf T
+LIS can be solved as an LCS between the sequence and its sorted copy (with distinct values).
+= The sorted copy forces the common subsequence to be increasing.
+?dp mc
+For \(a=(3,8,7,2,6,4,12,14,9)\) with \(L(i)\) = LIS starting at \(a_i\), what is \(L(4)\)?
+* 4
+- 3
+- 2
+- 5
+= \(2,6,12,14\).
+?dp mc
+In the \(O(n\log n)\) LIS algorithm (right to left), \(\mathrm{pos}[k]\) keeps, among starts of length-\(k\) increasing subsequences, the one with:
+* the largest starting value
+- the smallest starting value
+- the smallest index
+- the largest index
+= A larger start is easier to extend to the left.
+?dp tf F
+The optimal BST table can be filled with a plain loop \(i=1..n\), then \(j=i..n\).
+= \(C(1,4)\) needs \(C(2,4)\), not yet computed. Fill by width.
+?dp mc
+With prefix sums \(P_j=f_1+\dots+f_j\), the range sum \(F_{i,j}\) equals:
+* \(P_j-P_{i-1}\)
+- \(P_j-P_i\)
+- \(P_{j-1}-P_i\)
+- \(P_j+P_{i-1}\)
+= \(P_{i-1}\) removes everything before \(i\).
+?dp tf F
+In top-down knapsack it is safe to test \(i>n\) (return 0) before testing \(w<0\) (return \(-\infty\)).
+= Then an item that does not fit can be taken as the last item.
+?dp tf T
+Any directed cycle among Bellman–Ford's parent edges is a negative cycle.
+= The shortest path tree lemma.
+?dp tf T
+With all vertices reachable from \(s\), a graph has no negative cycle iff \(D(v,n)=D(v,n-1)\) for all \(v\).
+= Claims 2 and 3.
+?dp mc
+Why does Dijkstra's correctness proof fail with negative edges?
+* a prefix of a path can be longer than the whole path
+- the priority queue cannot store negative keys
+- the graph is no longer connected
+- shortest paths stop being simple even without negative cycles
+= So a vertex added to the solved set may later get a shorter path.
+?dp tf T
+Running Bellman–Ford from every source takes \(O(n^2m)\), which is \(\Theta(n^4)\) on dense graphs.
+= Floyd–Warshall improves this to \(O(n^3)\).
+</script>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}};</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js" async></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id), raw=id=>$(id).textContent.trim().split('\n');
+const TOPICS=[['ana','Analysis and recurrences'],['dc','Divide and conquer'],['gs','Graph search'],['gr','Greedy'],['dp','Dynamic programming'],['flow','Max flow and min cut'],['npc','NP-completeness (confirm it is on the final)']];
+const tname=k=>(TOPICS.find(t=>t[0]===k)||[k,k])[1];
+const TYPES={mc:'Multiple choice',tf:'True / false',la:'Long answer'};
+const STAT={n:'Not tried',c:'Correct',w:'Wrong',i:"Don't know"};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const inl=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>');
+function md(lines){let out='',ul=false,pre=false;
+ for(const l of lines){
+  if(l.startsWith('```')){if(ul){out+='</ul>';ul=false}out+=pre?'</pre>':'<pre>';pre=!pre;continue}
+  if(pre){out+=esc(l)+'\n';continue}
+  if(l.startsWith('## ')){if(ul){out+='</ul>';ul=false}out+='<h4>'+inl(l.slice(3))+'</h4>';continue}
+  if(l.startsWith('- ')){if(!ul){out+='<ul>';ul=true}out+='<li>'+inl(l.slice(2))+'</li>';continue}
+  if(ul){out+='</ul>';ul=false}
+  if(l.trim())out+=l.startsWith('\\[')?'<div>'+esc(l)+'</div>':'<p>'+inl(l)+'</p>';
+ }
+ return out+(ul?'</ul>':'')}
+
+/* data */
+const Q=[];let T='',S='';
+for(const l of raw('d-prob')){
+ if(l.startsWith('#T '))T=l.slice(3);else if(l.startsWith('#S '))S=l.slice(3);
+ else{const [num,title,inp,out,target]=l.split('@@');Q.push({id:'p'+num,num:+num,type:'la',topic:T,sec:S,title,inp,out,target})}}
+const SK={};let sn=0;
+for(const l of raw('d-sk')){if(l[0]==='#'){sn=l.slice(1);SK[sn]={}}else SK[sn][l[0]]=l.slice(2)}
+const SKS=[['S','Subproblem'],['E','Recurrence and base cases'],['P','Correctness'],['R','Runtime']];
+let cur=null,k=0,seen={};
+for(const l of raw('d-quiz')){
+ if(l[0]==='?'){const [t,ty,a]=l.slice(1).split(' ');k=(seen[t]=(seen[t]||0)+1);cur={id:t+'-'+k,topic:t,type:ty,text:'',opts:[],ex:''};
+  if(ty==='tf')cur.opts=[['True',a==='T'],['False',a==='F']];if(ty!=='skip')Q.push(cur)}
+ else if(l.startsWith('* '))cur.opts.push([l.slice(2),true]);
+ else if(l.startsWith('- '))cur.opts.push([l.slice(2),false]);
+ else if(l.startsWith('= '))cur.ex=l.slice(2);
+ else cur.text+=l}
+/* shuffle MC options once per load so the answer position varies */
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+Q.forEach(q=>{if(q.type==='mc')shuf(q.opts)});
+const N=[];let n=null,sec=null;
+for(const l of raw('d-notes')){
+ if(l.startsWith('===')){const [id,group,title,rel]=l.slice(3).split('|');n={id,group,title,rel:rel?rel.split(',').map(Number):[],s:{}};N.push(n)}
+ else if(/^@[QCSEATPRX]$/.test(l)){sec=l[1];n.s[sec]=n.s[sec]||[]}else n.s[sec].push(l)}
+const SECS=[['Q','The question'],['C','Concepts and key ideas'],['S','Subproblem'],['E','Recurrence and base cases'],['A','Algorithm'],['T','Tracing the solution'],['P','Correctness proof'],['R','Runtime and space'],['X','Fix in your notes']];
+
+const FULL={};let fk='';
+for(const l of raw('d-full')){if(l.startsWith('===')){const [id,pg]=l.slice(3).split('|');fk=id;FULL[id]={pages:pg.split(','),lines:[]}}else FULL[fk].lines.push(l)}
+const QCARDS=['fib','wis','subset','knap','lis','lisfast','lcs','edit','mistree','misinc','obst','bf','negcyc','findcyc','fw'];
+const extra=note=>{const f=FULL[note.id];if(!f)return'';return `<details class="extra" data-sec="N"${ui.open.N?' open':''}><summary>Full lecture notes: every page typed out, with the thinking process (optional)</summary><div class="bd">${md(f.lines)}<details data-sk="pg-${note.id}"${skOpen['pg-'+note.id]?' open':''}><summary>Original pages (${f.pages.length})</summary><div class="bd">${f.pages.map(n=>`<img loading="lazy" src="pages/${n}.jpg" alt="Lecture page ${n}">`).join('')}</div></details></div></details>`};
+
+/* state */
+let ui={tab:'N',note:'wis',topic:'all',type:'all',stat:'all',flag:'all',nflag:false,qid:null,open:{Q:true}};
+let prog={},store=null,answered={},order=null,resetArm=false,skOpen={};
+try{Object.assign(ui,JSON.parse(localStorage.getItem('c341ui')||'{}'));prog=JSON.parse(localStorage.getItem('c341prog')||'{}')}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem('c341ui',JSON.stringify(ui));localStorage.setItem('c341prog',JSON.stringify(prog))}catch(e){}};
+const flagged=id=>!!(prog[id]&&prog[id].f);
+const flagBtn=id=>`<button class="flag" data-flag="${id}" aria-pressed="${flagged(id)}">${flagged(id)?'⚑ Flagged as unfamiliar':'⚐ Flag as unfamiliar'}</button>`;
+const status=q=>(prog[q.id]&&prog[q.id].s)||'n';
+let queue=Promise.resolve();
+function put(id,patch){prog[id]=Object.assign({},prog[id],patch);saveLocal();
+ if(store){const v=prog[id];queue=queue.then(()=>store.doc(id).set({s:v.s||'n',a:v.a||'',f:!!v.f})).catch(()=>{$('sync').textContent='Could not save to your account just now. Progress is kept in this browser.'})}}
+
+function typeset(){const M=window.MathJax;if(M&&M.typesetPromise){M.typesetPromise([$('app')]).catch(()=>{})}else setTimeout(typeset,150)}
+function render(){
+ $('tabN').setAttribute('aria-pressed',ui.tab==='N');$('tabQ').setAttribute('aria-pressed',ui.tab==='Q');
+ const sc=document.querySelector('.side'),top=sc?sc.scrollTop:0;
+ if(window.MathJax&&MathJax.typesetClear)MathJax.typesetClear([$('app')]);
+ $('app').innerHTML=ui.tab==='N'?notesView():quizView();
+ const ns=document.querySelector('.side');if(ns)ns.scrollTop=top;
+ saveLocal();typeset()}
+
+function notesView(){
+ const vis=ui.nflag?N.filter(x=>flagged('n-'+x.id)):N;
+ const note=N.find(x=>x.id===ui.note)||N[0];
+ const nf=N.filter(x=>flagged('n-'+x.id)).length;
+ let side=`<button data-nflag="1" aria-pressed="${ui.nflag}">⚑ Flagged only (${nf})</button><p class="note" style="margin:8px"><span class="qb on" style="display:inline-block">Q</span> = a question. No badge = concept or lemma.</p><h3>Dynamic programming</h3>`,g='';
+ vis.forEach(x=>{if(x.group!==g){g=x.group;side+='<h3>'+esc(g)+'</h3>'}
+  side+=`<button class="item${x===note?' on':''}" data-note="${x.id}"><span class="num">${N.indexOf(x)+1}</span>${QCARDS.includes(x.id)?'<span class="qb on" title="Question">Q</span>':'<span class="qb"></span>'}<span class="t">${esc(x.title)}</span>${flagged('n-'+x.id)?'<span class="fl">⚑</span>':''}</button>`});
+ if(!vis.length)side+='<div class="empty">Nothing flagged yet.</div>';
+ side+='<h3>Waiting for your notes</h3>'+TOPICS.filter(t=>t[0]!=='dp').map(t=>`<div class="empty">${esc(t[1])}</div>`).join('');
+ return `<div class="cols"><aside class="side tall">${side}</aside><section class="main">
+ <div class="row" style="justify-content:space-between"><h2>${esc(note.title)}</h2><span class="row">${flagBtn('n-'+note.id)}<button data-all="1">Open all</button><button data-all="0">Close all</button></span></div>
+ ${SECS.filter(([key])=>note.s[key]).map(([key,label])=>`<details data-sec="${key}"${key==='X'?' class="warn"':''}${ui.open[key]?' open':''}><summary>${key==='Q'&&!QCARDS.includes(note.id)?'Overview':label}</summary><div class="bd">${md(note.s[key])}</div></details>`).join('')}
+ ${extra(note)}
+ ${note.rel.length?`<div class="note">Practise on workbook problems: ${note.rel.map(r=>`<button class="link" data-go="p${r}">#${r} ${esc(Q.find(q=>q.id==='p'+r).title)}</button>`).join('')}</div>`:''}
+ </section></div>`}
+
+const match=(q,skip)=>(skip==='topic'||ui.topic==='all'||q.topic===ui.topic)&&(skip==='type'||ui.type==='all'||q.type===ui.type)&&(skip==='stat'||ui.stat==='all'||status(q)===ui.stat)&&(skip==='flag'||ui.flag==='all'||flagged(q.id));
+const label=q=>q.title||q.text;
+function chips(name,entries,skip){return `<div class="row"><span class="lab">${name}</span>`+entries.map(([v,t])=>{
+ const c=Q.filter(q=>match(q,skip)&&(v==='all'||(skip==='topic'?q.topic:skip==='type'?q.type:skip==='flag'?(flagged(q.id)?'f':''):status(q))===v)).length;
+ return `<button data-f="${skip}" data-v="${v}" aria-pressed="${ui[skip]===v}">${esc(t)} (${c})</button>`}).join('')+'</div>'}
+function list(){
+ if(!order){order=Q.filter(q=>match(q)).map(q=>q.id)}
+ return order.map(id=>Q.find(q=>q.id===id))}
+function quizView(){
+ const L=list();
+ let q=L.find(x=>x.id===ui.qid)||L[0];ui.qid=q?q.id:null;
+ const topics=[['all','All'],...TOPICS.filter(t=>Q.some(q=>q.topic===t[0]))];
+ const filters=`<div class="filters">${chips('Topic',topics,'topic')}${chips('Type',[['all','All'],...Object.entries(TYPES)],'type')}${chips('Result',[['all','All'],...Object.entries(STAT)],'stat')}${chips('Flag',[['all','All'],['f','⚑ Flagged']],'flag')}
+ <div class="row"><span class="lab"></span><button data-act="shuffle">Shuffle</button><button data-act="reset">${resetArm?'Click again to erase all results':'Reset results'}</button></div></div>`;
+ if(!q)return filters+'<div class="card">No questions match these filters. Set Result to All, or pick another topic.</div>';
+ const side=L.map((x,i)=>`<button class="item${x===q?' on':''}" data-q="${x.id}"><span class="dot ${status(x)}"></span><span class="num">${x.num?'#'+x.num:i+1}</span><span class="t">${esc(x.num?x.title:x.text.length>60?plain(x.text).slice(0,58)+'…':plain(x.text))}</span>${flagged(x.id)?'<span class="fl">⚑</span>':''}</button>`).join('');
+ const st=status(q);
+ let body=`<div class="row" style="margin-bottom:8px"><span class="tag">${esc(tname(q.topic))}</span><span class="tag">${TYPES[q.type]}</span><span class="tag ${st}">${STAT[st]}</span><span style="margin-left:auto">${flagBtn(q.id)}</span></div>`;
+ if(q.type==='la'){
+  body+=`<h2>${q.num}. ${esc(q.title)}</h2><p class="note">${esc(q.sec)}</p><p><b>Input:</b> ${inl(q.inp)}</p><p><b>Output:</b> ${inl(q.out)}</p><p><b>Target time:</b> ${inl(q.target)}</p>
+  <p class="note">${q.topic==='dp'?'Give the subproblem, recurrence, correctness and runtime.':'Give all three parts: algorithm, correctness, runtime.'}</p>
+  <textarea id="ans" aria-label="Your answer" placeholder="${q.topic==='dp'?'Subproblem:&#10;Recurrence:&#10;Correctness:&#10;Runtime:':'Algorithm:&#10;Correctness:&#10;Runtime:'}">${esc((prog[q.id]&&prog[q.id].a)||'')}</textarea>`;
+  const sk=SK[q.num];
+  body+=sk?`<p class="note">Check each part (my sketches, not the prof's solutions):</p>`+SKS.map(([k,l])=>`<details data-sk="${q.id}${k}" style="margin:6px 0"${skOpen[q.id+k]?' open':''}><summary>${l}</summary><div class="bd">${md([sk[k]])}</div></details>`).join(''):'<p class="note">No answer sketch yet. It gets added when this topic is filled in.</p>';
+  body+=`<p>How did you do?</p><div class="row"><button data-mark="c" aria-pressed="${st==='c'}">Got it</button><button data-mark="w" aria-pressed="${st==='w'}">Got it wrong</button><button data-mark="i" aria-pressed="${st==='i'}">Don't know how</button></div>`;
+ }else{
+  const a=answered[q.id];
+  body+=`<p style="font-size:17px">${inl(q.text)}</p>`+q.opts.map(([t,ok],i)=>`<button class="opt${a!==undefined&&ok?' right':a===i?' wrong':''}" data-opt="${i}">${a!==undefined&&ok?'✓ ':a===i?'✗ ':''}${inl(t)}</button>`).join('');
+  body+=a===undefined?`<button data-act="idk">Don't know</button>`:`<p>${inl(q.ex)}</p><button data-act="retry">Try again</button>`;
+ }
+ const i=L.indexOf(q);
+ return filters+`<div class="cols"><aside class="side">${side}</aside><section class="main"><div class="card">${body}</div>
+ <div class="row" style="justify-content:space-between"><button data-step="-1"${i===0?' disabled':''}>Previous</button><span class="note">${i+1} of ${L.length}</span><button data-step="1"${i===L.length-1?' disabled':''}>Next</button></div></section></div>`}
+const plain=s=>s.replace(/\\\(|\\\)/g,'').replace(/\\texttt\{(.*?)\}/g,'$1').replace(/\\mathrm\{(.*?)\}/g,'$1').replace(/\\log/g,'log').replace(/\\Theta/g,'Θ').replace(/\\to/g,'→').replace(/\\sum/g,'Σ').replace(/[\\{}*]/g,'');
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id!==''&&b.id==='tabN')ui.tab='N';else if(b.id==='tabQ'){ui.tab='Q';order=null}
+ else if(d.note)ui.note=d.note;
+ else if(d.flag)put(d.flag,{f:!flagged(d.flag)});
+ else if(d.nflag)ui.nflag=!ui.nflag;
+ else if(d.all!==undefined){SECS.forEach(s=>ui.open[s[0]]=d.all==='1')}
+ else if(d.go){ui.tab='Q';ui.topic='all';ui.type='all';ui.stat='all';ui.flag='all';order=null;ui.qid=d.go}
+ else if(d.f){ui[d.f]=d.v;order=null;ui.qid=null}
+ else if(d.q)ui.qid=d.q;
+ else if(d.step){const i=order.indexOf(ui.qid)+ +d.step;if(order[i])ui.qid=order[i]}
+ else if(d.mark)put(ui.qid,{s:d.mark});
+ else if(d.opt!==undefined){const q=Q.find(x=>x.id===ui.qid);if(answered[q.id]!==undefined)return;answered[q.id]=+d.opt;put(q.id,{s:q.opts[+d.opt][1]?'c':'w'})}
+ else if(d.act==='idk'){answered[ui.qid]=-1;put(ui.qid,{s:'i'})}
+ else if(d.act==='retry')delete answered[ui.qid];
+ else if(d.act==='shuffle'){shuf(order);ui.qid=order[0]}
+ else if(d.act==='reset'){if(!resetArm){resetArm=true}else{resetArm=false;Object.keys(prog).forEach(id=>put(id,{s:'n'}));answered={};order=null}}
+ if(d.act!=='reset')resetArm=false;
+ render()});
+document.addEventListener('toggle',e=>{const s=e.target.dataset&&e.target.dataset.sk;if(s)skOpen[s]=e.target.open;const k=e.target.dataset&&e.target.dataset.sec;if(k){ui.open[k]=e.target.open;saveLocal()}},true);
+document.addEventListener('change',e=>{if(e.target.id==='ans')put(ui.qid,{a:e.target.value.slice(0,20000)})});
+render();
+
+/* account sync: results and typed answers follow you across devices */
+(async()=>{
+ if(!window.claude||!claude.use){$('sync').textContent='Progress is saved in this browser.';return}
+ const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+ const uid=user&&await user.id();
+ if(!db||!uid){$('sync').textContent='Progress is saved in this browser.';return}
+ store=db.collection('data/users/'+uid);
+ store.onSnapshot(snap=>{let changed=false;
+  snap.docs.forEach(doc=>{const v=doc.data(),o=prog[doc.id]||{};if(o.s!==v.s||(o.a||'')!==(v.a||'')||!!o.f!==!!v.f){prog[doc.id]={s:v.s,a:v.a,f:v.f};changed=true}});
+  $('sync').textContent='Progress is saved to your account.';
+  if(changed&&!(document.activeElement&&document.activeElement.id==='ans')){saveLocal();render()}
+ },()=>{$('sync').textContent='Progress is saved in this browser.'});
+})();
+})();
+</script>

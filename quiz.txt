@@ -1,0 +1,259 @@
+?dp tf F
+A dynamic programming algorithm that runs in \(O(nW)\) time for 0/1 knapsack is polynomial in the input size.
+= \(W\) takes only \(\log W\) bits to write, so \(O(nW)\) can be exponential in the input length. It is pseudo-polynomial.
+?dp tf F
+Greedy by largest value-to-weight ratio always solves 0/1 knapsack optimally.
+= Capacity 10, items \((6,7),(5,5),(5,5)\) as (weight, value): greedy gets 7, optimum is 10.
+?dp tf T
+In the \(O(n\log n)\) LIS algorithm, the array of smallest tails is always increasing.
+= A length-\(\ell\) increasing subsequence contains a length-\((\ell-1)\) one with a smaller last value.
+?dp tf F
+In the \(O(n\log n)\) LIS algorithm, the final tail array is always itself a longest increasing subsequence of \(A\).
+= For \(A=(2,5,1)\) the tails end as \((1,5)\), and 1 comes after 5 in \(A\). Only the length is guaranteed.
+?dp tf T
+Weighted interval scheduling can be solved in \(O(n)\) after sorting if all \(\mathrm{next}[i]\) are given.
+= Each \(\mathrm{opt}(i)\) is \(O(1)\).
+?dp tf F
+In Floyd–Warshall, the order of the three loops does not matter.
+= \(k\) (the allowed intermediate) must be outermost.
+?dp tf T
+If a directed graph has no negative cycle, some shortest \(s\to v\) path uses at most \(n-1\) edges.
+= Removing a cycle of nonnegative weight never makes a walk longer, so a simple shortest path exists.
+?dp tf F
+Adding a large constant to every edge weight and running Dijkstra gives correct shortest paths in graphs with negative edges.
+= It penalizes paths with more edges by more, which can change which path is shortest.
+?dp tf T
+Bellman–Ford can stop early if one full round changes no distance.
+= Every later round would see the same values.
+?dp skip
+?dp tf T
+Maximum independent set on a tree can be solved in \(O(n)\) time.
+= Two values per vertex, post-order.
+?dp tf F
+For three strings, computing \(\mathrm{LCS}(\mathrm{LCS}(A,B),C)\) always gives their longest common subsequence.
+= The particular LCS of \(A,B\) that was picked may share nothing with \(C\), while a shorter one does.
+?dp mc
+Which is the correct recurrence for weighted interval scheduling (sorted by start time)?
+* \(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(\mathrm{next}[i]),\,\mathrm{opt}(i+1)\}\)
+- \(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(i+1),\,\mathrm{opt}(i+1)\}\)
+- \(\mathrm{opt}(i)=w_i+\max_{j>i}\mathrm{opt}(j)\)
+- \(\mathrm{opt}(i)=\max\{\mathrm{opt}(\mathrm{next}[i]),\,w_i+\mathrm{opt}(i+1)\}\)
+= Take \(i\) and jump to the next compatible interval, or skip it.
+?dp mc
+Space needed to decide subset sum (yes/no only) with target \(K\):
+* \(O(K)\)
+- \(O(\log K)\)
+- \(\Theta(nK)\) is unavoidable
+- \(O(n)\)
+= Keep one row and iterate \(t\) from \(K\) down so each item is used once.
+?dp mc
+If the 1-D knapsack loop iterates capacity \(c\) from small to large, \(M[c]=\max(M[c],\,v_i+M[c-w_i])\) solves:
+* unbounded knapsack
+- 0/1 knapsack
+- fractional knapsack
+- neither, it is incorrect
+= \(M[c-w_i]\) may already include item \(i\), so copies are allowed.
+?dp mc
+For the optimal BST DP, why is \(\sum_{k=i}^{j}f_k\) added?
+* every key in the range sits one level deeper under the new root
+- it counts the comparisons for unsuccessful searches
+- it balances the tree
+- it is the cost of choosing the root only
+= Each access in the range passes through the root once.
+?dp mc
+Running time of the standard optimal BST DP:
+* \(\Theta(n^3)\)
+- \(\Theta(n^2)\)
+- \(\Theta(n\log n)\)
+- \(\Theta(2^n)\)
+= \(\Theta(n^2)\) ranges, up to \(n\) roots each.
+?dp mc
+In edit distance, the entry \(D[i-1][j]+1\) corresponds to:
+* deleting \(A_i\)
+- inserting \(B_j\)
+- substituting \(A_i\) with \(B_j\)
+- matching \(A_i\) with \(B_j\)
+= \(A_i\) is consumed and nothing in \(B\) is.
+?dp mc
+LCS of \(A=\texttt{ABCBDAB}\) and \(B=\texttt{BDCABA}\) has length:
+* 4
+- 3
+- 5
+- 6
+= For example BCBA.
+?dp mc
+The length of an LIS of \((3,1,4,1,5,9,2,6)\) is:
+* 4
+- 3
+- 5
+- 6
+= For example \(3,4,5,9\) or \(1,4,5,6\).
+?dp mc
+The natural subproblem for DP on a rooted tree is:
+* the subtree rooted at a vertex \(v\)
+- the first \(i\) vertices by label
+- every subset of vertices
+- each pair of vertices
+= Children are solved before parents.
+?dp mc
+After \(i\) rounds of the layered Bellman–Ford DP, \(D_i[v]\) is:
+* the minimum weight of an \(s\to v\) walk with at most \(i\) edges
+- the exact shortest distance for the \(i\) closest vertices
+- the minimum weight of a walk with exactly \(i\) edges
+- the shortest path using only vertices \(1..i\)
+= The last option describes Floyd–Warshall.
+?dp mc
+Which of these is **not** needed in a DP correctness proof?
+* that the greedy choice stays ahead
+- that the base cases are correct
+- that the recurrence considers every possible case
+- that subproblems are computed before they are used
+= "Greedy stays ahead" is a greedy proof technique.
+?dc tf T
+\(T(n)=2T(n/2)+\Theta(n)\) solves to \(\Theta(n\log n)\).
+= Linear work on each of \(\log n\) levels.
+?dc mc
+Karatsuba's recurrence for \(n\)-bit multiplication is:
+* \(T(n)=3T(n/2)+\Theta(n)\)
+- \(T(n)=4T(n/2)+\Theta(n)\)
+- \(T(n)=3T(n/3)+\Theta(n)\)
+- \(T(n)=7T(n/2)+\Theta(n^2)\)
+= Three half-size products give \(\Theta(n^{\log_2 3})\).
+?dc mc
+Strassen's matrix multiplication runs in:
+* \(\Theta(n^{\log_2 7})\)
+- \(\Theta(n^{\log_2 3})\)
+- \(\Theta(n^3\log n)\)
+- \(\Theta(n^2\log n)\)
+= Seven recursive products on half-size blocks.
+?dc tf F
+Deterministic linear-time selection must fully sort the array.
+= Median-of-medians gives \(O(n)\) without sorting.
+?dc mc
+\(T(n)=4T(n/2)+n\) solves to:
+* \(\Theta(n^2)\)
+- \(\Theta(n)\)
+- \(\Theta(n\log n)\)
+- \(\Theta(n^2\log n)\)
+= \(n^{\log_2 4}=n^2\) dominates \(n\).
+?gs tf T
+An undirected graph is bipartite if and only if it has no odd cycle.
+= BFS layering gives the 2-colouring.
+?gs tf T
+In a DFS of an undirected graph, every non-tree edge joins an ancestor and a descendant.
+= There are no cross edges in undirected DFS.
+?gs tf F
+A DFS tree root is a cut vertex whenever it has at least one child.
+= It needs at least two children.
+?gs tf T
+A directed graph is a DAG if and only if DFS finds no back edge.
+= A back edge closes a cycle, and every cycle produces one.
+?gs mc
+In DFS-based topological sort of a DAG, output vertices in:
+* decreasing finish time
+- increasing finish time
+- increasing discovery time
+- BFS layer order
+= For every edge \(u\to v\), \(u\) finishes after \(v\).
+?gr tf T
+Choosing the interval with the earliest finish time gives a maximum set of disjoint intervals.
+= Greedy stays ahead.
+?gr tf F
+Choosing the shortest interval first gives a maximum set of disjoint intervals.
+= One short interval can overlap two disjoint longer ones.
+?gr mc
+To minimize \(\sum w_iC_i\) on one machine, order jobs by:
+* increasing \(p_i/w_i\)
+- increasing \(p_i\)
+- decreasing \(w_i\)
+- increasing \(w_ip_i\)
+= An adjacent swap argument (Smith's rule).
+?gr mc
+To minimize maximum lateness, order jobs by:
+* earliest deadline first
+- shortest processing time first
+- smallest slack \(d_i-p_i\) first
+- longest processing time first
+= Removing inversions never increases the maximum lateness.
+?gr tf T
+If all edge weights are distinct, the MST is unique.
+= By the cut property, each cut has one lightest edge.
+?flow tf T
+The value of a maximum flow equals the capacity of a minimum \(s\)–\(t\) cut.
+= Max-flow min-cut theorem.
+?flow tf T
+If all capacities are integers, there is a maximum flow that is integral on every edge.
+= Ford–Fulkerson augments by integers.
+?flow tf F
+Increasing the capacity of an edge that crosses some minimum cut always increases the max flow.
+= Another minimum cut that avoids the edge may still limit the flow.
+?flow mc
+A flow is maximum exactly when:
+* the residual graph has no \(s\to t\) path
+- every edge out of \(s\) is saturated
+- the residual graph has no cycle
+- every edge is either empty or saturated
+= The vertices reachable from \(s\) then form a minimum cut.
+?flow mc
+To enforce a capacity on a vertex \(v\):
+* split \(v\) into \(v_{in}\to v_{out}\) with that capacity
+- cap every incoming edge of \(v\) at that value
+- delete \(v\) and rejoin its neighbours
+- add a new source feeding \(v\)
+= All flow through \(v\) must cross the single middle edge.
+?dp mc
+Counting bit operations, bottom-up computation of the \(n\)-th Fibonacci number takes:
+* \(\Theta(n^2)\)
+- \(\Theta(n)\)
+- \(\Theta(1.618^n)\)
+- \(\Theta(n\log n)\)
+= \(n\) additions, but the numbers have \(\Theta(n)\) bits.
+?dp tf T
+In top-down memoization, the work charged to a subproblem excludes the work done inside its recursive calls.
+= Those calls are charged to their own subproblems.
+?dp tf T
+LIS can be solved as an LCS between the sequence and its sorted copy (with distinct values).
+= The sorted copy forces the common subsequence to be increasing.
+?dp mc
+For \(a=(3,8,7,2,6,4,12,14,9)\) with \(L(i)\) = LIS starting at \(a_i\), what is \(L(4)\)?
+* 4
+- 3
+- 2
+- 5
+= \(2,6,12,14\).
+?dp mc
+In the \(O(n\log n)\) LIS algorithm (right to left), \(\mathrm{pos}[k]\) keeps, among starts of length-\(k\) increasing subsequences, the one with:
+* the largest starting value
+- the smallest starting value
+- the smallest index
+- the largest index
+= A larger start is easier to extend to the left.
+?dp tf F
+The optimal BST table can be filled with a plain loop \(i=1..n\), then \(j=i..n\).
+= \(C(1,4)\) needs \(C(2,4)\), not yet computed. Fill by width.
+?dp mc
+With prefix sums \(P_j=f_1+\dots+f_j\), the range sum \(F_{i,j}\) equals:
+* \(P_j-P_{i-1}\)
+- \(P_j-P_i\)
+- \(P_{j-1}-P_i\)
+- \(P_j+P_{i-1}\)
+= \(P_{i-1}\) removes everything before \(i\).
+?dp tf F
+In top-down knapsack it is safe to test \(i>n\) (return 0) before testing \(w<0\) (return \(-\infty\)).
+= Then an item that does not fit can be taken as the last item.
+?dp tf T
+Any directed cycle among Bellman–Ford's parent edges is a negative cycle.
+= The shortest path tree lemma.
+?dp tf T
+With all vertices reachable from \(s\), a graph has no negative cycle iff \(D(v,n)=D(v,n-1)\) for all \(v\).
+= Claims 2 and 3.
+?dp mc
+Why does Dijkstra's correctness proof fail with negative edges?
+* a prefix of a path can be longer than the whole path
+- the priority queue cannot store negative keys
+- the graph is no longer connected
+- shortest paths stop being simple even without negative cycles
+= So a vertex added to the solved set may later get a shorter path.
+?dp tf T
+Running Bellman–Ford from every source takes \(O(n^2m)\), which is \(\Theta(n^4)\) on dense graphs.
+= Floyd–Warshall improves this to \(O(n^3)\).

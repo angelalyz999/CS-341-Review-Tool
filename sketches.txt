@@ -1,0 +1,180 @@
+#76
+S|Sort by start; next[i] as in lecture. \(\mathrm{opt}(i,j)\) = max weight from intervals \(i..n\) using at most \(j\). Answer \(\mathrm{opt}(1,k)\).
+E|\(\mathrm{opt}(i,j)=\max\{\mathrm{opt}(i+1,j),\;w_i+\mathrm{opt}(\mathrm{next}[i],j-1)\}\). Base \(\mathrm{opt}(n+1,j)=\mathrm{opt}(i,0)=0\).
+P|An optimal solution skips \(i\), or takes it and has at most \(j-1\) picks from \(\mathrm{next}[i]..n\).
+R|\(O(n\log n)\) to sort and find next, \(O(nk)\) subproblems at \(O(1)\): \(O(n\log n+nk)\).
+#77
+S|Delete every other interval that intersects \(I_r\). On the rest (sorted by start), \(\mathrm{opt}(i)\) = max weight from \(i..n\). Answer \(w_r+\mathrm{opt}(1)\).
+E|\(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(\mathrm{next}[i]),\;\mathrm{opt}(i+1)\}\), \(\mathrm{opt}(\text{end})=0\).
+P|Solutions containing \(I_r\) are exactly \(I_r\) plus a disjoint set of intervals compatible with it.
+R|\(O(n)\) filtering plus \(O(n\log n)\).
+#78
+S|\(\mathrm{opt}(i)\) = max weight from intervals \(i..n\) (sorted by start), with \(\mathrm{next}[i]\) = smallest \(j\) with \(s_j>f_i+\Delta\). Answer \(\mathrm{opt}(1)\).
+E|\(\mathrm{opt}(i)=\max\{w_i+\mathrm{opt}(\mathrm{next}[i]),\;\mathrm{opt}(i+1)\}\), \(\mathrm{opt}(n+1)=0\).
+P|After taking \(i\), the allowed intervals are still a suffix of the sorted order.
+R|\(O(n\log n)\).
+#79
+S|If \(S\) is odd, report none. \(\mathrm{subsum}(i,L)\) = some subset of \(A[i..n]\) sums to \(L\). Answer \(\mathrm{subsum}(1,S/2)\), then trace.
+E|\(\mathrm{subsum}(i,L)=\mathrm{subsum}(i+1,L)\lor\mathrm{subsum}(i+1,L-A[i])\). \(L=0\) true; else \(i>n\) or \(L<0\) false.
+P|Two equal parts exist iff some subset sums to \(S/2\).
+R|\(O(nS)\).
+#80
+S|\(\mathrm{subsum}(i,L)\) for \(0\le L\le\lfloor S/2\rfloor\). Answer: the largest \(L\) with \(\mathrm{subsum}(1,L)\) true; difference \(S-2L\).
+E|\(\mathrm{subsum}(i,L)=\mathrm{subsum}(i+1,L)\lor\mathrm{subsum}(i+1,L-A[i])\). \(L=0\) true; else \(i>n\) or \(L<0\) false.
+P|The smaller side has some sum \(L\le S/2\), and \(S-2L\) is smallest for the largest \(L\).
+R|\(O(nS)\).
+#81
+S|\(c(i,L)\) = fewest items from \(A[i..n]\) summing to \(L\). Answer \(c(1,K)\) (\(\infty\) means none).
+E|\(c(i,L)=\min\{c(i+1,L),\;1+c(i+1,L-A[i])\}\) (second only if \(A[i]\le L\)). \(c(i,0)=0\), \(c(n+1,L>0)=\infty\).
+P|Item \(i\) is either unused or used exactly once.
+R|\(O(nK)\).
+#82
+S|\(B(c)\) = best value with capacity \(c\). Answer \(B(W)\).
+E|\(B(c)=\max\{0,\;\max_{i:\,w_i\le c}(v_i+B(c-w_i))\}\), \(B(0)=0\). Store the winning \(i\) to recover multiplicities.
+P|A non-empty optimal packing contains some item \(i\); removing one copy leaves an optimal packing of capacity \(c-w_i\).
+R|\(W\) subproblems, \(n\) choices: \(O(nW)\).
+#83
+S|\(K(i,c)\) = max value from items \(i..n\) with weight exactly \(c\). Answer \(K(1,W)\) (\(-\infty\) means none).
+E|\(K(i,c)=\max\{K(i+1,c),\;v_i+K(i+1,c-w_i)\}\) (second only if \(w_i\le c\)). \(K(n+1,0)=0\), \(K(n+1,c>0)=-\infty\).
+P|\(-\infty\) marks unreachable weights, so they never win the max.
+R|\(O(nW)\).
+#84
+S|\(K(i,x,y)\) = max value from items \(i..n\) within limits \(x,y\). Answer \(K(1,A,B)\).
+E|\(K(i,x,y)=\max\{K(i+1,x,y),\;v_i+K(i+1,x-a_i,y-b_i)\}\) (second only if both fit). \(K(n+1,x,y)=0\).
+P|Item \(i\) is skipped or taken, using up both resources.
+R|\(O(nAB)\).
+#85
+S|\(L(i)\) = max weight of an increasing subsequence starting at \(i\). Answer \(\max_iL(i)\).
+E|\(L(i)=w_i+\max(\{0\}\cup\{L(j):j>i,\;A[j]>A[i]\})\).
+P|Try every possible second element \(j\); induct downward on \(i\).
+R|\(O(n^2)\).
+#86
+S|\(\mathrm{Inc}(i)\) = longest increasing subsequence ending at \(i\); \(\mathrm{Dec}(i)\) = longest decreasing one starting at \(i\). Answer \(\max_i(\mathrm{Inc}(i)+\mathrm{Dec}(i)-1)\).
+E|\(\mathrm{Inc}(i)=1+\max\{\mathrm{Inc}(j):j<i,A[j]<A[i]\}\); \(\mathrm{Dec}(i)=1+\max\{\mathrm{Dec}(j):j>i,A[j]<A[i]\}\). Empty max = 0.
+P|Fixing the peak makes the two sides independent.
+R|\(O(n^2)\).
+#87
+S|\(L(i)\) = LIS length starting at \(i\); \(N(i)\) = number attaining it (mod \(p\)). Answer \(\ell=\max L(i)\) and \(\sum_{L(i)=\ell}N(i)\bmod p\).
+E|\(L(i)=1+\max\{L(j):j>i,A[j]>A[i]\}\). \(N(i)=1\) if \(L(i)=1\), else \(\sum N(j)\) over \(j>i\), \(A[j]>A[i]\), \(L(j)=L(i)-1\).
+P|Grouping by the second element counts each sequence exactly once.
+R|\(O(n^2)\).
+#88
+S|Right to left, \(\mathrm{pos}[k]\) = index with the largest starting value of a nondecreasing subsequence of length \(k\).
+E|If \(A[i]\le A[\mathrm{pos}[m]]\): extend, \(m{+}{+}\), \(\mathrm{pos}[m]=i\). Else take the smallest \(j\) with \(A[\mathrm{pos}[j]]<A[i]\) and set \(\mathrm{pos}[j]=i\). Set parent\([i]\) = pos\([j-1]\).
+P|The values \(A[\mathrm{pos}[k]]\) are non-increasing in \(k\), and a larger start is never worse.
+R|Binary search per element: \(O(n\log n)\).
+#89
+S|Find an LIS with the lecture's \(\mathrm{pos}[k]\) algorithm, keeping parent\([i]\) = pos\([j-1]\). Delete every index not on it.
+E|If \(A[i]<A[\mathrm{pos}[m]]\): \(\mathrm{pos}[{+}{+}m]=i\). Else smallest \(j\) with \(A[\mathrm{pos}[j]]\le A[i]\), set \(\mathrm{pos}[j]=i\).
+P|Kept entries must form an increasing subsequence, so keeping the most means deleting the fewest.
+R|\(O(n\log n)\).
+#90
+S|Sort by width increasing, ties by height **decreasing**; find a strict LIS of the heights with \(\mathrm{pos}[k]\).
+E|Same update as the fast LIS algorithm.
+P|The tie rule stops two rectangles of equal width both appearing in an increasing height sequence.
+R|\(O(n\log n)\).
+#91
+S|\(P(i,j)\) = longest palindromic subsequence length in \(A[i..j]\). Answer \(P(1,n)\).
+E|If \(i<j\) and \(A[i]=A[j]\): \(2+P(i+1,j-1)\). If \(i<j\) otherwise: \(\max\{P(i+1,j),P(i,j-1)\}\). \(P(i,i)=1\), empty = 0. Fill by width.
+P|Equal end characters can both be used; otherwise at least one end is unused.
+R|\(O(n^2)\).
+#92
+S|\(C(i,j)\) = LCS length of \(A[i..n]\), \(B[j..m]\). SCS length is \(n+m-C(1,1)\).
+E|The LCS recurrence. Trace from \((1,1)\): output a matched character once, otherwise output the character you skip, then append leftovers.
+P|A supersequence saves one character for each pair shared in order.
+R|\(O(nm)\).
+#93
+S|\(C(i,j,k)\) = LCS length of \(A[i..], B[j..], C[k..]\). Answer \(C(1,1,1)\).
+E|\(\max\{\mathrm{SOL},C(i+1,j,k),C(i,j+1,k),C(i,j,k+1)\}\), with \(\mathrm{SOL}=1+C(i+1,j+1,k+1)\) if all three characters match, else 0. Zero past any end.
+P|Every solution uses all three first characters or skips at least one. (LCS of LCS(A,B) with C is wrong.)
+R|\(O(nm\ell)\).
+#94
+S|\(D(i,j)\) = min cost to turn \(A[i..n]\) into \(B[j..m]\). Answer \(D(1,1)\).
+E|\(\min\{a+D(i,j+1),\;d+D(i+1,j),\;s+D(i+1,j+1),\;D(i+1,j+1)\text{ if }A_i=B_j\}\), using only allowed options. \(D(n+1,m+1)=0\).
+P|These are all the ways to handle the first symbols.
+R|\(O(nm)\).
+#95
+S|\(D(i,j)\) = min cost to turn \(A[i..n]\) into some prefix of \(B[j..m]\). Answer \(\min_jD(1,j)\).
+E|Edit distance recurrence, but \(D(n+1,j)=0\) for every \(j\) (the substring may end anywhere). Trace from the best \((1,j)\) until \(i=n+1\) at column \(j'\): substring \(B[j..j'-1]\).
+P|Trying every start \(j\) and letting the end be free covers every substring.
+R|\(O(nm)\).
+#96
+S|\(D(i,j)\) = min insertions/deletions to turn \(A[i..n]\) into \(B[j..m]\). Answer \(D(1,1)=n+m-2\,\mathrm{LCS}\).
+E|\(\min\{1+D(i+1,j),\;1+D(i,j+1),\;D(i+1,j+1)\text{ if }A_i=B_j\}\). \(D(n+1,m+1)=0\).
+P|Untouched characters form a common subsequence; keep the longest one.
+R|\(O(nm)\).
+#97
+S|\(I^+(v),I^-(v)\) = best weight in the subtree of \(v\) with / without \(v\). Answer \(\max\) at the root.
+E|\(I^+(v)=w(v)+\sum I^-(c)\), \(I^-(v)=\sum\max\{I^+(c),I^-(c)\}\). Leaf: \(w(v)\) and 0.
+P|Induction on height; child subtrees do not interact.
+R|\(O(n)\).
+#98
+S|\(I^+(v),I^-(v)\) = min cover cost of the subtree with / without \(v\). Answer \(\min\) at the root.
+E|\(I^+(v)=c(v)+\sum\min\{I^+(u),I^-(u)\}\), \(I^-(v)=\sum I^+(u)\). Leaf: \(c(v)\) and 0.
+P|If \(v\) is not in the cover, every child edge forces the child in.
+R|\(O(n)\).
+#99
+S|\(I^+(v),I^-(v)\) = number of independent sets of the subtree containing / not containing \(v\). Answer their sum at the root, mod \(p\).
+E|\(I^+(v)=\prod I^-(u)\), \(I^-(v)=\prod(I^+(u)+I^-(u))\). Leaf: 1 and 1.
+P|Choices in different child subtrees are independent, so counts multiply.
+R|\(O(n)\) arithmetic operations.
+#100
+S|\(C(t,i,j)\) = best cost for keys \(i..j\) with height at most \(t\). Answer \(C(h,1,n)\) (\(\infty\) means none).
+E|\(C(t,i,j)=F_{i,j}+\min_{i\le r\le j}\{C(t-1,i,r-1)+C(t-1,r+1,j)\}\). Empty range 0; non-empty with \(t=0\) is \(\infty\).
+P|The two subtrees of the root have height at most \(t-1\).
+R|\(O(hn^2)\) subproblems, \(O(n)\) each: \(O(hn^3)\).
+#101
+S|\(C(i,j)\) = best cost of a tree with leaves \(i..j\). Answer \(C(1,n)\).
+E|\(C(i,i)=0\); \(C(i,j)=\sum_{k=i}^{j}w_k+\min_{i\le r<j}\{C(i,r)+C(r+1,j)\}\).
+P|The root splits the leaves into two blocks and adds 1 to every leaf depth.
+R|\(O(n^3)\).
+#102
+S|\(C(i,j)\) covers keys \(i..j\) and gaps \(i-1..j\). Answer \(C(1,n)\).
+E|\(W_{i,j}=\sum_{k=i}^{j}f_k+\sum_{k=i-1}^{j}q_k\). \(C(i,i-1)=0\); \(C(i,j)=W_{i,j}+\min_{i\le r\le j}\{C(i,r-1)+C(r+1,j)\}\).
+P|Every query reaching this subtree compares with its root once.
+R|\(O(n^3)\).
+#103
+S|\(D(v,i)\) = cheapest \(s\to v\) walk with at most \(i\) edges. Answer \(D(t,k)\).
+E|\(D(v,i)=\min\{D(v,i-1),\min_{uv\in E}D(u,i-1)+l_{uv}\}\). \(D(s,0)=0\), else \(\infty\). Keep a parent per layer.
+P|The Bellman–Ford induction; it never needs the no-negative-cycle assumption for "at most \(i\) edges". Use two layers, not one array.
+R|\(O(k(n+m))\).
+#104
+S|\(d(v)\) = shortest distance from \(s\) to \(v\). Compute in topological order.
+E|\(d(s)=0\); \(d(v)=\min_{uv\in E}\{d(u)+l_{uv}\}\), \(\infty\) if no in-neighbour.
+P|Every in-neighbour of \(v\) is final before \(v\).
+R|\(O(n+m)\).
+#105
+S|\(D(v,i)\) = shortest \(v\to t\) distance using at most \(i\) edges. Answer \(D(v,n-1)\).
+E|\(D(v,i)=\min\{D(v,i-1),\min_{vu\in E}\,l_{vu}+D(u,i-1)\}\). \(D(t,0)=0\), else \(\infty\). (Same as Bellman–Ford on the reversed graph.)
+P|Condition on the first edge of the path.
+R|\(O(n+nm)\).
+#106
+S|\(D(v,i)\) from \(s\) with parent\((v,i)\), up to \(i=n\).
+E|Bellman–Ford recurrence. If \(D(w,n)<D(w,n-1)\), trace parents from \((w,n)\) and output the repeated-vertex cycle; else report none.
+P|The traced path has exactly \(n\) edges, and its cycle must be negative (finding a negative cycle claim).
+R|\(O(n(n+m))\).
+#107
+S|\(D(v,i)\) from \(s\) up to \(i=n\). Let \(W=\{w:D(w,n)<D(w,n-1)\}\). Output everything reachable from \(W\).
+E|Bellman–Ford recurrence, then one BFS from \(W\).
+P|Every reachable negative cycle has an edge that still improves, so it is reached from \(W\); each \(w\in W\) lies after a negative cycle.
+R|\(O(n(n+m))\).
+#108
+S|Reweight \(l'=b\,l-a\). \(D(v,i)\) with \(D(v,0)=0\) for all \(v\) (a super-source).
+E|Bellman–Ford recurrence up to \(i=n\); find a negative cycle if the last layer improves.
+P|\(\sum_C(b\,l_e-a)<0\iff\) average of \(l_e\) on \(C\) is below \(a/b\).
+R|\(O(n(n+m))\).
+#109
+S|\(R(i,j,k)\) = is there an \(i\to j\) path with intermediates in \(\{1..k\}\). Answer \(R(i,j,n)\).
+E|\(R(i,j,k+1)=R(i,j,k)\lor\big(R(i,k+1,k)\land R(k+1,j,k)\big)\). Base: true if \(i=j\) or \(ij\in E\).
+P|A path avoids \(k+1\) or splits there.
+R|\(O(n^3)\).
+#110
+S|\(B(i,j,k)\) = smallest bottleneck over \(i\to j\) paths with intermediates in \(\{1..k\}\). Answer \(B(i,j,n)\).
+E|\(B(i,j,k+1)=\min\{B(i,j,k),\max(B(i,k+1,k),B(k+1,j,k))\}\). Base \(0\) if \(i=j\), \(l_{ij}\) if edge, else \(\infty\).
+P|A path through \(k+1\) has bottleneck equal to the larger of its two halves.
+R|\(O(n^3)\).
+#111
+S|Floyd–Warshall \(D(i,j,n)\). Answer \(\min_{uv\in E}\{l_{uv}+D(v,u,n)\}\); \(\infty\) means no cycle.
+E|\(D(i,j,k+1)=\min\{D(i,j,k),D(i,k+1,k)+D(k+1,j,k)\}\).
+P|A cycle through edge \(uv\) is that edge plus a \(v\to u\) path.
+R|\(O(n^3)\).

@@ -1,0 +1,186 @@
+#T dc
+#S Merge sort
+1@@Stable Sorting@@An array of \(n\) records, each with an integer key.@@The records in nondecreasing key order, with equal-key records in their original relative order.@@\(O(n\log n)\)
+2@@Merging Several Arrays@@\(k\ge 2\) nonempty sorted integer arrays, with \(N\) entries in total.@@One sorted array containing all their entries, with multiplicity.@@\(O(N\log k)\)
+3@@Multiset Intersection@@Sorted integer arrays \(A\) and \(B\), of lengths \(n\) and \(m\).@@A sorted array in which each integer \(x\) occurs exactly \(\min(a_x,b_x)\) times, where \(a_x,b_x\) are its multiplicities in \(A,B\).@@\(O(n+m)\). The output may be empty.
+#S Counting inversions
+4@@Significant Inversions@@An integer array \(A\) of length \(n\).@@The number of pairs \(i<j\) such that \(A[i]>2A[j]\).@@\(O(n\log n)\), including when entries are negative.
+5@@Weighted Inversions@@An integer array \(A\) and nonnegative integer weights \(w\), both of length \(n\).@@The sum \(\sum_{i<j,\;A[i]>A[j]} w[i]\,w[j]\).@@\(O(n\log n)\)
+6@@Disagreement between Rankings@@Two permutations \(P,Q\) of the same set of \(n\) distinct integers.@@The number of unordered pairs of values whose relative orders differ in \(P\) and \(Q\).@@\(O(n\log n)\). The values need not lie in \([1,n]\).
+#S Maximum subarray
+7@@Circular Maximum Subarray@@An integer array \(A\) of length \(n\), whose indices are arranged in a circle.@@A starting index and a length \(1\le\ell\le n\) specifying a consecutive block of maximum sum. Indices after \(n\) continue at \(1\).@@\(O(n\log n)\). The chosen block must be nonempty.
+8@@Two Disjoint Maximum Subarrays@@An integer array \(A\) of length \(n\ge 2\).@@Two nonempty intervals \([i,j]\) and \([u,v]\), with \(j<u\), maximizing \(\sum_{t=i}^{j}A[t]+\sum_{t=u}^{v}A[t]\). Adjacent intervals are allowed.@@\(O(n)\)
+9@@Maximum Submatrix@@An \(n\)-by-\(m\) integer matrix \(A\), with \(n,m\ge 1\).@@The row and column endpoints of a nonempty rectangle of consecutive rows and consecutive columns with maximum sum.@@\(O(n^2 m\log m)\)
+#S Median and selection
+10@@Selection with Repetitions@@An integer array \(A\) of length \(n\) and a rank \(1\le k\le n\).@@The value in position \(k\) of a sorted rearrangement of \(A\). Each occurrence counts toward the rank.@@\(O(n)\)
+11@@Multiple Selection@@An array \(A\) of \(n\) distinct integers and sorted ranks \(1\le k_1<\cdots<k_r\le n\).@@The entries of these \(r\) ranks, in rank order.@@\(O(n\log r)\)
+12@@Weighted Median@@Distinct integer values \(a_1,\dots,a_n\) with positive integer weights \(w_1,\dots,w_n\).@@An input value \(a_j\) such that the total weight strictly below \(a_j\) and the total weight strictly above \(a_j\) are each at most half the total weight.@@\(O(n)\)
+#S Closest pair
+13@@Closest Pair with Equal Coordinates@@\(n\ge 2\) points with integer coordinates, allowing equal \(x\)-coordinates and coincident points.@@Two distinct input occurrences at minimum Euclidean distance.@@\(O(n\log n)\)
+14@@Bichromatic Closest Pair on Parallel Lines@@Red points on \(x=0\) and blue points on \(x=1\), with integer \(y\)-coordinates, \(n\) points in total, and at least one point of each colour.@@A red–blue pair at minimum Euclidean distance.@@\(O(n\log n)\). Repeated points within either colour are allowed.
+15@@Manhattan Closest Pair@@\(n\ge 2\) points with integer coordinates.@@Two distinct input occurrences minimizing \(|p_x-q_x|+|p_y-q_y|\).@@\(O(n\log n)\). Equal coordinates are allowed.
+#S Integer multiplication
+16@@Polynomial Multiplication@@Integer coefficient arrays \(A,B\), each of length \(n\), representing \(P(x)=\sum_{i=1}^{n}A[i]x^{i-1}\) and \(Q(x)=\sum_{i=1}^{n}B[i]x^{i-1}\).@@The \(2n-1\) coefficients of \(P(x)Q(x)\), including any leading zeroes needed for this fixed length.@@\(O(n^{\log_2 3})\) scalar arithmetic operations.
+17@@Truncated Integer Multiplication@@Two nonnegative integers in binary, with \(n\) input bits in total, and an integer \(k\ge 1\).@@Exactly the \(k\) least significant bits of their product, adding leading zeroes if needed; equivalently, the product modulo \(2^k\).@@\(O(n+k^{\log_2 3})\) bit operations.
+18@@Signed Integer Multiplication@@Two integers, each represented by a sign and a binary magnitude of at most \(n\) bits, where \(n\ge 1\).@@The sign and binary magnitude of their product. Use sign \(+\) and magnitude \(0\) as the unique representation of zero.@@\(O(n^{\log_2 3})\) bit operations.
+#S Matrix multiplication
+19@@Rectangular Matrix Multiplication@@Integer matrices \(A\) of dimensions \(n\)-by-\(m\) and \(B\) of dimensions \(m\)-by-\(k\), with all dimensions positive.@@Their \(n\)-by-\(k\) product.@@\(O(N^{\log_2 7})\) scalar arithmetic operations, where \(N=\max(n,m,k)\).
+20@@Matrix Powers@@An \(n\)-by-\(n\) integer matrix \(A\) and an integer \(k\ge 0\).@@\(A^k\), with \(A^0=I_n\).@@\(O(n^{\log_2 7}\log k)\) scalar arithmetic operations.
+21@@Boolean Matrix Multiplication@@Two \(n\)-by-\(n\) matrices \(A,B\) with entries in \(\{0,1\}\).@@A Boolean matrix \(C\) with \(C[i,j]=1\) exactly when some index \(t\) satisfies \(A[i,t]=B[t,j]=1\).@@\(O(n^{\log_2 7})\) scalar arithmetic operations.
+#S Maximum independent set
+22@@Maximum-Weight Independent Set@@A graph with a nonnegative integer weight \(w(v)\) on each vertex.@@An independent set \(S\) maximizing \(\sum_{v\in S}w(v)\).@@\(O(n^2\varphi^n)\) for \(n\ge1\), where \(\varphi=(1+\sqrt5)/2\).
+23@@Counting Independent Sets@@A graph.@@The number of its independent vertex sets, including the empty set.@@\(O(n^2\varphi^n)\) for \(n\ge1\), where \(\varphi=(1+\sqrt5)/2\). Account for the size of the count.
+24@@Minimum Vertex Cover@@A graph.@@A smallest set \(C\subseteq V\) containing at least one endpoint of every edge.@@\(O(n^2\varphi^n)\) for \(n\ge1\), where \(\varphi=(1+\sqrt5)/2\).
+#T gs
+#S Reachability by BFS
+25@@Reachability from a Set@@A graph \(G=(V,E)\), a nonempty set \(S\subseteq V\), and a vertex \(t\).@@Whether some vertex of \(S\) has a path to \(t\).@@\(O(n+m)\)
+26@@Reachability after Deletions@@A graph \(G\), vertices \(s,t\), and a set \(F\subseteq E\) specified by edge identifiers.@@Whether \(s\) and \(t\) are connected after deleting every edge in \(F\).@@\(O(n+m)\)
+27@@Even-Length Reachability@@A graph \(G\) and vertices \(s,t\).@@Whether there is an even-length walk from \(s\) to \(t\). A walk may repeat vertices and edges; length zero is allowed.@@\(O(n+m)\)
+#S Shortest paths (unweighted)
+28@@Multiple-Source Shortest Paths@@An unweighted graph \(G\) and a nonempty set \(S\subseteq V\).@@For every vertex \(v\), its minimum distance from \(S\) and a source attaining it. Return \(+\infty\) and no source if unreachable.@@\(O(n+m)\)
+29@@Counting Shortest Paths@@An unweighted graph \(G\) and a source \(s\).@@For every vertex \(v\), the number of shortest \(s\)–\(v\) paths, distinguished by vertex sequences. Use zero if unreachable and one for \(s\).@@\(O(n(n+m))\), counting bit operations on path counts.
+30@@Edges on Shortest Paths@@An unweighted graph \(G\) and vertices \(s,t\).@@All edges lying on at least one shortest \(s\)–\(t\) path; return the empty set if no path exists.@@\(O(n+m)\)
+#S Connected components
+31@@Component Weights@@A graph \(G\) with an integer weight \(w[v]\) on each vertex.@@The connected-component partition and the sum of vertex weights in each component.@@\(O(n+m)\)
+32@@Connecting a Graph@@A nonempty graph \(G\).@@A smallest set of new edges whose addition makes \(G\) connected. Any pair of distinct vertices may be joined.@@\(O(n+m)\)
+33@@Clique Components@@A graph \(G\).@@Whether every connected component is a clique: every pair of its distinct vertices is adjacent.@@\(O(n+m)\)
+#S Testing bipartiteness
+34@@Extending a Partial Two-Colouring@@A graph \(G\) with prescribed colours \(b[v]\in\{0,1\}\) on a subset \(P\subseteq V\).@@A proper two-colouring extending every prescription, or a report that none exists.@@\(O(n+m)\)
+35@@Counting Two-Colourings@@A graph \(G\).@@The number of proper assignments of labelled colours \(0,1\) to its vertices. Swapping the colours gives a different assignment.@@\(O(n+m)\), including writing the answer in binary.
+36@@Parity Constraints@@A graph \(G\) with a bit \(b_e\in\{0,1\}\) on every edge.@@Bits \(x_v\) satisfying \(x_u\oplus x_v=b_{uv}\) for every edge \(uv\), or a report that no assignment exists.@@\(O(n+m)\)
+#S Reachability by DFS
+37@@Path Recovery@@A graph \(G\) and vertices \(s,t\).@@An \(s\)–\(t\) path, or a report that none exists.@@\(O(n+m)\)
+38@@Subtree Sizes@@A rooted forest, given by its roots and the child list of each vertex.@@The number of vertices in every rooted subtree, including its root.@@\(O(n)\)
+39@@Ancestor Queries@@A rooted forest given by child lists, and \(q\) ordered pairs \((u,v)\).@@For every pair, whether \(u\) is an ancestor of \(v\), allowing \(u=v\).@@\(O(n+q)\)
+#S Cut vertices
+40@@Components after Vertex Deletion@@A graph \(G\).@@For every vertex \(v\), the number of connected components of \(G-\{v\}\). The empty graph has zero components.@@\(O(n+m)\)
+41@@Cut Vertices in a Disconnected Graph@@A graph \(G\), possibly disconnected.@@All vertices whose removal increases the number of connected components.@@\(O(n+m)\)
+42@@Separated Pairs after Vertex Deletion@@A connected graph \(G\).@@For every vertex \(u\), the number of unordered pairs of distinct vertices in \(V\setminus\{u\}\) that become disconnected when \(u\) is removed.@@\(O(n+m)\)
+#S Cut edges
+43@@Edges on Cycles@@A graph \(G\).@@All edges belonging to at least one simple cycle.@@\(O(n+m)\)
+44@@Components after Removing All Cut Edges@@A graph \(G\).@@A component label for every vertex after all cut edges of \(G\) have been removed.@@\(O(n+m)\)
+45@@Unavoidable Edges@@A connected graph \(G\) and vertices \(s,t\).@@All edges contained in every \(s\)–\(t\) path. For \(s=t\), return the empty set.@@\(O(n+m)\)
+#S Directed reachability
+46@@Directed Path Recovery@@A directed graph \(G\) and vertices \(s,t\).@@A directed \(s\)–\(t\) path, or a report that none exists.@@\(O(n+m)\)
+47@@Avoiding Specified Vertices@@A directed graph \(G\), vertices \(s,t\), and \(S\subseteq V\setminus\{s,t\}\).@@Whether a directed \(s\)–\(t\) path avoiding every vertex of \(S\) exists.@@\(O(n+m)\)
+48@@Shortest Directed Path@@An unweighted directed graph \(G\) and vertices \(s,t\).@@A directed \(s\)–\(t\) path with the fewest edges, or a report that none exists.@@\(O(n+m)\)
+#S Strong connectivity
+49@@Strong Connectivity with a Witness@@A nonempty directed graph \(G\).@@A report that \(G\) is strongly connected, or an ordered pair \((u,v)\) with no directed path from \(u\) to \(v\).@@\(O(n+m)\)
+50@@Strongly Connected Component of a Vertex@@A directed graph \(G\) and a vertex \(s\).@@All vertices \(v\) such that \(s\) reaches \(v\) and \(v\) reaches \(s\).@@\(O(n+m)\)
+51@@A Sparse Strongly Connected Subgraph@@A strongly connected directed graph \(G\).@@A set of at most \(2n-2\) edges whose spanning subgraph remains strongly connected.@@\(O(n+m)\)
+#S Directed acyclic graphs
+52@@Directed Cycle Witness@@A directed graph \(G\).@@A directed cycle, or a report that \(G\) is acyclic.@@\(O(n+m)\)
+53@@Acyclicity after One Edge Insertion@@A DAG \(G\) and distinct vertices \(u,v\) with \((u,v)\notin E\).@@Whether adding the edge \(u\to v\) leaves the graph acyclic.@@\(O(n+m)\)
+54@@Longest Directed Path in a DAG@@A DAG \(G\) and vertices \(s,t\).@@A directed \(s\)–\(t\) path with the greatest number of edges, or a report that none exists.@@\(O(n+m)\)
+#S Strongly connected components
+55@@Condensation Graph@@A directed graph \(G\).@@Its strongly connected component labels and a simple DAG with one vertex per component and one edge \(C\to D\) whenever an original edge joins distinct components \(C,D\).@@\(O(n+m)\)
+56@@Universal Source Vertices@@A nonempty directed graph \(G\).@@All vertices from which every vertex of \(G\) is reachable.@@\(O(n+m)\)
+57@@Minimum Starting Set@@A nonempty directed graph \(G\).@@A smallest set \(S\subseteq V\) such that every vertex is reachable from at least one vertex of \(S\).@@\(O(n+m)\)
+#T gr
+#S Interval scheduling
+58@@Scheduling with Turnaround Time@@Closed intervals \(I_i=[s_i,f_i]\), \(1\le i\le n\), with integer endpoints \(s_i\le f_i\), and an integer \(\Delta\ge0\).@@A largest subcollection that can be ordered so each chosen interval satisfies \(f_i+\Delta<s_j\) for the next chosen interval.@@\(O(n\log n)\)
+59@@Scheduling with a Required Interval@@Closed intervals \(I_i=[s_i,f_i]\) with integer endpoints \(s_i\le f_i\), and a required index \(r\).@@A largest pairwise disjoint subcollection containing \(I_r\).@@\(O(n\log n)\)
+60@@Stabbing Intervals@@Closed intervals \(I_i=[s_i,f_i]\) with integer endpoints \(s_i\le f_i\).@@A smallest set of points such that every interval contains at least one selected point.@@\(O(n\log n)\)
+#S Interval colouring
+61@@Coloring Half-Open Intervals@@Half-open intervals \(I_i=[s_i,f_i)\) with integer endpoints \(s_i<f_i\).@@A colouring with the fewest colours such that overlapping intervals receive different colours.@@\(O(n\log n)\)
+62@@Maximum Simultaneous Intervals@@Closed intervals \(I_i=[s_i,f_i]\) with integer endpoints \(s_i\le f_i\).@@A time \(t\) contained in as many intervals as possible, together with the indices of all intervals containing it.@@\(O(n\log n)\)
+63@@Interval Coloring with Demands@@Closed integer-endpoint intervals \(I_1,\dots,I_n\) and positive integer demands \(d_1,\dots,d_n\). Let \(N=\sum_i d_i\).@@Assign \(d_i\) distinct colours to each interval, with disjoint colour sets on overlapping intervals, using the fewest colours overall.@@\(O(N\log N)\)
+#S Total completion time
+64@@Weighted Total Completion Time@@Jobs \(1,\dots,n\) with positive integer processing times \(p_i\) and weights \(w_i\).@@An order on one machine, starting at time zero without idle time, minimizing \(\sum_i w_iC_i\), where \(C_i\) is job \(i\)'s completion time.@@\(O(n\log n)\)
+65@@Minimum Total Waiting Time@@Jobs with positive integer processing times \(p_1,\dots,p_n\).@@An order on one machine, starting at time zero without idle time, minimizing the sum of the jobs' starting times.@@\(O(n\log n)\)
+66@@Maximum Lateness@@Jobs with positive integer processing times \(p_i\) and integer deadlines \(d_i\).@@An order on one machine, starting at time zero without idle time, minimizing \(\max_i(C_i-d_i)\). Lateness may be negative.@@\(O(n\log n)\)
+#S Shortest paths with nonnegative weights
+67@@Nearest Facility@@A directed graph with nonnegative integer edge weights and a nonempty set \(S\subseteq V\) of facilities.@@For every vertex \(v\), the minimum weighted distance from a facility to \(v\) and a facility attaining it. Use \(+\infty\) and no facility if unreachable.@@\(O((n+m)\log n)\)
+68@@One Free Edge@@A directed graph with nonnegative integer edge weights and vertices \(s,t\).@@The minimum cost of an \(s\)–\(t\) path when at most one edge on it may be traversed for free, or \(+\infty\) if no path exists.@@\(O((n+m)\log n)\)
+69@@Vertex Tolls@@A directed graph with nonnegative integer edge costs \(w(u,v)\) and vertex tolls \(c(v)\), and vertices \(s,t\).@@The minimum sum of edge costs and vertex tolls on an \(s\)–\(t\) path, including tolls at both endpoints, or \(+\infty\) if unreachable.@@\(O((n+m)\log n)\)
+#S Minimum spanning trees
+70@@Minimum Spanning Forest@@An undirected graph \(G\) with integer edge weights, possibly disconnected.@@A minimum-total-weight forest containing one spanning tree of each connected component.@@\(O((n+m)\log n)\)
+71@@MST after One Edge Insertion@@An MST \(T\) of a connected weighted graph \(G\), and a new edge \(e=uv\notin E(G)\) with \(u\ne v\) and its integer weight. The tree is given by adjacency lists.@@An MST of \(G+e\).@@\(O(n)\)
+72@@Minimum Bottleneck Spanning Tree@@A connected graph with integer edge weights and \(n\ge2\).@@A spanning tree minimizing the weight of its heaviest edge.@@\(O((n+m)\log n)\)
+73@@Maximum Spanning Tree@@A connected graph \(G\) with integer edge weights.@@A spanning tree of maximum total weight.@@\(O((n+m)\log n)\)
+74@@MST with Required Edges@@A connected graph \(G\) with integer edge weights and a set \(F\subseteq E\) of required edges.@@A minimum-weight spanning tree containing every edge in \(F\), or a report that no such tree exists.@@\(O((n+m)\log n)\)
+75@@Threshold Connectivity Queries@@A graph \(G\) with integer edge weights and \(q\) queries \((s_i,t_i,b_i)\).@@For each query, whether there is an \(s_i\)–\(t_i\) path all of whose edge weights are at most \(b_i\).@@\(O((n+m+q)\log(n+q))\)
+#T dp
+#S Weighted interval scheduling
+76@@Scheduling at Most k Intervals@@Closed intervals \(I[1..n]\), nonnegative integer weights \(w[1..n]\), and \(1\le k\le n\).@@A pairwise disjoint subcollection of at most \(k\) intervals with maximum total weight.@@\(O(n\log n+nk)\)
+77@@Weighted Scheduling with a Required Interval@@Closed intervals \(I[1..n]\), nonnegative integer weights \(w[1..n]\), and a designated interval \(I_r\).@@A maximum-weight pairwise disjoint subcollection containing \(I_r\).@@\(O(n\log n)\)
+78@@Weighted Scheduling with Turnaround Time@@Closed intervals \(I[1..n]\), nonnegative integer weights \(w[1..n]\), and an integer \(\Delta\ge0\).@@A maximum-weight subcollection such that consecutive chosen intervals satisfy \(f_i+\Delta<s_j\).@@\(O(n\log n)\)
+#S Subset sum
+79@@Equal-Sum Partition@@A positive integer array \(A[1..n]\); write \(S=\sum_i A[i]\).@@A partition of the indices into two sets of equal sum, or a report that none exists.@@\(O(nS)\)
+80@@Most Balanced Partition@@A positive integer array \(A[1..n]\); write \(S=\sum_i A[i]\).@@A partition of the indices minimizing the absolute difference between the two sums.@@\(O(nS)\)
+81@@Subset Sum with Fewest Items@@A positive integer array \(A[1..n]\) and a positive integer target \(K\).@@A smallest set of indices summing to \(K\), or a report that none exists.@@\(O(nK)\)
+#S Knapsack
+82@@Unbounded Knapsack@@Positive integer weights \(w[1..n]\), nonnegative integer values \(v[1..n]\), and positive integer capacity \(W\).@@Nonnegative multiplicities \(a_i\) maximizing \(\sum_i a_iv_i\) subject to \(\sum_i a_iw_i\le W\).@@\(O(nW)\)
+83@@Exact-Weight Knapsack@@Positive integer weights \(w[1..n]\), nonnegative integer values \(v[1..n]\), and positive integer target \(W\).@@A maximum-value subset of total weight exactly \(W\), or a report that none exists.@@\(O(nW)\)
+84@@Knapsack with Two Resource Limits@@Positive integer resource requirements \(a[1..n], b[1..n]\), nonnegative values \(v[1..n]\), and positive integer limits \(A,B\).@@A maximum-value subset \(J\) with \(\sum_{i\in J}a_i\le A\) and \(\sum_{i\in J}b_i\le B\).@@\(O(nAB)\)
+#S Longest increasing subsequence
+85@@Maximum-Weight Increasing Subsequence@@An integer array \(A[1..n]\) and nonnegative integer weights \(w[1..n]\).@@Increasing indices \(i_1<\cdots<i_k\) with strictly increasing values and maximum total weight.@@\(O(n^2)\)
+86@@Longest Bitonic Subsequence@@An integer array \(A[1..n]\).@@A longest subsequence that strictly increases to a peak and then strictly decreases; either side may consist only of the peak.@@\(O(n^2)\)
+87@@Counting Longest Increasing Subsequences@@An integer array \(A[1..n]\) and an integer modulus \(p\ge2\).@@The maximum increasing-subsequence length and the number of index sequences attaining it, modulo \(p\).@@\(O(n^2)\)
+88@@Longest Nondecreasing Subsequence@@An integer array \(A[1..n]\).@@Indices of a longest subsequence whose values are nondecreasing.@@\(O(n\log n)\)
+89@@Fewest Deletions to Make an Array Increasing@@An integer array \(A[1..n]\).@@A smallest set of indices to delete so that the retained entries are strictly increasing.@@\(O(n\log n)\)
+90@@Nesting Rectangles@@\(n\) rectangles with positive integer widths \(a_i\) and heights \(b_i\); rotations are not allowed.@@A longest chain with both width and height strictly increasing.@@\(O(n\log n)\)
+#S Longest common subsequence
+91@@Longest Palindromic Subsequence@@A string \(A[1..n]\).@@A longest subsequence that reads the same forwards and backwards.@@\(O(n^2)\)
+92@@Shortest Common Supersequence@@Strings \(A[1..n]\) and \(B[1..m]\).@@A shortest string containing both inputs as subsequences.@@\(O(nm)\)
+93@@Common Subsequence of Three Strings@@Strings \(A[1..n]\), \(B[1..m]\), and \(C[1..\ell]\).@@The length of a longest subsequence common to all three strings.@@\(O(nm\ell)\)
+#S Edit distance
+94@@Edit Distance with Unequal Costs@@Strings \(A[1..n], B[1..m]\) and nonnegative integer costs \(d,a,s\) for a deletion, insertion, and substitution.@@The minimum edit cost and an alignment attaining it; matching equal characters costs zero.@@\(O(nm)\)
+95@@Closest Substring by Edit Distance@@Strings \(A[1..n]\) and \(B[1..m]\).@@A contiguous substring of \(B\) having minimum edit distance from \(A\), together with that distance. The empty substring is allowed.@@\(O(nm)\)
+96@@Editing with Insertions and Deletions@@Strings \(A[1..n]\) and \(B[1..m]\).@@The minimum number of edits needed to transform \(A\) into \(B\) when only insertions and deletions are permitted.@@\(O(nm)\)
+#S Independent sets on trees
+97@@Maximum-Weight Independent Set on a Tree@@A tree \(T\) with nonnegative integer vertex weights \(w\).@@An independent set of maximum total weight.@@\(O(n)\)
+98@@Minimum-Weight Vertex Cover on a Tree@@A tree \(T\) with nonnegative integer vertex costs \(c\).@@A minimum-cost vertex set containing at least one endpoint of every edge.@@\(O(n)\)
+99@@Counting Independent Sets of a Tree@@A tree \(T\) and an integer modulus \(p\ge2\).@@The number of all independent sets, including the empty set, modulo \(p\).@@\(O(n)\)
+#S Optimal binary search trees
+100@@Height-Bounded Optimal Search Tree@@Increasing keys \(x[1..n]\), positive integer access frequencies \(f[1..n]\), and a positive integer height limit \(h\). Height counts vertices on a longest root-to-leaf path.@@A binary search tree of height at most \(h\) minimizing the weighted number of comparisons, or a report that none exists.@@\(O(hn^3)\)
+101@@Optimal Alphabetic Tree@@Positive integer weights \(w[1..n]\) in a fixed order.@@A full binary tree whose leaves, left to right, are \(1,\dots,n\), minimizing \(\sum_i w_i\,\mathrm{depth}(i)\). A one-leaf tree is allowed.@@\(O(n^3)\)
+102@@Search Trees with Unsuccessful Queries@@Increasing keys \(x[1..n]\), nonnegative successful-query frequencies \(f[1..n]\), and nonnegative gap-query frequencies \(q[0..n]\). Gap \(i\) is between \(x_i\) and \(x_{i+1}\), with unbounded end gaps.@@A search tree minimizing the total number of key comparisons over both kinds of query, weighted by their frequencies.@@\(O(n^3)\)
+#S Shortest paths with negative weights
+103@@Cheapest Walk with an Edge Limit@@A directed graph with integer edge weights, vertices \(s,t\), and a positive integer \(k\). Negative cycles are permitted.@@A minimum-weight \(s\)–\(t\) walk with at most \(k\) edges, or a report that none exists. Vertices and edges may repeat.@@\(O(k(n+m))\)
+104@@Shortest Paths in a Weighted DAG@@A directed acyclic graph with integer edge weights and a source \(s\). Weights may be negative.@@The minimum path weight from \(s\) to every vertex, with \(+\infty\) for unreachable vertices.@@\(O(n+m)\)
+105@@Distances to a Destination@@A directed graph with integer edge weights and no negative cycle, and a destination \(t\).@@For every vertex \(v\), the minimum weight of a path from \(v\) to \(t\), or \(+\infty\) if no path exists.@@\(O(n+nm)\)
+#S Negative cycles
+106@@A Reachable Negative Cycle@@A directed graph with integer edge weights and a source \(s\).@@A negative-weight cycle reachable from \(s\), or a report that none exists.@@\(O(n(n+m))\)
+107@@Vertices with Unboundedly Small Walk Weights@@A directed graph with integer edge weights and a source \(s\).@@All vertices \(v\) for which \(s\)–\(v\) walks have arbitrarily negative weight.@@\(O(n(n+m))\)
+108@@A Cycle below a Mean-Weight Threshold@@A directed graph with integer edge weights and a rational threshold \(a/b\), where \(a\) is an integer and \(b\) is a positive integer.@@A directed cycle whose average edge weight is less than \(a/b\), or a report that none exists.@@\(O(n(n+m))\)
+#S All-pairs shortest paths
+109@@Transitive Closure@@A directed graph \(G\).@@A Boolean matrix \(R\) with \(R[i,j]=\) true exactly when a directed path from \(i\) to \(j\) exists. Zero-edge paths are allowed.@@\(O(n^3)\)
+110@@Minimum-Bottleneck Paths@@A directed graph with nonnegative integer edge weights.@@For every ordered pair, the smallest possible maximum edge weight on a path; use zero for a zero-edge path and \(+\infty\) for an unreachable pair.@@\(O(n^3)\)
+111@@Minimum-Weight Directed Cycle@@A directed graph without self-loops, with integer edge weights and no negative cycle.@@The minimum weight of a directed cycle, or a report that no cycle exists.@@\(O(n^3)\)
+#T flow
+#S Maximum flow and minimum cut
+115@@Flow with Several Sources and Sinks@@A directed graph with nonnegative integer edge capacities and disjoint nonempty source and sink sets \(A,B\).@@A capacity-respecting flow conserving flow outside \(A\cup B\), with nonnegative net outflow at each source and nonnegative net inflow at each sink, maximizing total net outflow from \(A\).@@\(O(n(n+m)^2)\)
+116@@Flow with Vertex Capacities@@A flow network \((G,c,s,t)\) and nonnegative integer bounds \(b(v)\) for vertices other than \(s,t\).@@A maximum flow whose total inflow at every internal vertex \(v\) is at most \(b(v)\).@@\(O(n(n+m)^2)\)
+117@@Circulation with Lower Bounds@@A directed graph and integer edge bounds \(0\le\ell(e)\le u(e)\).@@An assignment \(\ell(e)\le f(e)\le u(e)\) conserving flow at every vertex, or a report that none exists.@@\(O(n(n+m)^2)\)
+118@@One Unit of Additional Capacity@@A flow network, an integral maximum flow \(f\), and an edge \(e\) whose capacity is increased by one.@@A maximum flow for the modified network.@@\(O(n+m)\)
+119@@Checking a Maximum-Flow Claim@@A flow network \((G,c,s,t)\) and an integer assignment \(f(e)\) to its edges.@@If \(f\) is infeasible, a violated capacity or conservation constraint. Otherwise, either an augmenting path proving nonoptimality or a cut proving that \(f\) is maximum.@@\(O(n+m)\)
+120@@Is the Minimum Cut Unique?@@A flow network and an integral maximum flow \(f\).@@Whether its minimum cut is unique as a source-side vertex set; if not, two distinct minimum cuts.@@\(O(n+m)\)
+#S Edge-disjoint paths
+121@@Edge-Disjoint Paths between Terminal Sets@@A directed graph and disjoint nonempty vertex sets \(A,B\).@@A largest collection of edge-disjoint paths, each starting in \(A\) and ending in \(B\). Endpoints may be shared; write \(F\) for the optimum number.@@\(O((F+1)(n+m))\)
+122@@Edge-Disjoint Paths to Distinct Destinations@@A directed graph, a source \(s\), and a set \(T\subseteq V\setminus\{s\}\).@@A largest collection of edge-disjoint paths from \(s\) to distinct vertices of \(T\).@@\(O(n(n+m))\)
+123@@Minimum Directed Edge Separator@@A directed graph and distinct vertices \(s,t\).@@A smallest edge set whose deletion makes \(t\) unreachable from \(s\).@@\(O(n(n+m))\)
+#S Vertex-disjoint paths
+124@@Vertex-Disjoint Paths between Terminal Sets@@A directed graph and disjoint nonempty terminal sets \(A,B\).@@A largest collection of paths from \(A\) to \(B\) with no shared vertices, including endpoints.@@\(O(n(n+m))\)
+125@@Minimum Internal Vertex Separator@@A directed graph and distinct vertices \(s,t\) with \((s,t)\notin E\).@@A smallest set of vertices other than \(s,t\) whose deletion makes \(t\) unreachable from \(s\).@@\(O(n(n+m))\)
+126@@Edge-Disjoint Paths with Vertex Limits@@A directed graph, distinct vertices \(s,t\), and nonnegative integer limits \(b(v)\) for internal vertices.@@A largest collection of edge-disjoint \(s\)–\(t\) paths in which each internal vertex \(v\) occurs in at most \(b(v)\) paths.@@\(O(n(n+m))\)
+#S Edge-disjoint paths, undirected
+127@@Edge Connectivity of an Undirected Graph@@A connected undirected graph on \(n\ge2\) vertices.@@A smallest edge set whose deletion disconnects the graph.@@\(O(n^2(n+m))\)
+128@@Undirected Paths with Edge-Use Capacities@@An undirected graph, distinct \(s,t\), and nonnegative integer capacities \(c(e)\).@@A maximum-size multiset of \(s\)–\(t\) paths using each edge at most \(c(e)\) times, represented by at most \(m\) paths with positive integer multiplicities.@@\(O(n+m+nm^2)\)
+129@@Two Edge-Disjoint Routes or a Small Separator@@An undirected graph and distinct vertices \(s,t\).@@Two edge-disjoint \(s\)–\(t\) paths, or a set of at most one edge whose deletion separates them.@@\(O(n+m)\)
+#S Bipartite matching
+130@@Bipartite Matching with Vertex Quotas@@A bipartite graph \(G=(X\cup Y,E)\) and nonnegative integer quotas \(b(v)\).@@A largest edge subset in which each vertex \(v\) is incident to at most \(b(v)\) chosen edges.@@\(O(n(n+m)^2)\)
+131@@Bipartite Matching with Required Edges@@A bipartite graph \(G=(X\cup Y,E)\) and a specified edge set \(R\subseteq E\).@@A largest matching containing every edge of \(R\), or a report that none exists.@@\(O(n(n+m))\)
+132@@Matching Covering Specified Left Vertices@@A bipartite graph \(G=(X\cup Y,E)\) and a subset \(Q\subseteq X\).@@A largest matching that matches every vertex of \(Q\), or a report that none exists.@@\(O(n(n+m))\)
+#S Vertex cover in bipartite graphs
+133@@Minimum-Weight Bipartite Vertex Cover@@A bipartite graph \(G=(X\cup Y,E)\) and nonnegative integer vertex costs \(c(v)\).@@A vertex cover of minimum total cost.@@\(O(n(n+m)^2)\)
+134@@Maximum-Weight Bipartite Independent Set@@A bipartite graph \(G=(X\cup Y,E)\) and nonnegative integer weights \(w(v)\).@@An independent vertex set of maximum total weight.@@\(O(n(n+m)^2)\)
+135@@Vertex Cover with Required Vertices@@A bipartite graph \(G=(X\cup Y,E)\) and a specified vertex set \(R\).@@A smallest vertex cover containing all of \(R\).@@\(O(n(n+m))\)
+#S Baseball elimination
+136@@Possible First Place with Ties Allowed@@Current wins \(w[1..n]\), a symmetric matrix \(g[1..n,1..n]\) of remaining game counts with zero diagonal, and a team \(x\). Each game has one winner.@@An allocation of remaining wins in which no team finishes above \(x\), or a report that none exists. Counts are nonnegative integers.@@\(O(n^6)\)
+137@@League Winner with Prescribed Results@@Current wins \(w\), remaining counts \(g\), a designated team \(x\), and nonnegative counts \(h_{ij}\) prescribing wins for \(i\) against \(j\), with \(h_{ij}+h_{ji}\le g_{ij}\) and \(h_{ii}=0\). There are \(n\) teams.@@A remaining-win allocation obeying the prescriptions and making \(x\) strictly first, or a report that none exists.@@\(O(n^6)\)
+138@@League Completion under Win Caps@@Current wins \(w[1..n]\), a symmetric nonnegative remaining-game matrix \(g\) with zero diagonal, and integer final-win caps \(U[1..n]\).@@An allocation in which every team \(i\) finishes with at most \(U_i\) wins, or a report that none exists. Each remaining game has one winner.@@\(O(n^6)\)
+#S Project selection
+139@@Projects with Prerequisites@@A directed graph on \(n\) projects with \(m\) prerequisite arcs and integer profits \(w(v)\), which may be negative. An arc \(u\to v\) requires choosing \(v\) whenever \(u\) is chosen.@@A prerequisite-closed project set of maximum total profit. The empty set is allowed.@@\(O(n(n+m)^2)\)
+140@@Required and Forbidden Projects@@A directed prerequisite graph with integer project profits, a required set \(R\), and a forbidden set \(F\). Write \(n=|V|\), \(m=|E|\).@@A maximum-profit prerequisite-closed set containing \(R\) and avoiding \(F\), or a report that none exists.@@\(O(n(n+m)^2)\)
+141@@Projects with Penalties for Missing Prerequisites@@A directed graph on \(n\) projects with integer profits \(w(v)\) and a nonnegative integer penalty \(p(u,v)\) on each of its \(m\) arcs.@@A set \(A\) maximizing \(\sum_{v\in A}w(v)-\sum_{u\in A,\,v\notin A}p(u,v)\). A missing prerequisite incurs its penalty instead of making the choice infeasible.@@\(O(n(n+m)^2)\)
